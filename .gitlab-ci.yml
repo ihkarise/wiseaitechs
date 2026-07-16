@@ -1,0 +1,20 @@
+# GitLab Pages — builds the Astro site and publishes it.
+# GitLab reads this file automatically on every push. Nothing to set up.
+#
+# Note: Astro keeps source assets in "public/" and builds into "dist/",
+# but GitLab Pages insists the finished site sit in "public/".
+# So we build first, then swap: the built "dist" becomes "public".
+image: node:lts
+
+pages:
+  stage: deploy
+  script:
+    - npm ci || npm install
+    - npm run build          # reads source public/, writes finished site to dist/
+    - rm -rf public          # source assets are already copied inside dist/
+    - mv dist public         # GitLab Pages serves this
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
