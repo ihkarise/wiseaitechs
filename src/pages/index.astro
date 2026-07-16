@@ -1,0 +1,359 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import site from '../data/site.json';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const c = site.nextCourse;
+const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announced in the community';
+---
+<BaseLayout>
+  <!-- 3D AI robot — sits top-right, reacts to scroll -->
+  <div id="robot-wrap" aria-hidden="true"><canvas id="robot-canvas"></canvas></div>
+
+  <!-- robotic hand — animates a tap when a tool card is clicked -->
+  <div id="robo-hand" aria-hidden="true">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rh-metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3B82F6"/><stop offset="0.5" stop-color="#243E8F"/><stop offset="1" stop-color="#1D3273"/>
+        </linearGradient>
+        <linearGradient id="rh-light" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#9DB6E8"/>
+        </linearGradient>
+      </defs>
+      <!-- forearm -->
+      <rect x="34" y="86" width="52" height="60" rx="16" fill="url(#rh-metal)"/>
+      <rect x="44" y="96" width="32" height="6" rx="3" fill="#3B82F6" opacity="0.7"/>
+      <rect x="44" y="108" width="32" height="6" rx="3" fill="#3B82F6" opacity="0.45"/>
+      <!-- palm -->
+      <rect x="36" y="58" width="48" height="40" rx="14" fill="url(#rh-light)" stroke="#243E8F" stroke-width="2"/>
+      <!-- pointing finger (segments + joints) -->
+      <rect x="52" y="14" width="16" height="50" rx="8" fill="url(#rh-light)" stroke="#243E8F" stroke-width="2"/>
+      <circle cx="60" cy="34" r="4" fill="#243E8F" opacity="0.5"/>
+      <circle cx="60" cy="50" r="4" fill="#243E8F" opacity="0.5"/>
+      <!-- fingertip glow -->
+      <circle cx="60" cy="14" r="7" fill="#3B82F6"/>
+      <circle cx="60" cy="14" r="3" fill="#EAF1FF"/>
+      <!-- folded thumb -->
+      <rect x="26" y="64" width="20" height="12" rx="6" fill="url(#rh-metal)" transform="rotate(-18 36 70)"/>
+    </svg>
+  </div>
+
+  <section class="hero">
+    <img class="lockup hero-anim d1" src="/assets/logo-full.png" alt="WiseAitechs — Wise AI Techs for all medicos" />
+    <h1 class="hero-anim d2">Doctors can build with AI.</h1>
+    <p class="sub hero-anim d3">Dr. Libin Job opens up his own clinic's AI systems so every doctor in the WiseAitechs community can build, automate and teach the same way — in English, Malayalam and Hindi.</p>
+    <div class="hero-ctas hero-anim d4">
+      <a href="#tools" class="btn btn-primary">Explore the tools</a>
+      <a href="#community" class="btn btn-glow">Join the community</a>
+    </div>
+  </section>
+
+  <section class="statement">
+    <img class="reveal" src="/assets/logo-mono.png" alt="" />
+    <p class="reveal">Most AI training stops at prompts. WiseAitechs stops at nothing — <strong>every session ends with a working tool</strong> you can use Monday morning.</p>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="caption">What's already live</span>
+        <h2>Tools &amp; systems showcase</h2>
+      </div>
+      <div class="grid3">
+        {projects.map((p) => (
+          <ProjectCard
+            name={p.data.name}
+            slug={p.id}
+            coverColor={p.data.coverColor}
+            teaserProblem={p.data.teaserProblem}
+            teaserChange={p.data.teaserChange}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section build-band-wrap">
+    <div class="wrap">
+      <div class="build-band reveal">
+        <div class="bb-text">
+          <h2>Need a tool built around your clinic?</h2>
+          <p>Tell us the job that eats your time every week — we'll build a custom tool with your name on it.</p>
+        </div>
+        <a href="/work-with-us" class="btn btn-glow">Tell us what you need →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules" style="background:var(--soft-bg);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="caption">Learn in order, or jump in</span>
+        <h2>Educational modules</h2>
+      </div>
+      <div class="grid3">
+        <div class="module-card reveal">
+          <span class="pill pill-done">Completed</span>
+          <h3>Module 01 — AI image generation</h3>
+          <p>Sessions 1 &amp; 2. Creating clinic-ready visuals and posters with AI, from a blank prompt to a finished design.</p>
+          <div class="module-format">Format: 2 live sessions · recordings shared in the community</div>
+        </div>
+        <div class="module-card featured reveal">
+          <span class="pill pill-active">Active now</span>
+          <h3>Module 02 — Practical LLM productivity</h3>
+          <p>Session 3. Folder and project organisation, personal knowledge bases, and using an LLM like a colleague, not a toy.</p>
+          <div class="module-meta">
+            <div class="module-date"><span class="dot"></span><span>{nextDate}</span></div>
+            <a href="#community" class="btn-sm">Join to get your link</a>
+          </div>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill pill-soon">Coming soon</span>
+          <h3>Module 03 — Clinic Systems 1.0</h3>
+          <p>Invoice tools, token systems, stock trackers and automation — turning Module 02's skills into running systems.</p>
+          <div class="module-format">Format: hands-on build sessions · date announced in the community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="caption">How it works</span>
+        <h2>From stranger to builder, in three steps</h2>
+      </div>
+      <div class="workflow reveal">
+        <div class="wf-step"><div class="wf-num">1</div><h4>Join the community</h4><p>One free WhatsApp group. No course fee to look around.</p></div>
+        <div class="wf-step"><div class="wf-num">2</div><h4>Ask in Discussion</h4><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
+        <div class="wf-step"><div class="wf-num">3</div><h4>Get your session link</h4><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section community" id="community">
+    <div class="wrap">
+      <h2 class="reveal">Doctors invite doctors.</h2>
+      <p class="reveal">Every tool on this page started as something my own clinic needed. Join the WhatsApp community to see what's next, ask questions in Discussion, and bring a colleague who'd want the same thing.</p>
+      <div class="reveal"><a href="#" class="btn btn-glow">Join the community</a></div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2 class="reveal">Ready to build your first system?</h2>
+    <p class="reveal">Taught in English, Malayalam and Hindi, from a real clinic in Kottayam, Kerala.</p>
+    <div class="reveal"><a href="#community" class="btn btn-glow">Join the community</a></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .build-band-wrap{padding-top:0;}
+  .build-band{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--deep-navy);border-radius:28px;padding:40px 44px;color:#fff;}
+  .build-band h2{font-size:26px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px;}
+  .build-band p{color:#CBD5E1;font-size:16px;max-width:560px;}
+  @media (max-width:860px){ .build-band{padding:32px 26px;} .build-band h2{font-size:22px;} }
+
+  .hero{padding:112px 40px 80px;text-align:center;background:radial-gradient(circle at 50% -10%,#EEF3FF 0%,var(--soft-bg) 55%);}
+  .hero img.lockup{height:154px;margin:0 auto 40px;}
+  .hero h1{font-size:58px;font-weight:800;line-height:1.12;max-width:780px;margin:0 auto 22px;letter-spacing:-0.015em;}
+  .hero .sub{font-size:18px;color:var(--slate-gray);max-width:580px;margin:0 auto 40px;}
+  .hero-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .hero-anim{opacity:0;animation:heroIn .8s var(--ease-out) forwards;}
+  .hero-anim.d1{animation-delay:.05s;} .hero-anim.d2{animation-delay:.18s;}
+  .hero-anim.d3{animation-delay:.31s;} .hero-anim.d4{animation-delay:.44s;}
+
+  .statement{background:var(--deep-navy);color:var(--white);padding:96px 40px;text-align:center;}
+  .statement img{height:46px;margin:0 auto 30px;opacity:.85;}
+  .statement p{font-size:30px;font-weight:600;line-height:1.45;max-width:780px;margin:0 auto;}
+  .statement p strong{color:var(--ai-glow);font-weight:700;}
+
+  .section{padding:96px 40px;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 60px;}
+  .section-head .caption{display:block;margin-bottom:12px;}
+  .section-head h2{font-size:38px;font-weight:700;letter-spacing:-0.01em;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch;}
+
+
+  .module-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--light-gray);border-radius:24px;padding:32px;box-shadow:0 10px 30px rgba(16,24,40,0.06);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);}
+  .module-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(16,24,40,0.12);}
+  .module-card.featured{border:2px solid var(--ai-glow);box-shadow:0 18px 44px rgba(59,130,246,0.16);}
+  .pill{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;margin-bottom:18px;}
+  .pill-done{background:#DCFCE7;color:var(--green);} .pill-active{background:#DBEAFE;color:var(--ai-glow);} .pill-soon{background:var(--light-gray);color:var(--slate-gray);}
+  .module-card h3{font-size:21px;font-weight:700;margin-bottom:10px;line-height:1.3;}
+  .module-card p{color:var(--slate-gray);font-size:15px;}
+  .module-meta{margin-top:auto;padding-top:18px;}
+  .module-format{margin-top:auto;font-size:13px;color:var(--slate-gray);padding-top:18px;border-top:1px solid var(--light-gray);}
+  .module-date{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--wise-blue);margin-bottom:16px;}
+  .module-date .dot{width:8px;height:8px;border-radius:50%;background:var(--ai-glow);animation:livepulse 2s ease-in-out infinite;}
+  @keyframes livepulse{0%,100%{box-shadow:0 0 0 3px rgba(59,130,246,0.22);}50%{box-shadow:0 0 0 7px rgba(59,130,246,0.05);}}
+  .btn-sm{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--wise-blue);color:var(--white);font-weight:600;font-size:14px;padding:10px 22px;border-radius:999px;transition:transform .25s var(--ease-out),background .25s ease;}
+  .btn-sm:hover{background:var(--wise-blue-dark);transform:translateY(-2px);}
+
+  .workflow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:920px;margin:0 auto;}
+  .workflow::before{content:"";position:absolute;top:26px;left:16.66%;right:16.66%;height:2px;background:var(--light-gray);z-index:0;}
+  .wf-step{position:relative;z-index:1;text-align:center;padding:0 12px;}
+  .wf-num{width:52px;height:52px;border-radius:50%;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 0 6px var(--white);}
+  .wf-step h4{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
+
+  .community{background:radial-gradient(circle at 50% 120%,#EEF3FF 0%,var(--white) 60%);text-align:center;}
+  .community h2{font-size:38px;font-weight:700;margin-bottom:16px;letter-spacing:-0.01em;}
+  .community p{max-width:580px;margin:0 auto 36px;color:var(--slate-gray);font-size:17px;}
+
+  .final-cta{background:var(--deep-navy);color:var(--white);text-align:center;padding:104px 40px;}
+  .final-cta h2{font-size:40px;font-weight:800;margin-bottom:18px;letter-spacing:-0.01em;}
+  .final-cta p{color:#CBD5E1;max-width:540px;margin:0 auto 36px;font-size:17px;}
+
+  @media (max-width:860px){
+    .hero{padding:80px 24px 56px;} .hero h1{font-size:38px;} .hero img.lockup{height:120px;}
+    .statement{padding:64px 24px;} .statement p{font-size:22px;}
+    .section{padding:64px 24px;} .section-head h2,.community h2{font-size:28px;}
+    .grid3{grid-template-columns:1fr;}
+    .workflow{grid-template-columns:1fr;gap:36px;} .workflow::before{display:none;}
+    .final-cta{padding:72px 24px;} .final-cta h2{font-size:28px;}
+  }
+  /* 3D robot + robotic hand */
+  #robot-wrap{position:fixed;top:96px;right:24px;width:200px;height:240px;z-index:20;pointer-events:none;will-change:transform;}
+  #robot-canvas{width:100%;height:100%;display:block;}
+  #robo-hand{position:fixed;left:0;top:0;width:108px;height:135px;z-index:60;pointer-events:none;opacity:0;transform:translate(-50%,-58%) scale(.55) rotate(-10deg);}
+  #robo-hand.show{opacity:1;}
+  #robo-hand svg{width:100%;height:100%;filter:drop-shadow(0 12px 22px rgba(16,24,40,.35));}
+  .card-ripple{position:fixed;z-index:55;width:24px;height:24px;border-radius:50%;background:rgba(59,130,246,.45);pointer-events:none;}
+  @media (max-width:1024px){ #robot-wrap{display:none;} }
+  @media (prefers-reduced-motion: reduce){ #robot-wrap{display:none;} #robo-hand{display:none;} }
+</style>
+
+<!-- 3D AI robot that reacts to scroll (Three.js bundled into the site) -->
+<script>
+  import * as THREE from 'three';
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('robot-wrap');
+  var canvas = document.getElementById('robot-canvas');
+  if (!wrap || !canvas) return;
+
+  var w = wrap.clientWidth, h = wrap.clientHeight;
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h, false);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+  camera.position.set(0, 0, 6.4);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var dir = new THREE.DirectionalLight(0xffffff, 0.9); dir.position.set(3, 5, 4); scene.add(dir);
+  var pt = new THREE.PointLight(0x3B82F6, 0.9, 20); pt.position.set(-2, 1, 3); scene.add(pt);
+
+  var matWhite = new THREE.MeshStandardMaterial({ color: 0xeef3fb, metalness: 0.35, roughness: 0.5 });
+  var matNavy  = new THREE.MeshStandardMaterial({ color: 0x243E8F, metalness: 0.45, roughness: 0.45 });
+  var matGlow  = new THREE.MeshStandardMaterial({ color: 0x3B82F6, emissive: 0x3B82F6, emissiveIntensity: 1.0, roughness: 0.3 });
+  var matRed   = new THREE.MeshStandardMaterial({ color: 0xD61F4B, emissive: 0xD61F4B, emissiveIntensity: 0.5, roughness: 0.4 });
+
+  var robot = new THREE.Group();
+  var head = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 1.8), matWhite); robot.add(head);
+  var face = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.2, 0.12), matNavy); face.position.set(0, 0.05, 0.92); robot.add(face);
+  var eyeG = new THREE.SphereGeometry(0.18, 18, 18);
+  var eyeL = new THREE.Mesh(eyeG, matGlow); eyeL.position.set(-0.42, 0.18, 1.0); robot.add(eyeL);
+  var eyeR = new THREE.Mesh(eyeG, matGlow); eyeR.position.set(0.42, 0.18, 1.0); robot.add(eyeR);
+  var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.09, 0.09), matGlow); mouth.position.set(0, -0.32, 1.0); robot.add(mouth);
+  var earGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.32, 18);
+  var earL = new THREE.Mesh(earGeo, matNavy); earL.rotation.z = Math.PI / 2; earL.position.set(-1.22, 0, 0); robot.add(earL);
+  var earR = earL.clone(); earR.position.set(1.22, 0, 0); robot.add(earR);
+  var stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 12), matNavy); stick.position.set(0, 1.2, 0); robot.add(stick);
+  var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), matRed); bulb.position.set(0, 1.55, 0); robot.add(bulb);
+  scene.add(robot);
+
+  var scrollN = 0;
+  function onScroll() {
+    var max = Math.max(1, document.body.scrollHeight - window.innerHeight);
+    scrollN = window.scrollY / max;
+    wrap.style.transform = 'translateY(' + Math.min(70, window.scrollY * 0.06) + 'px)';
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var mx = 0, my = 0;
+  window.addEventListener('mousemove', function (e) {
+    mx = (e.clientX / window.innerWidth - 0.5);
+    my = (e.clientY / window.innerHeight - 0.5);
+  });
+  window.addEventListener('resize', function () {
+    w = wrap.clientWidth; h = wrap.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  });
+
+  var clock = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    var t = clock.getElapsedTime();
+    robot.position.y = Math.sin(t * 1.4) * 0.12;
+    var tx = 0.15 + scrollN * 0.55;             // looks down as you scroll
+    var ty = Math.sin(t * 0.6) * 0.25 + mx * 0.5;
+    robot.rotation.x += (tx - robot.rotation.x) * 0.06;
+    robot.rotation.y += (ty - robot.rotation.y) * 0.06;
+    matGlow.emissiveIntensity = 0.9 + Math.sin(t * 3) * 0.3;
+    matRed.emissiveIntensity = 0.4 + Math.abs(Math.sin(t * 2)) * 0.6;
+    camera.position.x += (mx * 0.6 - camera.position.x) * 0.05;
+    camera.position.y += (-my * 0.4 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+
+<!-- robotic hand taps a card, then opens it -->
+<script is:inline>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hand = document.getElementById('robo-hand');
+
+  function ripple(x, y) {
+    var d = document.createElement('div');
+    d.className = 'card-ripple';
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    document.body.appendChild(d);
+    d.animate(
+      [{ transform: 'translate(-50%,-50%) scale(0)', opacity: 0.55 },
+       { transform: 'translate(-50%,-50%) scale(10)', opacity: 0 }],
+      { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+    setTimeout(function () { d.remove(); }, 600);
+  }
+
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.ai-card') : null;
+    if (!card) return;
+    var href = card.getAttribute('href');
+    if (!href) return;
+    if (reduce || !hand) return; // no animation — navigate normally
+
+    e.preventDefault();
+    var r = card.getBoundingClientRect();
+    var x = r.left + r.width * 0.5;
+    var y = r.top + r.height * 0.30;
+    ripple(x, y);
+
+    // start lower-right, slide to the point, tap, then open
+    hand.style.transition = 'none';
+    hand.style.left = (x + 50) + 'px';
+    hand.style.top = (y + 70) + 'px';
+    hand.style.transform = 'translate(-50%,-58%) scale(.55) rotate(-10deg)';
+    hand.classList.add('show');
+
+    requestAnimationFrame(function () {
+      hand.style.transition = 'left .3s cubic-bezier(.22,1,.36,1), top .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+      hand.style.left = x + 'px';
+      hand.style.top = y + 'px';
+      hand.style.transform = 'translate(-50%,-62%) scale(1) rotate(-8deg)';
+    });
+    setTimeout(function () { hand.style.transform = 'translate(-50%,-52%) scale(.9) rotate(-8deg)'; }, 320);
+    setTimeout(function () { hand.classList.remove('show'); }, 520);
+    setTimeout(function () { window.location.href = href; }, 600);
+  });
+})();
+</script>

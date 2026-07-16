@@ -1,0 +1,25 @@
+---
+import site from '../data/site.json';
+---
+<header class="site-header" id="site-header">
+  <nav class="nav">
+    <a class="nav-logo" href="/">
+      <img src="/assets/logo-icon.png" alt="WiseAitechs mark" />
+      <span>{site.brand.name}</span>
+    </a>
+    <div class="navlinks">
+      <a href="/#tools">Tools</a>
+      <a href="/#modules">Sessions</a>
+      <a href="/#community">Community</a>
+      <a href="/work-with-us">Work with us</a>
+      <a href="/#about">About</a>
+    </div>
+    <a href={site.brand.communityUrl} class="btn btn-primary">Join community</a>
+  </nav>
+</header>
+<script>
+  const header = document.getElementById('site-header');
+  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

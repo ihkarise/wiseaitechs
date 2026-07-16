@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "WiseAitechs",
+    "tagline": "Wise AI Techs for all medicos",
+    "location": "Kottayam, Kerala, India",
+    "communityUrl": "#community",
+    "social": {
+      "instagram": "#",
+      "facebook": "#",
+      "youtube": "#",
+      "linkedin": "#",
+      "googleBusiness": "#"
+    }
+  },
+  "announcements": {
+    "show": true,
+    "items": [
+      {
+        "label": "New course",
+        "text": "Session 3 — Practical LLM productivity goes live this Friday",
+        "cta": "Join the community",
+        "link": "#community"
+      },
+      {
+        "label": "Webinar",
+        "text": "Clinic Systems 1.0 — invoice, token & stock tools",
+        "cta": "Save your seat",
+        "link": "#community"
+      },
+      {
+        "label": "We build",
+        "text": "Custom AI tools for your clinic, with your name on it",
+        "cta": "Tell us what you need",
+        "link": "/work-with-us"
+      }
+    ]
+  },
+  "nextCourse": {
+    "show": true,
+    "name": "Session 3 — Practical LLM productivity",
+    "when": "this Friday",
+    "where": "live on Google Meet",
+    "cta": "Join the community",
+    "link": "#community"
+  },
+  "forms": {
+    "leadEndpoint": "",
+    "whatsappNumber": "",
+    "whatsappPrefill": "Hi WiseAitechs, I'd like a custom tool for my clinic. Here's what I need: ",
+    "googleFormUrl": ""
+  }
+}

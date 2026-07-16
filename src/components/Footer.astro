@@ -1,0 +1,30 @@
+---
+import site from '../data/site.json';
+const s = site.brand.social;
+---
+<footer class="site-footer">
+  <div class="foot-row">
+    <a class="nav-logo" href="/">
+      <img src="/assets/logo-icon.png" alt="WiseAitechs mark" style="height:28px;" />
+      <span style="font-size:16px;">{site.brand.name}</span>
+    </a>
+    <div class="foot-links">
+      <a href="/#tools">Tools</a>
+      <a href="/#modules">Sessions</a>
+      <a href="/#community">Community</a>
+      <a href="/work-with-us">Work with us</a>
+      <a href="/#about">About</a>
+    </div>
+    <div class="foot-links">
+      <a href={s.instagram}>Instagram</a>
+      <a href={s.facebook}>Facebook</a>
+      <a href={s.youtube}>YouTube</a>
+      <a href={s.linkedin}>LinkedIn</a>
+      <a href={s.googleBusiness}>Google Business</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>{site.brand.location}</span>
+    <span>&copy; {site.brand.name} — {site.brand.tagline}</span>
+  </div>
+</footer>
