@@ -6,6 +6,7 @@ import site from '../data/site.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const c = site.nextCourse;
+const joinUrl = site.brand.communityUrl;
 const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announced in the community';
 ---
 <BaseLayout>
@@ -47,7 +48,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
     <p class="sub hero-anim d3">Dr. Libin Job opens up his own clinic's AI systems so every doctor in the WiseAitechs community can build, automate and teach the same way — in English, Malayalam and Hindi.</p>
     <div class="hero-ctas hero-anim d4">
       <a href="#tools" class="btn btn-primary">Explore the tools</a>
-      <a href="#community" class="btn btn-glow">Join the community</a>
+      <a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a>
     </div>
   </section>
 
@@ -107,7 +108,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
           <p>Session 3. Folder and project organisation, personal knowledge bases, and using an LLM like a colleague, not a toy.</p>
           <div class="module-meta">
             <div class="module-date"><span class="dot"></span><span>{nextDate}</span></div>
-            <a href="#community" class="btn-sm">Join to get your link</a>
+            <a href={joinUrl} target="_blank" rel="noopener" class="btn-sm">Join to get your link</a>
           </div>
         </div>
         <div class="module-card reveal">
@@ -138,14 +139,14 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
     <div class="wrap">
       <h2 class="reveal">Doctors invite doctors.</h2>
       <p class="reveal">Every tool on this page started as something my own clinic needed. Join the WhatsApp community to see what's next, ask questions in Discussion, and bring a colleague who'd want the same thing.</p>
-      <div class="reveal"><a href="#" class="btn btn-glow">Join the community</a></div>
+      <div class="reveal"><a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a></div>
     </div>
   </section>
 
   <section class="final-cta">
     <h2 class="reveal">Ready to build your first system?</h2>
     <p class="reveal">Taught in English, Malayalam and Hindi, from a real clinic in Kottayam, Kerala.</p>
-    <div class="reveal"><a href="#community" class="btn btn-glow">Join the community</a></div>
+    <div class="reveal"><a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a></div>
   </section>
 </BaseLayout>
 
