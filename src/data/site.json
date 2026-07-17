@@ -44,8 +44,8 @@
     "link": "#community"
   },
   "forms": {
-    "leadEndpoint": "",
-    "whatsappNumber": "",
+    "leadEndpoint": "https://script.google.com/macros/s/AKfycbwhawK1wYqDYSCYebtYxvKaDB6xh--kupfCIdl8I_NbZjIGg1-HSRqKud3fjM0vTJn9/exec",
+    "whatsappNumber": "917907671049",
     "whatsappPrefill": "Hi WiseAitechs, I'd like a custom tool for my clinic. Here's what I need: ",
     "googleFormUrl": ""
   }
