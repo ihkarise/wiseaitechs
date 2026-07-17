@@ -7,6 +7,7 @@ export async function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
 }
 
+import site from '../../data/site.json';
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
@@ -27,7 +28,7 @@ const shotGrad = ['g1', 'g2', 'g3'];
       <p class="lead">{d.lead}</p>
       <div class="head-ctas">
         {d.githubUrl && <a href={d.githubUrl} class="btn btn-primary">View on GitHub</a>}
-        <a href="#join" class="btn btn-secondary">Join the community</a>
+        <a href={site.brand.communityUrl} target="_blank" rel="noopener" class="btn btn-secondary">Join the community</a>
       </div>
     </div>
 
@@ -88,7 +89,7 @@ const shotGrad = ['g1', 'g2', 'g3'];
       <section id="join" class="cta-band reveal">
         <h2>Want help setting it up?</h2>
         <p>Bring your questions to the WiseAitechs community — the Discussion channel is where setup help happens.</p>
-        <a href="/#community" class="btn btn-glow">Join the community</a>
+        <a href={site.brand.communityUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a>
       </section>
     </div>
   </article>
