@@ -4,7 +4,7 @@ order: 1
 status: "live"
 coverColor: "blue"
 lead: "A low-stock alert and order system that runs on the Google Sheet your clinic already keeps — no new software, no migration, no monthly fee."
-tags: ["Clinic tool", "Google Sheets", "Open source", "Free"]
+tags: ["Clinic tool","Google Sheets","Open source","Free"]
 githubUrl: "#"
 docsUrl: "#"
 teaserProblem: "Counting clinic stock by hand, every single week."
@@ -26,17 +26,15 @@ gallery:
   - label: "Mobile view"
   - label: "Setup sheet"
 updates:
-  - date: "Example · swap for real entries"
+  - date: "2026-06-01"
     title: "v1.2 — Email alerts"
     note: "Low-stock flags can now trigger a daily email summary."
-  - date: "Example · swap for real entries"
+  - date: "2026-05-10"
     title: "v1.1 — Reorder grouping"
     note: "Low items are now grouped by supplier on the order list."
-  - date: "Example · swap for real entries"
+  - date: "2026-04-20"
     title: "v1.0 — First release"
     note: "Open-sourced on GitHub after live use in the clinic."
 ---
 
-Most clinics track medicine stock in a notebook or a spreadsheet that nobody looks at until something runs out. Wise Pharmacy turns that same spreadsheet into a system that watches itself: it flags what's low, groups what needs reordering, and gets the order ready for you — so the first time you hear about a shortage isn't from a patient.
-
-It was built for a working homeopathy clinic in Kottayam and is open-sourced so any practice can use it. Because it sits on top of Google Sheets, there's nothing to install and nothing to learn beyond the sheet you already understand.
+Most clinics track medicine stock in a spreadsheet nobody looks at until something runs out. Wise Pharmacy turns that same sheet into a system that watches itself.
