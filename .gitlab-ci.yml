@@ -19,3 +19,4 @@ pages:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_BRANCH == "cursor/phase-2-performance-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/phase-3-accessibility-9fd7"
