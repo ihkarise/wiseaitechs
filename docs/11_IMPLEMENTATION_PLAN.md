@@ -18,7 +18,7 @@
 | 6 | Deploy | wiseaitechs.online go-live | ✓ |
 | 7 | QA | Lighthouse 95+, full checklist | ✓ |
 
-**Current status:** Phase 0 complete → ready to begin Phase 1.
+**Current status:** Phase 1 complete (2026-08-03) → ready to begin Phase 2.
 
 ---
 
@@ -28,45 +28,43 @@
 
 ### 1.1 Site URL Configuration
 
-- [ ] Add `SITE_URL` env var support in `astro.config.mjs` (default: `https://wiseaitechs.online`)
-- [ ] Create `.env.example` documenting variables
-- [ ] Update `site.json` to use relative paths only (no localhost)
+- [x] Add `SITE_URL` env var support in `astro.config.mjs` (default: `https://wiseaitechs.online`)
+- [x] Create `.env.example` documenting variables
+- [x] `site.json` already uses relative paths only (no localhost)
 
 ### 1.2 SEO Head Component
 
-- [ ] Create `src/components/seo/SeoHead.astro`
-  - Canonical URL
-  - Open Graph tags
-  - Twitter Card tags
-  - Optional per-page `ogImage`
-- [ ] Integrate into `BaseLayout.astro`
-- [ ] Create `public/og-default.jpg` (1200×630 brand image)
+- [x] Create `src/components/seo/SeoHead.astro` (canonical, OG, Twitter, optional `noindex`)
+- [x] Integrate into `BaseLayout.astro`
+- [ ] Create `public/og-default.jpg` (1200×630) — **deferred to Phase 2**; interim OG image: `logo-full.png`
 
 ### 1.3 Sitemap & Robots
 
-- [ ] Install `@astrojs/sitemap` integration
-- [ ] Add `public/robots.txt` with sitemap reference
-- [ ] Verify all 7 routes appear in sitemap
+- [x] Install `@astrojs/sitemap` integration (single new dependency)
+- [x] Add `public/robots.txt` with sitemap reference
+- [x] Verify public routes in sitemap (6 indexable pages; 404 excluded by design)
 
 ### 1.4 Structured Data
 
-- [ ] Organization JSON-LD in `BaseLayout`
-- [ ] SoftwareApplication schema on project pages
-- [ ] BreadcrumbList on project pages
+- [x] Organization JSON-LD in `BaseLayout`
+- [x] SoftwareApplication schema on project pages
+- [x] BreadcrumbList on project pages
+- [x] WebSite schema on homepage
 
 ### 1.5 Web Manifest
 
-- [ ] Create `public/manifest.webmanifest`
-- [ ] Link from `BaseLayout`
-- [ ] Generate icon sizes from `logo-icon.png`
+- [x] Create `public/manifest.webmanifest`
+- [x] Link from `BaseLayout`
+- [x] Icons reference `logo-icon.png` (dedicated 192/512 exports deferred to Phase 2)
 
 ### 1.6 Security Headers
 
-- [ ] Add `public/_headers` (Netlify/Cloudflare) OR document server config
-- [ ] CSP policy (allow self, fonts, Google Apps Script, WhatsApp)
-- [ ] HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy
+- [x] Add `public/_headers` (Cloudflare Pages / compatible hosts)
+- [x] CSP policy (allows inline scripts, Google Fonts, Apps Script)
+- [x] X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- [ ] GitLab Pages header config — **documented in deployment guide** (GitLab does not read `_headers`)
 
-**Exit criteria:** Lighthouse SEO ≥ 95, Best Practices ≥ 90
+**Exit criteria:** Lighthouse SEO ≥ 95, Best Practices ≥ 90 — **verify in Phase 7 / after deploy**
 
 ---
 

@@ -156,6 +156,8 @@ Once DNS is correct, your host provides free HTTPS. Additionally, the implementa
 
 These are configured in hosting settings or `public/_headers` file.
 
+**Note:** `public/_headers` is applied automatically on **Cloudflare Pages**. **GitLab Pages** does not read this file — configure equivalent headers in Cloudflare in front of GitLab, or accept headers only after migrating to Cloudflare Pages.
+
 ---
 
 ## Staging (Test Before Go-Live)
