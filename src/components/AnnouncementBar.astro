@@ -28,7 +28,7 @@ const reps = Math.max(2, Math.ceil(8 / items.length));
 const half = Array.from({ length: reps }).flatMap(() => items);
 ---
 {show && (
-  <div class="announce">
+  <div class="announce" role="region" aria-label="Announcements">
     <div class="announce-track">
       {[...half, ...half].map((it) => (
         <>
