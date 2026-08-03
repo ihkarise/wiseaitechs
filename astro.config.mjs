@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Set "site" to your real domain before deploying (used for SEO + sitemaps).
+// Used for canonical URLs, sitemap, and Open Graph absolute paths.
+// Override at build time: SITE_URL=https://wiseaitechs.online npm run build
+const site = process.env.SITE_URL ?? 'https://wiseaitechs.online';
+
 export default defineConfig({
-  site: 'https://wiseaitechs.com',
+  site,
 });
