@@ -14,7 +14,14 @@ Single-service **Astro 5** static marketing site (`wiseaitechs-site`). Productio
 ### Build output includes
 
 - `robots.txt`, `sitemap-index.xml`, `manifest.webmanifest`
-- `public/_headers` (security headers — applied on Cloudflare Pages; not GitLab Pages native)
+- `public/_headers` (security headers — applied on Cloudflare Pages)
+- Responsive brand images in `public/assets/{logo-full,logo-mono,logo-icon}/`
+- Self-hosted fonts in `public/fonts/poppins/`
+
+### Regenerate assets
+
+- `npm run generate:images` — AVIF/WebP variants from source PNGs
+- `npm run generate:fonts` — download Poppins woff2 subsets
 
 ### Services
 

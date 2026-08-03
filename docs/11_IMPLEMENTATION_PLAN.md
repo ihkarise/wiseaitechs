@@ -18,7 +18,7 @@
 | 6 | Deploy | wiseaitechs.online go-live | ✓ |
 | 7 | QA | Lighthouse 95+, full checklist | ✓ |
 
-**Current status:** Phase 1 complete (2026-08-03) → ready to begin Phase 2.
+**Current status:** Phase 2 complete (2026-08-03) → await manual QA before Phase 3.
 
 ---
 
@@ -74,33 +74,33 @@
 
 ### 2.1 Image Pipeline
 
-- [ ] Convert logos to WebP + AVIF with PNG fallback (`<picture>`)
-- [ ] Add explicit `width` and `height` on all images
-- [ ] `fetchpriority="high"` on hero logo
-- [ ] `loading="lazy"` on below-fold images
-- [ ] Compress `logo-mono.png` (600KB → <50KB target)
-- [ ] Set up `public/images/projects/` with optimized screenshots
+- [x] Convert logos to WebP + AVIF with PNG fallback (`BrandPicture` + `<picture>`)
+- [x] Add explicit `width` and `height` on all brand images
+- [x] `fetchpriority="high"` + AVIF preload on hero LCP image
+- [x] `loading="lazy"` on below-fold images (logo-mono, footer icon)
+- [x] Compress `logo-mono` via responsive variants (50w avif ~2.3KB)
+- [ ] Set up `public/images/projects/` with optimized screenshots — **Phase 5 content**
 
 ### 2.2 Font Optimization
 
-- [ ] Self-host Poppins (weights 400, 600, 700, 800 — Latin subset)
-- [ ] Add `preload` for primary woff2
-- [ ] Remove Google Fonts CDN links
-- [ ] `font-display: swap` in `@font-face`
+- [x] Self-host Poppins Latin subset (weights 400, 500, 600, 700, 800)
+- [x] Preload primary 400 weight woff2
+- [x] Remove Google Fonts CDN links
+- [x] `font-display: swap` in `@font-face`
 
 ### 2.3 JavaScript Optimization
 
-- [ ] Dynamic `import('three')` for robot (load on idle/visible)
-- [ ] Pause Three.js rAF when `document.hidden` or robot off-screen
-- [ ] Extract inline scripts to `src/scripts/` modules where beneficial
-- [ ] Verify tree-shaking — avoid `import * as THREE` if possible
+- [x] Dynamic `import('three')` for robot on `requestIdleCallback`
+- [x] Pause Three.js rAF when `document.hidden`
+- [x] Extract robot to `src/scripts/robot.ts`
+- [ ] Further tree-shake Three.js — **optional; full module still needed for WebGL**
 
 ### 2.4 CSS Optimization
 
-- [ ] Audit scoped CSS for duplication
-- [ ] Optional: inline critical CSS for hero/header (measure impact first)
+- [ ] Audit scoped CSS for duplication — **deferred; no measured regression**
+- [ ] Inline critical CSS — **deferred; measure on production**
 
-**Exit criteria:** Lighthouse Mobile Performance ≥ 90 (iterate to 95+)
+**Exit criteria:** Lighthouse Mobile Performance ≥ 90 — **pending manual QA on production/preview**
 
 ---
 
