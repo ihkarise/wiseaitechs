@@ -18,7 +18,7 @@
 | 6 | Deploy | wiseaitechs.online go-live | ✓ |
 | 7 | QA | Lighthouse 95+, full checklist | ✓ |
 
-**Current status:** Phase 2 complete (2026-08-03) → await manual QA before Phase 3.
+**Current status:** Phase 3 complete (2026-08-03) → await manual QA before Phase 4.
 
 ---
 
@@ -110,26 +110,26 @@
 
 ### 3.1 Landmarks & Navigation
 
-- [ ] Skip link ("Skip to main content")
-- [ ] Wrap content in `<main id="main-content">`
-- [ ] `aria-label` on `<nav>`
-- [ ] Mobile menu: hamburger button + drawer with focus trap
-- [ ] `:focus-visible` styles on all interactive elements
+- [x] Skip link ("Skip to main content")
+- [x] Wrap content in `<main id="main-content">`
+- [x] `aria-label` on `<nav>`
+- [x] Mobile menu: hamburger button + drawer with focus trap
+- [x] `:focus-visible` styles on all interactive elements
 
 ### 3.2 Component Fixes
 
-- [ ] Lightbox: `role="dialog"`, focus trap, `<button>` close
-- [ ] Gallery: `<button>` elements with `aria-label`
-- [ ] Form: `role="alert"` on errors, `role="status"` on success
-- [ ] Announcement: fix SR duplication, add `aria-label`
+- [x] Lightbox: `role="dialog"`, focus trap, `<button>` close
+- [x] Gallery: `<button>` elements with `aria-label`
+- [x] Form: `role="alert"` on errors, `role="status"` on success
+- [x] Announcement: `role="region"` + `aria-label`
 
 ### 3.3 Content Fixes
 
-- [ ] Add `#about` section to homepage (fixes broken nav)
-- [ ] Remove or fix dead `href="#"` links
+- [x] Add `#about` section to homepage (fixes broken nav)
+- [x] Remove or fix dead `href="#"` links (unavailable socials marked "coming soon")
 - [ ] Verify color contrast with automated tool
 
-**Exit criteria:** Lighthouse Accessibility 100, manual keyboard test pass
+**Exit criteria:** Lighthouse Accessibility 100, manual keyboard test pass — **pending manual QA on production/preview**
 
 ---
 
