@@ -1,9 +1,18 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
-const { title = 'WiseAitechs — Wise AI Techs for all medicos', description = 'AI tools and education for doctors, built in a real clinic in Kottayam, Kerala.' } = Astro.props;
+import SeoHead from '../components/seo/SeoHead.astro';
+import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
+
+const {
+  title = 'WiseAitechs — Wise AI Techs for all medicos',
+  description = 'AI tools and education for doctors, built in a real clinic in Kottayam, Kerala.',
+  image,
+  noindex = false,
+} = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -12,15 +21,20 @@ const { title = 'WiseAitechs — Wise AI Techs for all medicos', description = '
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <SeoHead title={title} description={description} image={image} noindex={noindex} />
+  <OrganizationSchema />
+  <slot name="head" />
+  <link rel="preload" href="/fonts/poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <AnnouncementBar />
   <Header />
-  <slot />
+  <main id="main-content">
+    <slot />
+  </main>
   <Footer />
   <script>
     const reveals = document.querySelectorAll('.reveal');

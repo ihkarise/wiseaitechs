@@ -7,9 +7,9 @@
     "social": {
       "instagram": "https://www.instagram.com/wiseaitechs",
       "facebook": "https://www.facebook.com/people/Wiseaitechs/61572366182699/",
-      "youtube": "#",
-      "linkedin": "#",
-      "googleBusiness": "#"
+      "youtube": "",
+      "linkedin": "",
+      "googleBusiness": ""
     }
   },
   "announcements": {
@@ -25,7 +25,7 @@
         "label": "Webinar",
         "text": "Clinic Systems 1.0 — invoice, token & stock tools",
         "cta": "Save your seat",
-        "link": "https://chat.whatsapp.com/IkhM3MAVUb6GbjlxsUMVy4"
+        "link": "/events/clinic-systems-webinar"
       },
       {
         "label": "We build",

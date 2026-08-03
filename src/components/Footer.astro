@@ -1,26 +1,53 @@
 ---
 import site from '../data/site.json';
+import BrandPicture from './BrandPicture.astro';
+import brandImages from '../data/brand-images.json';
 const s = site.brand.social;
+const icon = brandImages.logoIcon;
+
+const socialLinks = [
+  { label: 'Instagram', url: s.instagram },
+  { label: 'Facebook', url: s.facebook },
+  { label: 'YouTube', url: s.youtube },
+  { label: 'LinkedIn', url: s.linkedin },
+  { label: 'Google Business', url: s.googleBusiness },
+];
+
+function isLiveUrl(url: string) {
+  return Boolean(url && url !== '#' && url.startsWith('http'));
+}
 ---
 <footer class="site-footer">
   <div class="foot-row">
     <a class="nav-logo" href="/">
-      <img src="/assets/logo-icon.png" alt="WiseAitechs mark" style="height:28px;" />
+      <BrandPicture
+        asset={icon.asset}
+        fallback={icon.fallback}
+        alt="WiseAitechs mark"
+        width={icon.width}
+        height={icon.height}
+        widths={icon.widths}
+        sizes={icon.sizes}
+      />
       <span style="font-size:16px;">{site.brand.name}</span>
     </a>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Footer navigation">
       <a href="/#tools">Tools</a>
       <a href="/#modules">Sessions</a>
       <a href="/#community">Community</a>
       <a href="/work-with-us">Work with us</a>
       <a href="/#about">About</a>
-    </div>
-    <div class="foot-links">
-      <a href={s.instagram}>Instagram</a>
-      <a href={s.facebook}>Facebook</a>
-      <a href={s.youtube}>YouTube</a>
-      <a href={s.linkedin}>LinkedIn</a>
-      <a href={s.googleBusiness}>Google Business</a>
+    </nav>
+    <div class="foot-links" aria-label="Social media">
+      {socialLinks.map((link) =>
+        isLiveUrl(link.url) ? (
+          <a href={link.url} rel="noopener noreferrer">{link.label}</a>
+        ) : (
+          <span class="foot-link-unavailable" aria-disabled="true">
+            {link.label}<span class="sr-only"> (coming soon)</span>
+          </span>
+        )
+      )}
     </div>
   </div>
   <div class="foot-bottom">

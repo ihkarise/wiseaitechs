@@ -5,9 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "generate:images": "node scripts/generate-brand-images.mjs",
+    "generate:fonts": "node scripts/download-fonts.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
     "astro": "^5.0.0",
     "three": "^0.184.0"
   }

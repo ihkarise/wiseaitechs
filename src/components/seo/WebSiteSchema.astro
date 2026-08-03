@@ -1,0 +1,15 @@
+---
+const siteOrigin = Astro.site ?? new URL('https://wiseaitechs.online');
+const base = siteOrigin.href.replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'WiseAitechs',
+  url: base,
+  description: 'Wise AI Techs for all medicos — AI tools and education for doctors.',
+  inLanguage: 'en',
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

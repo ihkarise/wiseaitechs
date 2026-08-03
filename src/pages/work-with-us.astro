@@ -17,15 +17,15 @@ const wa = f.whatsappNumber
     <div class="ww-grid">
       <!-- FORM -->
       <div class="ww-card" id="form-card">
-        <form id="lead-form" novalidate>
+        <form id="lead-form" novalidate aria-describedby="form-err">
           <div class="field">
-            <label for="name">Your name <span>*</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
+            <label for="name">Your name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" />
           </div>
           <div class="two">
             <div class="field">
-              <label for="phone">Phone / WhatsApp <span>*</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+              <label for="phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" />
             </div>
             <div class="field">
               <label for="email">Email</label>
@@ -34,11 +34,11 @@ const wa = f.whatsappNumber
           </div>
           <div class="field">
             <label for="address">Clinic / city</label>
-            <input id="address" name="address" type="text" />
+            <input id="address" name="address" type="text" autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="requirement">What do you need? <span>*</span></label>
-            <textarea id="requirement" name="requirement" rows="3" placeholder="e.g. a way to track patient follow-ups automatically" required></textarea>
+            <label for="requirement">What do you need? <span aria-hidden="true">*</span></label>
+            <textarea id="requirement" name="requirement" rows="3" placeholder="e.g. a way to track patient follow-ups automatically" required aria-required="true"></textarea>
           </div>
           <div class="field">
             <label for="specs">Any specifications? <span class="opt">(optional)</span></label>
@@ -46,7 +46,7 @@ const wa = f.whatsappNumber
           </div>
           <button type="submit" class="btn btn-glow" id="submit-btn">Send my request</button>
           <p class="fineprint">We reply personally, usually within a day. No obligation.</p>
-          <p class="err" id="form-err" hidden></p>
+          <p class="err" id="form-err" role="alert" aria-live="assertive" hidden></p>
         </form>
       </div>
 
@@ -69,7 +69,7 @@ const wa = f.whatsappNumber
     </div>
 
     <!-- THANK YOU (hidden until submit) -->
-    <div class="ww-thanks" id="thanks" hidden>
+    <div class="ww-thanks" id="thanks" role="status" aria-live="polite" hidden>
       <div class="thanks-mark">✓</div>
       <h2>Got it — thank you.</h2>
       <p>We've received your request and we'll reach out personally on WhatsApp or email shortly. If you'd like, you can send a voice note now with anything you couldn't type.</p>
@@ -94,7 +94,7 @@ const wa = f.whatsappNumber
   label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;}
   label span{color:var(--wise-red);} label span.opt{color:var(--slate-gray);font-weight:500;}
   input,textarea{width:100%;font-family:var(--font);font-size:15px;color:var(--deep-navy);background:var(--soft-bg);border:1px solid var(--border-gray);border-radius:12px;padding:12px 14px;transition:border-color .2s ease,box-shadow .2s ease;}
-  input:focus,textarea:focus{outline:none;border-color:var(--ai-glow);box-shadow:0 0 0 3px rgba(59,130,246,0.15);background:#fff;}
+  input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ai-glow);box-shadow:0 0 0 3px rgba(59,130,246,0.15);background:#fff;}
   textarea{resize:vertical;}
   #submit-btn{width:100%;margin-top:6px;}
   .fineprint{font-size:13px;color:var(--slate-gray);text-align:center;margin-top:12px;}
@@ -139,11 +139,25 @@ const wa = f.whatsappNumber
       el.style.opacity = 0.5; el.title = 'Add your WhatsApp number in site.json';
     });
 
-    function showError(msg) { errEl.textContent = msg; errEl.hidden = false; }
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      ['name', 'phone', 'requirement'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('aria-invalid', 'true');
+      });
+    }
+
+    function clearFieldErrors() {
+      errEl.hidden = true;
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) {
+        el.removeAttribute('aria-invalid');
+      });
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      errEl.hidden = true;
+      clearFieldErrors();
       var v = function (id) { return (document.getElementById(id).value || '').trim(); };
       var name = v('name'), phone = v('phone'), email = v('email'),
           address = v('address'), requirement = v('requirement'), specs = v('specs');
@@ -159,7 +173,10 @@ const wa = f.whatsappNumber
         document.getElementById('form-card').hidden = true;
         var side = document.querySelector('.ww-side'); if (side) side.hidden = true;
         var head = document.querySelector('.ww-head'); if (head) head.hidden = true;
-        document.getElementById('thanks').hidden = false;
+        var thanks = document.getElementById('thanks');
+        thanks.hidden = false;
+        thanks.setAttribute('tabindex', '-1');
+        thanks.focus();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 

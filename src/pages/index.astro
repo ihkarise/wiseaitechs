@@ -2,14 +2,30 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import BrandPicture from '../components/BrandPicture.astro';
+import WebSiteSchema from '../components/seo/WebSiteSchema.astro';
 import site from '../data/site.json';
+import brandImages from '../data/brand-images.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const c = site.nextCourse;
 const joinUrl = site.brand.communityUrl;
 const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announced in the community';
+const logoFull = brandImages.logoFull;
+const logoMono = brandImages.logoMono;
+const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}w.avif ${w}w`).join(', ');
 ---
 <BaseLayout>
+  <WebSiteSchema slot="head" />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={lcpAvifSrcset}
+    imagesizes={logoFull.sizes}
+    type="image/avif"
+    fetchpriority="high"
+  />
   <!-- 3D AI robot — sits top-right, reacts to scroll -->
   <div id="robot-wrap" aria-hidden="true"><canvas id="robot-canvas"></canvas></div>
 
@@ -43,7 +59,17 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   </div>
 
   <section class="hero">
-    <img class="lockup hero-anim d1" src="/assets/logo-full.png" alt="WiseAitechs — Wise AI Techs for all medicos" />
+    <BrandPicture
+      class="lockup hero-anim d1"
+      asset={logoFull.asset}
+      fallback={logoFull.fallback}
+      alt="WiseAitechs — Wise AI Techs for all medicos"
+      width={logoFull.width}
+      height={logoFull.height}
+      widths={logoFull.widths}
+      sizes={logoFull.sizes}
+      priority={true}
+    />
     <h1 class="hero-anim d2">Doctors can build with AI.</h1>
     <p class="sub hero-anim d3">Dr. Libin Job opens up his own clinic's AI systems so every doctor in the WiseAitechs community can build, automate and teach the same way — in English, Malayalam and Hindi.</p>
     <div class="hero-ctas hero-anim d4">
@@ -53,7 +79,16 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   </section>
 
   <section class="statement">
-    <img class="reveal" src="/assets/logo-mono.png" alt="" />
+    <BrandPicture
+      class="reveal"
+      asset={logoMono.asset}
+      fallback={logoMono.fallback}
+      alt=""
+      width={logoMono.width}
+      height={logoMono.height}
+      widths={logoMono.widths}
+      sizes={logoMono.sizes}
+    />
     <p class="reveal">Most AI training stops at prompts. WiseAitechs stops at nothing — <strong>every session ends with a working tool</strong> you can use Monday morning.</p>
   </section>
 
@@ -94,6 +129,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
       <div class="section-head reveal">
         <span class="caption">Learn in order, or jump in</span>
         <h2>Educational modules</h2>
+        <p class="section-link reveal"><a href="/events">View all sessions &amp; webinars →</a></p>
       </div>
       <div class="grid3">
         <div class="module-card reveal">
@@ -128,9 +164,9 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
         <h2>From stranger to builder, in three steps</h2>
       </div>
       <div class="workflow reveal">
-        <div class="wf-step"><div class="wf-num">1</div><h4>Join the community</h4><p>One free WhatsApp group. No course fee to look around.</p></div>
-        <div class="wf-step"><div class="wf-num">2</div><h4>Ask in Discussion</h4><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
-        <div class="wf-step"><div class="wf-num">3</div><h4>Get your session link</h4><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
+        <div class="wf-step"><div class="wf-num">1</div><h3>Join the community</h3><p>One free WhatsApp group. No course fee to look around.</p></div>
+        <div class="wf-step"><div class="wf-num">2</div><h3>Ask in Discussion</h3><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
+        <div class="wf-step"><div class="wf-num">3</div><h3>Get your session link</h3><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
       </div>
     </div>
   </section>
@@ -140,6 +176,16 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
       <h2 class="reveal">Doctors invite doctors.</h2>
       <p class="reveal">Every tool on this page started as something my own clinic needed. Join the WhatsApp community to see what's next, ask questions in Discussion, and bring a colleague who'd want the same thing.</p>
       <div class="reveal"><a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="caption">About</span>
+        <h2>Built in a real clinic, for real doctors.</h2>
+      </div>
+      <p class="reveal about-text">WiseAitechs started in Dr. Libin Job's clinic in Kottayam, Kerala. Every tool on this site began as something his own practice needed — now shared in English, Malayalam and Hindi so other medicos can build the same way.</p>
     </div>
   </section>
 
@@ -158,7 +204,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   @media (max-width:860px){ .build-band{padding:32px 26px;} .build-band h2{font-size:22px;} }
 
   .hero{padding:112px 40px 80px;text-align:center;background:radial-gradient(circle at 50% -10%,#EEF3FF 0%,var(--soft-bg) 55%);}
-  .hero img.lockup{height:154px;margin:0 auto 40px;}
+  .hero :global(img.lockup){height:154px;width:auto;margin:0 auto 40px;display:block;}
   .hero h1{font-size:58px;font-weight:800;line-height:1.12;max-width:780px;margin:0 auto 22px;letter-spacing:-0.015em;}
   .hero .sub{font-size:18px;color:var(--slate-gray);max-width:580px;margin:0 auto 40px;}
   .hero-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
@@ -167,7 +213,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   .hero-anim.d3{animation-delay:.31s;} .hero-anim.d4{animation-delay:.44s;}
 
   .statement{background:var(--deep-navy);color:var(--white);padding:96px 40px;text-align:center;}
-  .statement img{height:46px;margin:0 auto 30px;opacity:.85;}
+  .statement :global(img){height:46px;width:auto;margin:0 auto 30px;opacity:.85;display:block;}
   .statement p{font-size:30px;font-weight:600;line-height:1.45;max-width:780px;margin:0 auto;}
   .statement p strong{color:var(--ai-glow);font-weight:700;}
 
@@ -175,6 +221,9 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   .section-head{text-align:center;max-width:620px;margin:0 auto 60px;}
   .section-head .caption{display:block;margin-bottom:12px;}
   .section-head h2{font-size:38px;font-weight:700;letter-spacing:-0.01em;}
+  .section-head .section-link{margin-top:14px;font-size:15px;font-weight:600;}
+  .section-head .section-link a{color:var(--wise-blue);}
+  .section-head .section-link a:hover{color:var(--wise-blue-dark);}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch;}
 
 
@@ -197,7 +246,10 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   .workflow::before{content:"";position:absolute;top:26px;left:16.66%;right:16.66%;height:2px;background:var(--light-gray);z-index:0;}
   .wf-step{position:relative;z-index:1;text-align:center;padding:0 12px;}
   .wf-num{width:52px;height:52px;border-radius:50%;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 0 6px var(--white);}
-  .wf-step h4{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
+  .wf-step h3{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
+
+  .about{text-align:center;}
+  .about-text{max-width:720px;margin:0 auto;font-size:18px;color:var(--slate-gray);line-height:1.65;}
 
   .community{background:radial-gradient(circle at 50% 120%,#EEF3FF 0%,var(--white) 60%);text-align:center;}
   .community h2{font-size:38px;font-weight:700;margin-bottom:16px;letter-spacing:-0.01em;}
@@ -208,7 +260,7 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   .final-cta p{color:#CBD5E1;max-width:540px;margin:0 auto 36px;font-size:17px;}
 
   @media (max-width:860px){
-    .hero{padding:80px 24px 56px;} .hero h1{font-size:38px;} .hero img.lockup{height:120px;}
+    .hero{padding:80px 24px 56px;} .hero h1{font-size:38px;} .hero :global(img.lockup){height:120px;}
     .statement{padding:64px 24px;} .statement p{font-size:22px;}
     .section{padding:64px 24px;} .section-head h2,.community h2{font-size:28px;}
     .grid3{grid-template-columns:1fr;}
@@ -226,85 +278,9 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   @media (prefers-reduced-motion: reduce){ #robot-wrap{display:none;} #robo-hand{display:none;} }
 </style>
 
-<!-- 3D AI robot that reacts to scroll (Three.js bundled into the site) -->
+<!-- 3D AI robot — Three.js lazy-loaded after idle -->
 <script>
-  import * as THREE from 'three';
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var wrap = document.getElementById('robot-wrap');
-  var canvas = document.getElementById('robot-canvas');
-  if (!wrap || !canvas) return;
-
-  var w = wrap.clientWidth, h = wrap.clientHeight;
-  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(w, h, false);
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-  camera.position.set(0, 0, 6.4);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-  var dir = new THREE.DirectionalLight(0xffffff, 0.9); dir.position.set(3, 5, 4); scene.add(dir);
-  var pt = new THREE.PointLight(0x3B82F6, 0.9, 20); pt.position.set(-2, 1, 3); scene.add(pt);
-
-  var matWhite = new THREE.MeshStandardMaterial({ color: 0xeef3fb, metalness: 0.35, roughness: 0.5 });
-  var matNavy  = new THREE.MeshStandardMaterial({ color: 0x243E8F, metalness: 0.45, roughness: 0.45 });
-  var matGlow  = new THREE.MeshStandardMaterial({ color: 0x3B82F6, emissive: 0x3B82F6, emissiveIntensity: 1.0, roughness: 0.3 });
-  var matRed   = new THREE.MeshStandardMaterial({ color: 0xD61F4B, emissive: 0xD61F4B, emissiveIntensity: 0.5, roughness: 0.4 });
-
-  var robot = new THREE.Group();
-  var head = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 1.8), matWhite); robot.add(head);
-  var face = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.2, 0.12), matNavy); face.position.set(0, 0.05, 0.92); robot.add(face);
-  var eyeG = new THREE.SphereGeometry(0.18, 18, 18);
-  var eyeL = new THREE.Mesh(eyeG, matGlow); eyeL.position.set(-0.42, 0.18, 1.0); robot.add(eyeL);
-  var eyeR = new THREE.Mesh(eyeG, matGlow); eyeR.position.set(0.42, 0.18, 1.0); robot.add(eyeR);
-  var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.09, 0.09), matGlow); mouth.position.set(0, -0.32, 1.0); robot.add(mouth);
-  var earGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.32, 18);
-  var earL = new THREE.Mesh(earGeo, matNavy); earL.rotation.z = Math.PI / 2; earL.position.set(-1.22, 0, 0); robot.add(earL);
-  var earR = earL.clone(); earR.position.set(1.22, 0, 0); robot.add(earR);
-  var stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 12), matNavy); stick.position.set(0, 1.2, 0); robot.add(stick);
-  var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), matRed); bulb.position.set(0, 1.55, 0); robot.add(bulb);
-  scene.add(robot);
-
-  var scrollN = 0;
-  function onScroll() {
-    var max = Math.max(1, document.body.scrollHeight - window.innerHeight);
-    scrollN = window.scrollY / max;
-    wrap.style.transform = 'translateY(' + Math.min(70, window.scrollY * 0.06) + 'px)';
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  var mx = 0, my = 0;
-  window.addEventListener('mousemove', function (e) {
-    mx = (e.clientX / window.innerWidth - 0.5);
-    my = (e.clientY / window.innerHeight - 0.5);
-  });
-  window.addEventListener('resize', function () {
-    w = wrap.clientWidth; h = wrap.clientHeight;
-    if (!w || !h) return;
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-  });
-
-  var clock = new THREE.Clock();
-  (function loop() {
-    requestAnimationFrame(loop);
-    var t = clock.getElapsedTime();
-    robot.position.y = Math.sin(t * 1.4) * 0.12;
-    var tx = 0.15 + scrollN * 0.55;             // looks down as you scroll
-    var ty = Math.sin(t * 0.6) * 0.25 + mx * 0.5;
-    robot.rotation.x += (tx - robot.rotation.x) * 0.06;
-    robot.rotation.y += (ty - robot.rotation.y) * 0.06;
-    matGlow.emissiveIntensity = 0.9 + Math.sin(t * 3) * 0.3;
-    matRed.emissiveIntensity = 0.4 + Math.abs(Math.sin(t * 2)) * 0.6;
-    camera.position.x += (mx * 0.6 - camera.position.x) * 0.05;
-    camera.position.y += (-my * 0.4 - camera.position.y) * 0.05;
-    camera.lookAt(0, 0, 0);
-    renderer.render(scene, camera);
-  })();
-})();
+  import '../scripts/robot';
 </script>
 
 <!-- robotic hand taps a card, then opens it -->
