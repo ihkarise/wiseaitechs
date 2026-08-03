@@ -18,7 +18,7 @@
 | 6 | Deploy | wiseaitechs.online go-live | ✓ |
 | 7 | QA | Lighthouse 95+, full checklist | ✓ |
 
-**Current status:** Phase 3 complete (2026-08-03) → await manual QA before Phase 4.
+**Current status:** Phase 4 complete (2026-08-03) → await manual QA before Phase 5.
 
 ---
 
@@ -139,31 +139,31 @@
 
 ### 4.1 Content Layer
 
-- [ ] Add `events` collection in `content.config.ts`
-- [ ] Schema: title, slug, date, time, location, description, status, registrationUrl
-- [ ] Sample event markdown files
+- [x] Add `events` collection in `content.config.ts`
+- [x] Schema: title, slug, date, time, location, description, status, registrationUrl
+- [x] Sample event markdown files
 
 ### 4.2 Components
 
-- [ ] `EventCard.astro` — card for listing page
-- [ ] `EventRegistrationForm.astro` — validated form
-- [ ] `src/lib/events.ts` — shared utilities (date formatting, validation)
+- [x] `EventCard.astro` — card for listing page
+- [x] `EventRegistrationForm.astro` — validated form
+- [x] `src/lib/events.ts` — shared utilities (date formatting, validation)
 
 ### 4.3 Pages
 
-- [ ] `/events` — event listing with cards
-- [ ] `/events/[slug]` — event detail
-- [ ] `/events/register` — registration form (query param or path)
-- [ ] `/events/success` — confirmation page
-- [ ] Calendar integration placeholder (`.ics` download or "Add to Google Calendar" stub)
+- [x] `/events` — event listing with cards
+- [x] `/events/[slug]` — event detail
+- [x] `/events/register` — registration form (query param or path)
+- [x] `/events/success` — confirmation page
+- [x] Calendar integration placeholder (`.ics` download or "Add to Google Calendar" stub)
 
 ### 4.4 Integration
 
-- [ ] Link from homepage modules section or announcement bar
-- [ ] Add to sitemap
-- [ ] SEO metadata per event page
+- [x] Link from homepage modules section or announcement bar
+- [x] Add to sitemap
+- [x] SEO metadata per event page
 
-**Design constraint:** Match existing card/section aesthetic — no new design language.
+**Exit criteria:** Events flow works end-to-end — **pending manual QA**
 
 ---
 
