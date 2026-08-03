@@ -1,0 +1,38 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  startDate: string;
+  location: string;
+  url: string;
+  status: string;
+}
+
+const { name, description, startDate, location, url, status } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name,
+  description,
+  startDate,
+  eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+  eventStatus: status === 'cancelled'
+    ? 'https://schema.org/EventCancelled'
+    : status === 'past'
+      ? 'https://schema.org/EventScheduled'
+      : 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'VirtualLocation',
+    url: location.includes('http') ? location : url,
+    name: location,
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: 'WiseAitechs',
+    url: Astro.site?.href?.replace(/\/$/, '') ?? 'https://wiseaitechs.online',
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

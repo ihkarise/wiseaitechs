@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/events/EventCard.astro';
+import { sortEvents } from '../../lib/events';
+
+const events = sortEvents(await getCollection('events'));
+const upcoming = events.filter((e) => e.data.status === 'upcoming');
+const past = events.filter((e) => e.data.status !== 'upcoming');
+---
+<BaseLayout
+  title="Events & sessions — WiseAitechs"
+  description="Live sessions and webinars for doctors learning to build with AI — taught from a real clinic in Kottayam, Kerala."
+>
+  <section class="events-page">
+    <div class="wrap">
+      <div class="events-head reveal">
+        <span class="caption">Live sessions</span>
+        <h1>Events &amp; webinars</h1>
+        <p class="lead">Join a live session or webinar from the WiseAitechs community — practical AI for doctors, in English, Malayalam and Hindi.</p>
+      </div>
+
+      {upcoming.length > 0 && (
+        <div class="events-block reveal">
+          <h2>Upcoming</h2>
+          <div class="events-grid">
+            {upcoming.map((e) => (
+              <EventCard
+                slug={e.id}
+                title={e.data.title}
+                date={e.data.date}
+                time={e.data.time}
+                location={e.data.location}
+                description={e.data.description}
+                status={e.data.status}
+                coverColor={e.data.coverColor}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {past.length > 0 && (
+        <div class="events-block reveal">
+          <h2>Past sessions</h2>
+          <div class="events-grid">
+            {past.map((e) => (
+              <EventCard
+                slug={e.id}
+                title={e.data.title}
+                date={e.data.date}
+                time={e.data.time}
+                location={e.data.location}
+                description={e.data.description}
+                status={e.data.status}
+                coverColor={e.data.coverColor}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .events-page{padding:72px 0 96px;}
+  .events-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .events-head .caption{display:block;margin-bottom:12px;}
+  .events-head h1{font-size:42px;font-weight:800;letter-spacing:-0.02em;line-height:1.12;}
+  .events-head .lead{font-size:18px;color:var(--slate-gray);margin-top:16px;}
+  .events-block{margin-bottom:56px;}
+  .events-block h2{font-size:28px;font-weight:700;margin-bottom:28px;letter-spacing:-0.01em;}
+  .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch;}
+  @media (max-width:860px){
+    .events-page{padding:48px 0 72px;}
+    .events-head h1{font-size:32px;}
+    .events-grid{grid-template-columns:1fr;}
+  }
+</style>
