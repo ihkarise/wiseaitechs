@@ -12,8 +12,10 @@ interface Props {
   widths: number[];
   sizes: string;
   class?: string;
-  /** LCP / above-the-fold: fetchpriority=high, no lazy loading */
+  /** LCP / above-the-fold: fetchpriority=high, eager loading */
   priority?: boolean;
+  /** Set false for above-the-fold images that are not LCP (e.g. header logo) */
+  lazy?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   sizes,
   class: className,
   priority = false,
+  lazy = !priority,
 } = Astro.props;
 
 const base = `/assets/${asset}`;
@@ -49,7 +52,7 @@ const webpSrcset = srcset('webp');
     sizes={sizes}
     class={className}
     fetchpriority={priority ? 'high' : undefined}
-    loading={priority ? 'eager' : 'lazy'}
+    loading={lazy ? 'lazy' : 'eager'}
     decoding={priority ? 'auto' : 'async'}
   />
 </picture>

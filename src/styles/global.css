@@ -36,6 +36,7 @@ header.site-header.scrolled{border-bottom-color:var(--light-gray);box-shadow:0 4
 .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;max-width:1200px;margin:0 auto;}
 .nav-logo{display:flex;align-items:center;gap:10px;}
 .nav-logo img{height:34px;width:auto;}
+.site-footer .nav-logo img{height:28px;}
 .nav-logo span{font-weight:700;font-size:18px;letter-spacing:-0.01em;}
 .navlinks{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500;color:var(--slate-gray);}
 .navlinks a{position:relative;padding:4px 0;transition:color .2s ease;}

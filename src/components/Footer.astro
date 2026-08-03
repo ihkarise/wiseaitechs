@@ -1,11 +1,22 @@
 ---
 import site from '../data/site.json';
+import BrandPicture from './BrandPicture.astro';
+import brandImages from '../data/brand-images.json';
 const s = site.brand.social;
+const icon = brandImages.logoIcon;
 ---
 <footer class="site-footer">
   <div class="foot-row">
     <a class="nav-logo" href="/">
-      <img src="/assets/logo-icon.png" alt="WiseAitechs mark" style="height:28px;" />
+      <BrandPicture
+        asset={icon.asset}
+        fallback={icon.fallback}
+        alt="WiseAitechs mark"
+        width={icon.width}
+        height={icon.height}
+        widths={icon.widths}
+        sizes={icon.sizes}
+      />
       <span style="font-size:16px;">{site.brand.name}</span>
     </a>
     <div class="foot-links">

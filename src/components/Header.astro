@@ -1,10 +1,22 @@
 ---
 import site from '../data/site.json';
+import BrandPicture from './BrandPicture.astro';
+import brandImages from '../data/brand-images.json';
+const icon = brandImages.logoIcon;
 ---
 <header class="site-header" id="site-header">
   <nav class="nav">
     <a class="nav-logo" href="/">
-      <img src="/assets/logo-icon.png" alt="WiseAitechs mark" />
+      <BrandPicture
+        asset={icon.asset}
+        fallback={icon.fallback}
+        alt="WiseAitechs mark"
+        width={icon.width}
+        height={icon.height}
+        widths={icon.widths}
+        sizes={icon.sizes}
+        lazy={false}
+      />
       <span>{site.brand.name}</span>
     </a>
     <div class="navlinks">
