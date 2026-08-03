@@ -1,0 +1,272 @@
+# 11 — Implementation Plan
+
+> **Status:** Phase 0 complete. This roadmap governs all production code changes.
+> **Principle:** Incremental improvements. Preserve identity. Never rewrite from scratch.
+
+---
+
+## Phase Overview
+
+| Phase | Name | Deliverable | Code changes? |
+|-------|------|-------------|---------------|
+| 0 | Understand | 15 docs in `/docs` | ✗ Docs only |
+| 1 | Foundation | Config, SEO infra, security headers | ✓ |
+| 2 | Performance | Images, fonts, JS splitting | ✓ |
+| 3 | Accessibility | Nav, landmarks, focus, a11y fixes | ✓ |
+| 4 | Features | Events system, contact system | ✓ |
+| 5 | Content | About section, real URLs, screenshots | ✓ |
+| 6 | Deploy | wiseaitechs.online go-live | ✓ |
+| 7 | QA | Lighthouse 95+, full checklist | ✓ |
+
+**Current status:** Phase 0 complete → ready to begin Phase 1.
+
+---
+
+## Phase 1 — Foundation (Config & SEO Infrastructure)
+
+**Goal:** Establish production config without changing visual design.
+
+### 1.1 Site URL Configuration
+
+- [ ] Add `SITE_URL` env var support in `astro.config.mjs` (default: `https://wiseaitechs.online`)
+- [ ] Create `.env.example` documenting variables
+- [ ] Update `site.json` to use relative paths only (no localhost)
+
+### 1.2 SEO Head Component
+
+- [ ] Create `src/components/seo/SeoHead.astro`
+  - Canonical URL
+  - Open Graph tags
+  - Twitter Card tags
+  - Optional per-page `ogImage`
+- [ ] Integrate into `BaseLayout.astro`
+- [ ] Create `public/og-default.jpg` (1200×630 brand image)
+
+### 1.3 Sitemap & Robots
+
+- [ ] Install `@astrojs/sitemap` integration
+- [ ] Add `public/robots.txt` with sitemap reference
+- [ ] Verify all 7 routes appear in sitemap
+
+### 1.4 Structured Data
+
+- [ ] Organization JSON-LD in `BaseLayout`
+- [ ] SoftwareApplication schema on project pages
+- [ ] BreadcrumbList on project pages
+
+### 1.5 Web Manifest
+
+- [ ] Create `public/manifest.webmanifest`
+- [ ] Link from `BaseLayout`
+- [ ] Generate icon sizes from `logo-icon.png`
+
+### 1.6 Security Headers
+
+- [ ] Add `public/_headers` (Netlify/Cloudflare) OR document server config
+- [ ] CSP policy (allow self, fonts, Google Apps Script, WhatsApp)
+- [ ] HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy
+
+**Exit criteria:** Lighthouse SEO ≥ 95, Best Practices ≥ 90
+
+---
+
+## Phase 2 — Performance Optimization
+
+**Goal:** Hit LCP < 1.8s, reduce JS payload, optimize images.
+
+### 2.1 Image Pipeline
+
+- [ ] Convert logos to WebP + AVIF with PNG fallback (`<picture>`)
+- [ ] Add explicit `width` and `height` on all images
+- [ ] `fetchpriority="high"` on hero logo
+- [ ] `loading="lazy"` on below-fold images
+- [ ] Compress `logo-mono.png` (600KB → <50KB target)
+- [ ] Set up `public/images/projects/` with optimized screenshots
+
+### 2.2 Font Optimization
+
+- [ ] Self-host Poppins (weights 400, 600, 700, 800 — Latin subset)
+- [ ] Add `preload` for primary woff2
+- [ ] Remove Google Fonts CDN links
+- [ ] `font-display: swap` in `@font-face`
+
+### 2.3 JavaScript Optimization
+
+- [ ] Dynamic `import('three')` for robot (load on idle/visible)
+- [ ] Pause Three.js rAF when `document.hidden` or robot off-screen
+- [ ] Extract inline scripts to `src/scripts/` modules where beneficial
+- [ ] Verify tree-shaking — avoid `import * as THREE` if possible
+
+### 2.4 CSS Optimization
+
+- [ ] Audit scoped CSS for duplication
+- [ ] Optional: inline critical CSS for hero/header (measure impact first)
+
+**Exit criteria:** Lighthouse Mobile Performance ≥ 90 (iterate to 95+)
+
+---
+
+## Phase 3 — Accessibility
+
+**Goal:** WCAG 2.2 AA compliance, Lighthouse Accessibility 100.
+
+### 3.1 Landmarks & Navigation
+
+- [ ] Skip link ("Skip to main content")
+- [ ] Wrap content in `<main id="main-content">`
+- [ ] `aria-label` on `<nav>`
+- [ ] Mobile menu: hamburger button + drawer with focus trap
+- [ ] `:focus-visible` styles on all interactive elements
+
+### 3.2 Component Fixes
+
+- [ ] Lightbox: `role="dialog"`, focus trap, `<button>` close
+- [ ] Gallery: `<button>` elements with `aria-label`
+- [ ] Form: `role="alert"` on errors, `role="status"` on success
+- [ ] Announcement: fix SR duplication, add `aria-label`
+
+### 3.3 Content Fixes
+
+- [ ] Add `#about` section to homepage (fixes broken nav)
+- [ ] Remove or fix dead `href="#"` links
+- [ ] Verify color contrast with automated tool
+
+**Exit criteria:** Lighthouse Accessibility 100, manual keyboard test pass
+
+---
+
+## Phase 4 — Event System (New Feature)
+
+**Goal:** Reusable event module per requirements.
+
+### 4.1 Content Layer
+
+- [ ] Add `events` collection in `content.config.ts`
+- [ ] Schema: title, slug, date, time, location, description, status, registrationUrl
+- [ ] Sample event markdown files
+
+### 4.2 Components
+
+- [ ] `EventCard.astro` — card for listing page
+- [ ] `EventRegistrationForm.astro` — validated form
+- [ ] `src/lib/events.ts` — shared utilities (date formatting, validation)
+
+### 4.3 Pages
+
+- [ ] `/events` — event listing with cards
+- [ ] `/events/[slug]` — event detail
+- [ ] `/events/register` — registration form (query param or path)
+- [ ] `/events/success` — confirmation page
+- [ ] Calendar integration placeholder (`.ics` download or "Add to Google Calendar" stub)
+
+### 4.4 Integration
+
+- [ ] Link from homepage modules section or announcement bar
+- [ ] Add to sitemap
+- [ ] SEO metadata per event page
+
+**Design constraint:** Match existing card/section aesthetic — no new design language.
+
+---
+
+## Phase 5 — Contact System (New Feature)
+
+**Goal:** Unified contact hub alongside existing work-with-us.
+
+### 5.1 Contact Page
+
+- [ ] `/contact` page with:
+  - Contact form (reuse form patterns from work-with-us)
+  - WhatsApp button
+  - Email mailto link (add to site.json)
+  - Google Maps embed placeholder (Kottayam clinic location)
+
+### 5.2 Shared Form Module
+
+- [ ] Extract `src/lib/forms.ts` — validation, sanitization, submission
+- [ ] Sanitize all user inputs before display/submission
+- [ ] Shared success/error UI component
+
+### 5.3 Navigation
+
+- [ ] Add Contact to header/footer (or clarify Work with us vs Contact distinction)
+
+---
+
+## Phase 6 — Content & Polish
+
+### 6.1 Content Updates
+
+- [ ] Replace GitHub `#` placeholders with real URLs (when available)
+- [ ] Add project cover images and gallery screenshots
+- [ ] Update social links in `site.json`
+- [ ] Extract modules to `site.json` or content collection (maintainability)
+
+### 6.2 Code Quality
+
+- [ ] Add `npm run check` (astro check) to CI
+- [ ] Extract `SectionHead.astro`, `CtaBand.astro` (DRY)
+- [ ] Deduplicate nav links into shared config
+- [ ] Fix AnnouncementBar fragment key warning
+
+### 6.3 Developer Experience
+
+- [ ] Update README with production build instructions
+- [ ] Extend AGENTS.md with new routes and patterns
+
+---
+
+## Phase 7 — Deployment to wiseaitechs.online
+
+See `12_DEPLOYMENT_GUIDE.md` and `13_DNS_SETUP_GUIDE.md`.
+
+- [ ] Configure DNS
+- [ ] Set up hosting (GitLab Pages + custom domain OR Cloudflare Pages)
+- [ ] Enable HTTPS
+- [ ] Set production env vars
+- [ ] Smoke test all routes
+- [ ] Submit sitemap to Google Search Console
+
+---
+
+## Phase 8 — Final QA
+
+See `14_LIGHTHOUSE_CHECKLIST.md` and `15_FINAL_QA_CHECKLIST.md`.
+
+---
+
+## Implementation Order (Recommended Sprint Sequence)
+
+```
+Sprint 1: Phase 1 (Foundation) + Phase 3.1 (skip link, main, focus)
+Sprint 2: Phase 2 (Performance — images, fonts, Three.js lazy load)
+Sprint 3: Phase 3 (Remaining a11y) + Phase 5.2 (form module)
+Sprint 4: Phase 4 (Events) + Phase 5 (Contact)
+Sprint 5: Phase 6 (Content polish) + Phase 7 (Deploy)
+Sprint 6: Phase 8 (QA + Lighthouse tuning)
+```
+
+---
+
+## Risk Register
+
+| Risk | Mitigation |
+|------|------------|
+| Three.js lazy load breaks robot timing | Feature-detect WebGL; test on target devices |
+| CSP blocks Google Apps Script form | Whitelist `script.google.com` in form-action |
+| Domain DNS propagation delay | Deploy to staging subdomain first |
+| Image conversion changes visual quality | Side-by-side comparison before replacing |
+| Mobile nav changes header layout | Match existing spacing tokens exactly |
+
+---
+
+## Definition of Done (Project)
+
+- [ ] All 15 documentation files accurate and committed
+- [ ] Lighthouse targets met (mobile + desktop)
+- [ ] WCAG 2.2 AA manual audit pass
+- [ ] `https://wiseaitechs.online` live with HTTPS
+- [ ] No console errors on any page
+- [ ] No broken links
+- [ ] Events + Contact systems functional
+- [ ] Deployment + DNS guides validated by non-coder walkthrough
