@@ -10,7 +10,7 @@ const sameAs = [
   social.youtube,
   social.linkedin,
   social.googleBusiness,
-].filter((url) => url && url !== '#');
+].filter((url) => url && url !== '#' && url.startsWith('http'));
 
 const schema = {
   '@context': 'https://schema.org',
