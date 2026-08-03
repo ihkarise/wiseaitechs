@@ -12,6 +12,7 @@ const c = site.nextCourse;
 const joinUrl = site.brand.communityUrl;
 const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announced in the community';
 const logoFull = brandImages.logoFull;
+const logoMono = brandImages.logoMono;
 const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}w.avif ${w}w`).join(', ');
 ---
 <BaseLayout>
@@ -78,7 +79,16 @@ const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}
   </section>
 
   <section class="statement">
-    <img class="reveal" src="/assets/logo-mono.png" alt="" />
+    <BrandPicture
+      class="reveal"
+      asset={logoMono.asset}
+      fallback={logoMono.fallback}
+      alt=""
+      width={logoMono.width}
+      height={logoMono.height}
+      widths={logoMono.widths}
+      sizes={logoMono.sizes}
+    />
     <p class="reveal">Most AI training stops at prompts. WiseAitechs stops at nothing — <strong>every session ends with a working tool</strong> you can use Monday morning.</p>
   </section>
 
