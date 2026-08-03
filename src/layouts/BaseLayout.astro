@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
+import OrganizationSchema from '../components/seo/OrganizationSchema.astro';
 
 const {
   title = 'WiseAitechs — Wise AI Techs for all medicos',
@@ -19,6 +20,7 @@ const {
   <title>{title}</title>
   <meta name="description" content={description} />
   <SeoHead title={title} description={description} image={image} />
+  <OrganizationSchema />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
