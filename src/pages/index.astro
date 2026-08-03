@@ -163,9 +163,9 @@ const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}
         <h2>From stranger to builder, in three steps</h2>
       </div>
       <div class="workflow reveal">
-        <div class="wf-step"><div class="wf-num">1</div><h4>Join the community</h4><p>One free WhatsApp group. No course fee to look around.</p></div>
-        <div class="wf-step"><div class="wf-num">2</div><h4>Ask in Discussion</h4><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
-        <div class="wf-step"><div class="wf-num">3</div><h4>Get your session link</h4><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
+        <div class="wf-step"><div class="wf-num">1</div><h3>Join the community</h3><p>One free WhatsApp group. No course fee to look around.</p></div>
+        <div class="wf-step"><div class="wf-num">2</div><h3>Ask in Discussion</h3><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
+        <div class="wf-step"><div class="wf-num">3</div><h3>Get your session link</h3><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
       </div>
     </div>
   </section>
@@ -175,6 +175,16 @@ const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}
       <h2 class="reveal">Doctors invite doctors.</h2>
       <p class="reveal">Every tool on this page started as something my own clinic needed. Join the WhatsApp community to see what's next, ask questions in Discussion, and bring a colleague who'd want the same thing.</p>
       <div class="reveal"><a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="caption">About</span>
+        <h2>Built in a real clinic, for real doctors.</h2>
+      </div>
+      <p class="reveal about-text">WiseAitechs started in Dr. Libin Job's clinic in Kottayam, Kerala. Every tool on this site began as something his own practice needed — now shared in English, Malayalam and Hindi so other medicos can build the same way.</p>
     </div>
   </section>
 
@@ -232,7 +242,10 @@ const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}
   .workflow::before{content:"";position:absolute;top:26px;left:16.66%;right:16.66%;height:2px;background:var(--light-gray);z-index:0;}
   .wf-step{position:relative;z-index:1;text-align:center;padding:0 12px;}
   .wf-num{width:52px;height:52px;border-radius:50%;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 0 6px var(--white);}
-  .wf-step h4{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
+  .wf-step h3{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
+
+  .about{text-align:center;}
+  .about-text{max-width:720px;margin:0 auto;font-size:18px;color:var(--slate-gray);line-height:1.65;}
 
   .community{background:radial-gradient(circle at 50% 120%,#EEF3FF 0%,var(--white) 60%);text-align:center;}
   .community h2{font-size:38px;font-weight:700;margin-bottom:16px;letter-spacing:-0.01em;}
