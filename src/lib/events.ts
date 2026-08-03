@@ -69,44 +69,86 @@ export function parseEventTime(time: string): { hours: number; minutes: number }
   return { hours, minutes };
 }
 
-/** Google Calendar “template” URL (placeholder integration). */
-export function buildGoogleCalendarUrl(event: EventData, siteOrigin: string): string {
-  const { hours, minutes } = parseEventTime(event.time);
-  const start = new Date(event.date);
-  start.setUTCHours(hours - 5, minutes, 0, 0); // rough IST → UTC offset for stub
-  const end = new Date(start.getTime() + 90 * 60 * 1000);
-  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const EVENT_TIMEZONE = 'Asia/Kolkata';
+const IST_OFFSET_MINUTES = 5 * 60 + 30;
+const DEFAULT_DURATION_MS = 90 * 60 * 1000;
 
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** IST wall-clock start/end for an event (date from content + time string). */
+export function getEventWindow(event: EventData): { startUtc: Date; endUtc: Date; istLocal: string } {
+  const { hours, minutes } = parseEventTime(event.time);
+  const y = event.date.getUTCFullYear();
+  const mo = event.date.getUTCMonth();
+  const day = event.date.getUTCDate();
+  const startUtc = new Date(
+    Date.UTC(y, mo, day, hours, minutes - IST_OFFSET_MINUTES, 0, 0)
+  );
+  const endUtc = new Date(startUtc.getTime() + DEFAULT_DURATION_MS);
+  const istLocal = `${y}${pad2(mo + 1)}${pad2(day)}T${pad2(hours)}${pad2(minutes)}00`;
+  return { startUtc, endUtc, istLocal };
+}
+
+function formatUtcForCalendar(d: Date): string {
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z/, 'Z');
+}
+
+function utcToIstLocal(d: Date): string {
+  const ist = new Date(d.getTime() + IST_OFFSET_MINUTES * 60 * 1000);
+  return `${ist.getUTCFullYear()}${pad2(ist.getUTCMonth() + 1)}${pad2(ist.getUTCDate())}T${pad2(ist.getUTCHours())}${pad2(ist.getUTCMinutes())}00`;
+}
+
+function escapeIcsText(value: string): string {
+  return value.replace(/\n/g, '\\n').replace(/,/g, '\\,');
+}
+
+const ICS_TIMEZONE_BLOCK = [
+  'BEGIN:VTIMEZONE',
+  `TZID:${EVENT_TIMEZONE}`,
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0530',
+  'TZOFFSETTO:+0530',
+  'TZNAME:IST',
+  'DTSTART:19700101T000000',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+].join('\r\n');
+
+/** Google Calendar template URL (UTC timestamps derived from Asia/Kolkata). */
+export function buildGoogleCalendarUrl(event: EventData, siteOrigin: string): string {
+  const { startUtc, endUtc } = getEventWindow(event);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: event.title,
-    dates: `${fmt(start)}/${fmt(end)}`,
+    dates: `${formatUtcForCalendar(startUtc)}/${formatUtcForCalendar(endUtc)}`,
     details: `${event.description}\n\nMore: ${siteOrigin}/events/${event.id}/`,
     location: event.location,
+    ctz: EVENT_TIMEZONE,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
 export function buildIcsContent(event: EventData, siteOrigin: string): string {
-  const { hours, minutes } = parseEventTime(event.time);
-  const start = new Date(event.date);
-  start.setUTCHours(hours - 5, minutes, 0, 0);
-  const end = new Date(start.getTime() + 90 * 60 * 1000);
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z/, 'Z');
-  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z/, 'Z');
+  const { endUtc, istLocal } = getEventWindow(event);
+  const istEnd = utcToIstLocal(endUtc);
+  const stamp = formatUtcForCalendar(new Date());
 
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//WiseAitechs//Events//EN',
+    'CALSCALE:GREGORIAN',
+    ICS_TIMEZONE_BLOCK,
     'BEGIN:VEVENT',
     `UID:${event.id}@wiseaitechs.online`,
     `DTSTAMP:${stamp}`,
-    `DTSTART:${fmt(start)}`,
-    `DTEND:${fmt(end)}`,
-    `SUMMARY:${event.title.replace(/,/g, '\\,')}`,
-    `DESCRIPTION:${event.description.replace(/\n/g, '\\n').replace(/,/g, '\\,')}`,
-    `LOCATION:${event.location.replace(/,/g, '\\,')}`,
+    `DTSTART;TZID=${EVENT_TIMEZONE}:${istLocal}`,
+    `DTEND;TZID=${EVENT_TIMEZONE}:${istEnd}`,
+    `SUMMARY:${escapeIcsText(event.title)}`,
+    `DESCRIPTION:${escapeIcsText(event.description)}`,
+    `LOCATION:${escapeIcsText(event.location)}`,
     `URL:${siteOrigin}/events/${event.id}/`,
     'END:VEVENT',
     'END:VCALENDAR',

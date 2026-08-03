@@ -1,8 +1,40 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildGoogleCalendarUrl,
+  buildIcsContent,
+  type EventData,
+} from '../../lib/events';
 
 const events = await getCollection('events');
+const siteOrigin = (Astro.site ?? new URL('https://wiseaitechs.online')).href.replace(/\/$/, '');
+
+const calendarBySlug = Object.fromEntries(
+  events.map((e) => {
+    const eventData: EventData = {
+      id: e.id,
+      title: e.data.title,
+      date: e.data.date,
+      time: e.data.time,
+      location: e.data.location,
+      description: e.data.description,
+      status: e.data.status,
+      registrationUrl: e.data.registrationUrl,
+      coverColor: e.data.coverColor,
+      order: e.data.order,
+    };
+    return [
+      e.id,
+      {
+        title: e.data.title,
+        status: e.data.status,
+        gcalUrl: buildGoogleCalendarUrl(eventData, siteOrigin),
+        icsContent: buildIcsContent(eventData, siteOrigin),
+      },
+    ];
+  })
+);
 ---
 <BaseLayout
   title="Registration received — WiseAitechs"
@@ -28,28 +60,18 @@ const events = await getCollection('events');
   </section>
 </BaseLayout>
 
-<script is:inline define:vars={{ eventsJson: JSON.stringify(events.map((e) => ({
-  id: e.id,
-  title: e.data.title,
-  date: e.data.date.toISOString(),
-  time: e.data.time,
-  location: e.data.location,
-  description: e.data.description,
-  status: e.data.status,
-  coverColor: e.data.coverColor,
-  order: e.data.order,
-}))), }}>
+<script is:inline define:vars={{ calendarJson: JSON.stringify(calendarBySlug) }}>
   (function () {
     var params = new URLSearchParams(window.location.search);
     var slug = params.get('event');
-    var events = JSON.parse(eventsJson);
+    var calendarBySlug = JSON.parse(calendarJson);
     var card = document.getElementById('success-card');
     var msg = document.getElementById('success-msg');
     var hint = document.getElementById('cal-hint');
     if (card) card.focus();
 
     if (!slug || !msg) return;
-    var match = events.find(function (e) { return e.id === slug; });
+    var match = calendarBySlug[slug];
     if (!match) return;
     msg.textContent = "You're registered for " + match.title + ". We'll send the session link in your batch group before it goes live.";
 
@@ -57,34 +79,17 @@ const events = await getCollection('events');
     hint.hidden = false;
 
     var gcal = document.getElementById('gcal-link');
-    if (gcal) {
-      var start = new Date(match.date);
-      var dates = start.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-      var params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: match.title,
-        dates: dates + '/' + dates,
-        details: match.description,
-        location: match.location
-      });
-      gcal.href = 'https://calendar.google.com/calendar/render?' + params.toString();
-    }
+    if (gcal) gcal.href = match.gcalUrl;
 
     var icsBtn = document.getElementById('success-ics');
     if (icsBtn) {
       icsBtn.addEventListener('click', function () {
-        var lines = [
-          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WiseAitechs//EN','BEGIN:VEVENT',
-          'SUMMARY:' + match.title,
-          'LOCATION:' + match.location,
-          'DESCRIPTION:' + match.description,
-          'END:VEVENT','END:VCALENDAR'
-        ];
-        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+        var blob = new Blob([match.icsContent], { type: 'text/calendar;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = slug + '.ics';
         a.click();
+        URL.revokeObjectURL(a.href);
       });
     }
   })();
