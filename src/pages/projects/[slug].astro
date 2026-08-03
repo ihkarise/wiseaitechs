@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import SoftwareApplicationSchema from '../../components/seo/SoftwareApplicationSchema.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -13,8 +15,18 @@ const d = project.data;
 const { Content } = await render(project);
 const coverStyle = d.cover ? `background-image:url(${d.cover})` : '';
 const shotGrad = ['g1', 'g2', 'g3'];
+const siteOrigin = Astro.site ?? new URL('https://wiseaitechs.online');
+const projectUrl = new URL(`/projects/${project.id}/`, siteOrigin).href;
 ---
 <BaseLayout title={`${d.name} — WiseAitechs`} description={d.lead}>
+  <BreadcrumbSchema slot="head" projectName={d.name} slug={project.id} />
+  <SoftwareApplicationSchema
+    slot="head"
+    name={d.name}
+    description={d.lead}
+    url={projectUrl}
+    githubUrl={d.githubUrl}
+  />
   <article class="article">
     <div class="narrow">
       <a class="crumb" href="/#tools">← All projects</a>
