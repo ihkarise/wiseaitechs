@@ -1,0 +1,55 @@
+---
+/**
+ * Responsive brand image with AVIF/WebP srcset and PNG fallback.
+ * Variants live in /public/assets/{asset}/{width}w.{avif,webp}
+ */
+interface Props {
+  asset: string;
+  fallback: string;
+  alt: string;
+  width: number;
+  height: number;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  /** LCP / above-the-fold: fetchpriority=high, no lazy loading */
+  priority?: boolean;
+}
+
+const {
+  asset,
+  fallback,
+  alt,
+  width,
+  height,
+  widths,
+  sizes,
+  class: className,
+  priority = false,
+} = Astro.props;
+
+const base = `/assets/${asset}`;
+
+function srcset(ext: string) {
+  return widths.map((w) => `${base}/${w}w.${ext} ${w}w`).join(', ');
+}
+
+const avifSrcset = srcset('avif');
+const webpSrcset = srcset('webp');
+---
+
+<picture>
+  <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+  <img
+    src={`/assets/${fallback}`}
+    alt={alt}
+    width={width}
+    height={height}
+    sizes={sizes}
+    class={className}
+    fetchpriority={priority ? 'high' : undefined}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'auto' : 'async'}
+  />
+</picture>

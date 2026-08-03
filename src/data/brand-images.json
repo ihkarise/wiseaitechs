@@ -1,0 +1,26 @@
+{
+  "logoFull": {
+    "asset": "logo-full",
+    "fallback": "logo-full.png",
+    "width": 681,
+    "height": 630,
+    "widths": [130, 166, 260, 332, 681],
+    "sizes": "(max-width: 860px) 130px, 166px"
+  },
+  "logoMono": {
+    "asset": "logo-mono",
+    "fallback": "logo-mono.png",
+    "width": 2857,
+    "height": 2649,
+    "widths": [50, 100, 150, 300],
+    "sizes": "50px"
+  },
+  "logoIcon": {
+    "asset": "logo-icon",
+    "fallback": "logo-icon.png",
+    "width": 676,
+    "height": 450,
+    "widths": [51, 102, 204, 340],
+    "sizes": "(max-width: 430px) 34px, 51px"
+  }
+}

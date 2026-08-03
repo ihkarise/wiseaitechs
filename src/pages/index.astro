@@ -2,16 +2,29 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import BrandPicture from '../components/BrandPicture.astro';
 import WebSiteSchema from '../components/seo/WebSiteSchema.astro';
 import site from '../data/site.json';
+import brandImages from '../data/brand-images.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const c = site.nextCourse;
 const joinUrl = site.brand.communityUrl;
 const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announced in the community';
+const logoFull = brandImages.logoFull;
+const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}w.avif ${w}w`).join(', ');
 ---
 <BaseLayout>
   <WebSiteSchema slot="head" />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={lcpAvifSrcset}
+    imagesizes={logoFull.sizes}
+    type="image/avif"
+    fetchpriority="high"
+  />
   <!-- 3D AI robot — sits top-right, reacts to scroll -->
   <div id="robot-wrap" aria-hidden="true"><canvas id="robot-canvas"></canvas></div>
 
@@ -45,7 +58,17 @@ const nextDate = c.show ? `Next session: ${c.when} · ${c.where}` : 'Date announ
   </div>
 
   <section class="hero">
-    <img class="lockup hero-anim d1" src="/assets/logo-full.png" alt="WiseAitechs — Wise AI Techs for all medicos" />
+    <BrandPicture
+      class="lockup hero-anim d1"
+      asset={logoFull.asset}
+      fallback={logoFull.fallback}
+      alt="WiseAitechs — Wise AI Techs for all medicos"
+      width={logoFull.width}
+      height={logoFull.height}
+      widths={logoFull.widths}
+      sizes={logoFull.sizes}
+      priority={true}
+    />
     <h1 class="hero-anim d2">Doctors can build with AI.</h1>
     <p class="sub hero-anim d3">Dr. Libin Job opens up his own clinic's AI systems so every doctor in the WiseAitechs community can build, automate and teach the same way — in English, Malayalam and Hindi.</p>
     <div class="hero-ctas hero-anim d4">
