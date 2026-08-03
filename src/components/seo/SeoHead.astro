@@ -8,9 +8,10 @@ interface Props {
   description: string;
   image?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description, image, type = 'website' } = Astro.props;
+const { title, description, image, type = 'website', noindex = false } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL('https://wiseaitechs.online');
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
@@ -29,3 +30,4 @@ const ogImage = new URL(image ?? '/assets/logo-full.png', siteOrigin);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage.href} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}

@@ -10,6 +10,7 @@ const {
   title = 'WiseAitechs — Wise AI Techs for all medicos',
   description = 'AI tools and education for doctors, built in a real clinic in Kottayam, Kerala.',
   image,
+  noindex = false,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -19,7 +20,7 @@ const {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <SeoHead title={title} description={description} image={image} />
+  <SeoHead title={title} description={description} image={image} noindex={noindex} />
   <OrganizationSchema />
   <slot name="head" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
