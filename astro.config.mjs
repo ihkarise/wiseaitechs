@@ -7,5 +7,9 @@ const site = process.env.SITE_URL ?? 'https://wiseaitechs.online';
 
 export default defineConfig({
   site,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/events/success'),
+    }),
+  ],
 });
