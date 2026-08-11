@@ -101,6 +101,62 @@ Tested on `https://wiseaitechs.online` after deploy (11 Aug 2026).
 
 ---
 
+## Fix 1 — Reposition GA after `<slot name="head" />` (11 Aug 2026)
+
+**Branch:** `cursor/google-tag-perf-fix-9fd7` (MR !9)  
+**Deploy:** GitLab Pages updated (`last-modified: Tue, 11 Aug 2026 19:29:38 GMT`)  
+**MR !8:** Still unmerged
+
+### Code change
+
+GA block moved from before `<slot name="head" />` to immediately after it in `BaseLayout.astro`.
+
+### Built HTML verification
+
+| Check | Result |
+|-------|--------|
+| Hero AVIF preload before `gtag.js` | **Yes** |
+| `gtag.js` count | 1 |
+| `gtag('config')` count | 1 |
+| `dataLayer` init | 1 |
+| GTM | 0 |
+| Measurement ID | `G-01B3MB14BH` (unchanged) |
+
+### Production mobile Lighthouse — 5 sequential runs (means)
+
+| Page | Perf | A11y | BP | SEO | LCP | FCP | TBT | SI | CLS |
+|------|-----:|-----:|---:|----:|----:|----:|----:|---:|----:|
+| `/` | **79** | 100 | 100 | 100 | **4.37s** | 2.87s | 51ms | 3.94s | 0 |
+| `/events/` | **81** | 100 | 100 | 100 | **4.06s** | 2.86s | 49ms | 3.71s | 0 |
+
+### Local preview (same build) — 5-run means
+
+| Page | Perf | LCP | TBT |
+|------|-----:|----:|----:|
+| `/` | **98** | 2.26s | 0ms |
+| `/events/` | **99** | 1.95s | 0ms |
+
+### Comparison vs prior baselines
+
+| Stage | Home mobile Perf | Home LCP | Home TBT | Events Perf | Events LCP |
+|-------|----------------:|---------:|---------:|------------:|-----------:|
+| Pre-GA production | 100 | 1.58s | ~0 | 100 | 1.87s |
+| GA before Fix 1 (production) | 79 | 4.37s | 53ms | 81 | 4.06s |
+| GA Fix 1 (production) | 79 | 4.37s | 51ms | 81 | 4.06s |
+| **Fix 1 delta vs pre-fix GA (prod)** | **0** | **0s** | **−2ms** | **0** | **0s** |
+| Controlled local (GA pre-fix) | 88 | 3.96s | 58ms | — | — |
+| Controlled local (Fix 1) | 98 | 2.26s | 0ms | 99 | 1.95s |
+| **Fix 1 delta vs pre-fix GA (local)** | **+10** | **−1.70s** | **−58ms** | — | — |
+
+### LCP element (production homepage)
+
+`section.statement > p.reveal` — unchanged from pre-fix GA investigation (~83% element render delay; gtag main-thread work still defers reveal paint on production).
+
+### Fix 1 verdict
+
+Production mobile gates **still fail** (Perf ≥95, LCP <2.5s). Head reorder alone does not restore production mobile scores. **Next experiment:** defer GA init until `window.load` (not implemented).
+
+
 ## CSP changes (source)
 
 **File:** `public/_headers` — updated for Cloudflare-hosted deployments:
