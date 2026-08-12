@@ -40,6 +40,9 @@ const {
     }, { once: true });
   </script>
   <link rel="preload" href="/fonts/poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Statement band (v3 immediate paint): p uses 600, strong uses 700 — preload before CSS @font-face discovery -->
+  <link rel="preload" href="/fonts/poppins/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/poppins/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
