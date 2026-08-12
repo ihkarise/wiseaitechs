@@ -76,6 +76,8 @@ footer.site-footer{padding:48px 40px;border-top:1px solid var(--light-gray);}
 /* motion */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);}
 .reveal.is-visible{opacity:1;transform:none;}
+/* First-viewport statement: visible immediately — hidden reveal delayed mobile LCP (~4s) */
+.statement .reveal{opacity:1;transform:none;}
 @keyframes heroIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
 
 @media (max-width:860px){

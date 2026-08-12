@@ -52,7 +52,7 @@ const {
   </main>
   <Footer />
   <script>
-    const reveals = document.querySelectorAll('.reveal');
+    const reveals = [...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.statement'));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
