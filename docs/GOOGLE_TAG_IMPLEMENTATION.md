@@ -156,7 +156,84 @@ GA block moved from before `<slot name="head" />` to immediately after it in `Ba
 
 Production mobile gates **still fail** (Perf ≥95, LCP <2.5s). Head reorder alone does not restore production mobile scores. **Next experiment:** defer GA init until `window.load` (not implemented).
 
+---
 
+## Fix 2 — Defer GA initialization until `window.load` (12 Aug 2026)
+
+**Branch:** `cursor/google-tag-perf-fix2-9fd7`  
+**MR !8:** Still unmerged
+
+### Fix 1 baseline (recorded before Fix 2)
+
+| Page | Perf | LCP | TBT |
+|------|-----:|----:|----:|
+| `/` | 79 | 4.37s | 51ms |
+| `/events/` | 81 | 4.06s | 49ms |
+
+### GA loading strategy
+
+| Phase | Timing | Action |
+|-------|--------|--------|
+| Parse | Synchronous (minimal) | `window.dataLayer` stub + `gtag()` queue function |
+| `window.load` | After LCP window | Inject **one** `gtag.js` script, then `gtag('js')` + `gtag('config', 'G-01B3MB14BH')` |
+| `page_view` | Immediately after config on load | Sent automatically by GA4 config (single call, guarded by `__wiseGaInitialized`) |
+
+No static `<script src="gtag.js">` in `<head>` — avoids main-thread gtag work during critical render. Exactly one runtime load, one config, one dataLayer.
+
+### Built HTML verification
+
+| Check | Result |
+|-------|--------|
+| Static `gtag.js` tags in HTML | 0 (deferred inject on load) |
+| `gtag.js` URL in inline loader | 1 |
+| `gtag('config')` calls | 1 |
+| `dataLayer` init | 1 |
+| GTM | 0 |
+| `window.load` listener | Yes |
+| Double-init guard | `__wiseGaInitialized` |
+
+*(Production Lighthouse + analytics verification results appended after deploy.)*
+
+### Production mobile Lighthouse — 5 sequential runs (means)
+
+| Page | Perf | A11y | BP | SEO | LCP | FCP | TBT | SI | CLS |
+|------|-----:|-----:|---:|----:|----:|----:|----:|---:|----:|
+| `/` | **87.4** | 100 | 100 | 100 | **3.77s** | 1.29s | 44ms | 2.73s | 0.002 |
+| `/events/` | **86** | 100 | 100 | 100 | **4.06s** | 1.32s | 46ms | 3.02s | 0 |
+
+**Homepage run variance:** Run 1 scored Perf **100** / LCP **1.47s**; runs 2–5 clustered at Perf **84–85** / LCP **4.28–4.36s** (median LCP **4.36s**, same as Fix 1).
+
+### Comparison table (production mobile means)
+
+| Stage | Home Perf | Home LCP | Home TBT | Events Perf | Events LCP | Events TBT |
+|-------|----------:|---------:|---------:|------------:|-----------:|-----------:|
+| Pre-GA baseline | 100 | 1.58s | ~0 | 100 | 1.87s | ~0 |
+| GA before Fix 1 | 79 | 4.37s | 53ms | 81 | 4.06s | 45ms |
+| GA Fix 1 | 79 | 4.37s | 51ms | 81 | 4.06s | 49ms |
+| **GA Fix 2** | **87.4** | **3.77s** | **44ms** | **86** | **4.06s** | **46ms** |
+| Fix 2 Δ vs Fix 1 | **+8.4** | **−0.60s** | **−7ms** | **+5** | **0s** | **−3ms** |
+
+### Analytics verification (12 Aug 2026)
+
+| Check | Result |
+|-------|--------|
+| `gtag.js` loads after `window.load` | **Yes** (~551–746ms post-navigation in Puppeteer) |
+| `gtag.js` count per pageview | **1** |
+| `page_view` collect requests | **1** per page (no duplicates) |
+| `__wiseGaInitialized` guard | **Present** |
+| GTM | **0** |
+| Tag Assistant | **Not verified** — requires browser extension + Google sign-in |
+| GA4 Realtime | **Not verified** — requires GA4 dashboard login |
+
+### LCP element (production homepage)
+
+`section.statement > p.reveal` — unchanged. Typical runs still show ~1,878ms element render delay (scroll-reveal animation), matching Fix 1 pattern on runs 2–5.
+
+### Fix 2 verdict
+
+Deferred GA initialization **improves homepage Performance modestly** (+8 mean, one run at 100) and **does not reliably restore LCP** (median homepage LCP unchanged at 4.36s; events unchanged). **Production mobile gates still fail** (Perf ≥95, LCP <2.5s). GA4 network behaviour remains correct (single tag, single page_view).
+
+---
 ## CSP changes (source)
 
 **File:** `public/_headers` — updated for Cloudflare-hosted deployments:
