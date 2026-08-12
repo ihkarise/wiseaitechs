@@ -24,3 +24,4 @@ pages:
     - if: $CI_COMMIT_BRANCH == "cursor/google-analytics-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/merge-ga-main-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/google-tag-perf-fix-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/google-tag-perf-fix2-9fd7"

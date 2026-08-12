@@ -24,14 +24,20 @@ const {
   <SeoHead title={title} description={description} image={image} noindex={noindex} />
   <OrganizationSchema />
   <slot name="head" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01B3MB14BH"></script>
+  <!-- Google tag (gtag.js) — deferred until window.load -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-01B3MB14BH');
+    window.addEventListener('load', function () {
+      if (window.__wiseGaInitialized) return;
+      window.__wiseGaInitialized = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-01B3MB14BH';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-01B3MB14BH');
+    }, { once: true });
   </script>
   <link rel="preload" href="/fonts/poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
