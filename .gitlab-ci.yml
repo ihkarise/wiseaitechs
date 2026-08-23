@@ -21,3 +21,5 @@ pages:
     - if: $CI_COMMIT_BRANCH == "cursor/phase-2-performance-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/phase-3-accessibility-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/phase-4-events-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/google-analytics-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/merge-ga-main-9fd7"
