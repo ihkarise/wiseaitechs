@@ -23,17 +23,26 @@ const {
   <meta name="description" content={description} />
   <SeoHead title={title} description={description} image={image} noindex={noindex} />
   <OrganizationSchema />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01B3MB14BH"></script>
+  <slot name="head" />
+  <!-- Google tag (gtag.js) — deferred until window.load -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-01B3MB14BH');
+    window.addEventListener('load', function () {
+      if (window.__wiseGaInitialized) return;
+      window.__wiseGaInitialized = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-01B3MB14BH';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-01B3MB14BH');
+    }, { once: true });
   </script>
-  <slot name="head" />
   <link rel="preload" href="/fonts/poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Statement band (v3 immediate paint): p uses 600, strong uses 700 — preload before CSS @font-face discovery -->
+  <link rel="preload" href="/fonts/poppins/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/poppins/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
@@ -46,7 +55,7 @@ const {
   </main>
   <Footer />
   <script>
-    const reveals = document.querySelectorAll('.reveal');
+    const reveals = [...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.statement'));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

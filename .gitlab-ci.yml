@@ -23,3 +23,7 @@ pages:
     - if: $CI_COMMIT_BRANCH == "cursor/phase-4-events-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/google-analytics-9fd7"
     - if: $CI_COMMIT_BRANCH == "cursor/merge-ga-main-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/google-tag-perf-fix-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/google-tag-perf-fix2-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/lcp-fix-v3-9fd7"
+    - if: $CI_COMMIT_BRANCH == "cursor/lcp-font-preload-v4-9fd7"
