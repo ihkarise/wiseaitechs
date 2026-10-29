@@ -15,6 +15,8 @@ export interface EventData {
   registrationUrl?: string;
   coverColor: 'blue' | 'red' | 'navy';
   order: number;
+  /** Length of the session. Defaults to 90 minutes. */
+  durationMinutes?: number;
 }
 
 export interface RegistrationInput {
@@ -40,16 +42,24 @@ export function formatEventDateShort(date: Date): string {
   return `${m} ${d}`;
 }
 
+function utcDay(date: Date): number {
+  return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+}
+
 export function sortEvents<T extends { data: { order: number; date: Date; status: EventStatus } }>(
   items: T[]
 ): T[] {
+  const today = utcDay(new Date());
+  const rank = (item: T) => {
+    if (item.data.status === 'cancelled') return 3;
+    if (item.data.status === 'past') return 2;
+    return utcDay(item.data.date) >= today ? 0 : 1;
+  };
   return [...items].sort((a, b) => {
-    const statusOrder = (s: EventStatus) => (s === 'upcoming' ? 0 : s === 'past' ? 1 : 2);
-    const sd = statusOrder(a.data.status) - statusOrder(b.data.status);
-    if (sd !== 0) return sd;
-    if (a.data.status === 'upcoming') {
-      return a.data.date.getTime() - b.data.date.getTime();
-    }
+    const rd = rank(a) - rank(b);
+    if (rd !== 0) return rd;
+    // Current and future sessions: soonest first. Stale upcoming and past: newest first.
+    if (rank(a) === 0) return a.data.date.getTime() - b.data.date.getTime();
     return b.data.date.getTime() - a.data.date.getTime();
   });
 }
@@ -59,11 +69,13 @@ export function registrationHref(slug: string): string {
 }
 
 export function parseEventTime(time: string): { hours: number; minutes: number } {
-  const match = time.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  const tokens = [...time.matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+  const match = tokens[0];
   if (!match) return { hours: 19, minutes: 0 };
   let hours = parseInt(match[1], 10);
   const minutes = parseInt(match[2], 10);
-  const meridiem = match[3]?.toUpperCase();
+  // "2:00–3:00 PM" only puts the meridiem on the end time.
+  const meridiem = (match[3] ?? tokens.find((token) => token[3])?.[3])?.toUpperCase();
   if (meridiem === 'PM' && hours < 12) hours += 12;
   if (meridiem === 'AM' && hours === 12) hours = 0;
   return { hours, minutes };
@@ -86,7 +98,8 @@ export function getEventWindow(event: EventData): { startUtc: Date; endUtc: Date
   const startUtc = new Date(
     Date.UTC(y, mo, day, hours, minutes - IST_OFFSET_MINUTES, 0, 0)
   );
-  const endUtc = new Date(startUtc.getTime() + DEFAULT_DURATION_MS);
+  const durationMs = (event.durationMinutes ?? DEFAULT_DURATION_MS / 60000) * 60 * 1000;
+  const endUtc = new Date(startUtc.getTime() + durationMs);
   const istLocal = `${y}${pad2(mo + 1)}${pad2(day)}T${pad2(hours)}${pad2(minutes)}00`;
   return { startUtc, endUtc, istLocal };
 }

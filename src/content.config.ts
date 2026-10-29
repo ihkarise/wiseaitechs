@@ -35,6 +35,7 @@ const events = defineCollection({
     registrationUrl: z.string().optional(),
     coverColor: z.enum(['blue', 'red', 'navy']).default('blue'),
     order: z.number().default(99),
+    durationMinutes: z.number().int().positive().default(90),
   }),
 });
 

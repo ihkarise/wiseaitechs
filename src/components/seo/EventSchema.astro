@@ -6,9 +6,12 @@ interface Props {
   location: string;
   url: string;
   status: string;
+  attendanceUrl?: string;
 }
 
-const { name, description, startDate, location, url, status } = Astro.props;
+const { name, description, startDate, location, url, status, attendanceUrl } = Astro.props;
+const virtualUrl = attendanceUrl
+  || (location.includes('http') ? location : url);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -24,7 +27,7 @@ const schema = {
       : 'https://schema.org/EventScheduled',
   location: {
     '@type': 'VirtualLocation',
-    url: location.includes('http') ? location : url,
+    url: virtualUrl,
     name: location,
   },
   organizer: {

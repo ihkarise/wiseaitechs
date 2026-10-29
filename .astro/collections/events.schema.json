@@ -1,0 +1,80 @@
+{
+  "$ref": "#/definitions/events",
+  "definitions": {
+    "events": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "time": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "upcoming",
+            "past",
+            "cancelled"
+          ],
+          "default": "upcoming"
+        },
+        "registrationUrl": {
+          "type": "string"
+        },
+        "coverColor": {
+          "type": "string",
+          "enum": [
+            "blue",
+            "red",
+            "navy"
+          ],
+          "default": "blue"
+        },
+        "order": {
+          "type": "number",
+          "default": 99
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "default": 90
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "date",
+        "time",
+        "location",
+        "description"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
