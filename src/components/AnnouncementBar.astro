@@ -36,7 +36,13 @@ const half = Array.from({ length: reps }).flatMap(() => items);
             {it.label && <b>{it.label}</b>}
             {it.label && <span>&nbsp;·&nbsp;</span>}
             <span>{it.text}</span>
-            {it.cta && it.link && <a class="announce-cta" href={it.link}>{it.cta} →</a>}
+            {it.cta && it.link && (
+              <a
+                class="announce-cta"
+                href={it.link}
+                {...(it.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >{it.cta} →</a>
+            )}
           </span>
           <span class="announce-sep">●</span>
         </>

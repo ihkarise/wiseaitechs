@@ -6,7 +6,9 @@ import { sortEvents } from '../../lib/events';
 
 const events = sortEvents(await getCollection('events'));
 const upcoming = events.filter((e) => e.data.status === 'upcoming');
-const eventOptions = upcoming.map((e) => ({ slug: e.id, title: e.data.title }));
+const eventOptions = upcoming
+  .filter((e) => !e.data.registrationUrl?.startsWith('http'))
+  .map((e) => ({ slug: e.id, title: e.data.title }));
 ---
 <BaseLayout
   title="Register for an event — WiseAitechs"

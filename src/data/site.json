@@ -7,7 +7,7 @@
     "social": {
       "instagram": "https://www.instagram.com/wiseaitechs",
       "facebook": "https://www.facebook.com/people/Wiseaitechs/61572366182699/",
-      "youtube": "",
+      "youtube": "https://www.youtube.com/@WiseAitechForMedicos",
       "linkedin": "",
       "googleBusiness": ""
     }
@@ -16,10 +16,10 @@
     "show": true,
     "items": [
       {
-        "label": "New course",
-        "text": "Session 3 — Practical LLM productivity goes live this Friday",
-        "cta": "Join the community",
-        "link": "https://chat.whatsapp.com/IkhM3MAVUb6GbjlxsUMVy4"
+        "label": "Live",
+        "text": "New course — webinar every Thursday, 2:00–3:00 PM IST",
+        "cta": "Watch on YouTube",
+        "link": "https://www.youtube.com/@WiseAitechForMedicos"
       },
       {
         "label": "Webinar",
@@ -37,11 +37,13 @@
   },
   "nextCourse": {
     "show": true,
-    "name": "Session 3 — Practical LLM productivity",
-    "when": "this Friday",
-    "where": "live on Google Meet",
-    "cta": "Join the community",
-    "link": "https://chat.whatsapp.com/IkhM3MAVUb6GbjlxsUMVy4"
+    "name": "Thursday live webinar",
+    "summary": "A new course for medicos. One live hour every Thursday on YouTube — practical AI you can use in clinic the same week.",
+    "when": "Every Thursday, 2:00–3:00 PM IST",
+    "where": "YouTube · WiseAitech for Medicos",
+    "cta": "Watch on YouTube",
+    "link": "https://www.youtube.com/@WiseAitechForMedicos",
+    "detailsLink": "/events/thursday-live-webinar"
   },
   "forms": {
     "leadEndpoint": "https://script.google.com/macros/s/AKfycbwhawK1wYqDYSCYebtYxvKaDB6xh--kupfCIdl8I_NbZjIGg1-HSRqKud3fjM0vTJn9/exec",

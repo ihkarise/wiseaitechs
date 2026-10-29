@@ -31,13 +31,16 @@ const eventData: EventData = {
   registrationUrl: d.registrationUrl,
   coverColor: d.coverColor,
   order: d.order,
+  durationMinutes: d.durationMinutes,
 };
 
 const gcalUrl = buildGoogleCalendarUrl(eventData, siteOrigin);
 const icsContent = buildIcsContent(eventData, siteOrigin);
 const isoStart = d.date.toISOString().split('T')[0];
 const canRegister = d.status === 'upcoming';
+const externalReg = Boolean(d.registrationUrl?.startsWith('http'));
 const regHref = d.registrationUrl || registrationHref(event.id);
+const registerLabel = d.registrationUrl?.includes('youtube.com') ? 'Watch on YouTube' : 'Register for this event';
 const pillClass = d.status === 'upcoming' ? 'pill-active' : d.status === 'past' ? 'pill-done' : 'pill-soon';
 const pillLabel = d.status === 'upcoming' ? 'Upcoming' : d.status === 'past' ? 'Completed' : 'Cancelled';
 ---
@@ -50,6 +53,7 @@ const pillLabel = d.status === 'upcoming' ? 'Upcoming' : d.status === 'past' ? '
     location={d.location}
     url={`${siteOrigin}/events/${event.id}/`}
     status={d.status}
+    attendanceUrl={d.registrationUrl?.startsWith('http') ? d.registrationUrl : undefined}
   />
   <article class="event-detail">
     <div class="narrow">
@@ -66,7 +70,11 @@ const pillLabel = d.status === 'upcoming' ? 'Upcoming' : d.status === 'past' ? '
       <div class="prose reveal"><Content /></div>
       {canRegister && (
         <div class="cta-row reveal">
-          <a href={regHref} class="btn btn-glow">Register for this event</a>
+          <a
+            href={regHref}
+            class="btn btn-glow"
+            {...(externalReg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >{registerLabel}</a>
           <a href={gcalUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
           <button type="button" class="btn btn-secondary" id="ics-download">Download .ics</button>
         </div>
