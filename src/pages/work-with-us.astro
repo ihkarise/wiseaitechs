@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CohortWorkCard from '../components/cohort/CohortWorkCard.astro';
 import site from '../data/site.json';
 const f = site.forms;
 const wa = f.whatsappNumber
@@ -67,6 +68,8 @@ const wa = f.whatsappNumber
         </ul>
       </aside>
     </div>
+
+    <CohortWorkCard />
 
     <!-- THANK YOU (hidden until submit) -->
     <div class="ww-thanks" id="thanks" role="status" aria-live="polite" hidden>

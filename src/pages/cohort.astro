@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CohortJoinButton from '../components/cohort/CohortJoinButton.astro';
+import { cohort, cohortLinkReady } from '../config/cohort';
+
+const ready = cohortLinkReady(cohort.whatsappGroupUrl);
+const feeLine = `Fee: ${cohort.fee}, with ${cohort.benefit}.`;
+const siteOrigin = (Astro.site ?? new URL('https://wiseaitechs.online')).href.replace(/\/$/, '');
+
+const courseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: cohort.title,
+  description: cohort.seoDescription,
+  provider: {
+    '@type': 'Organization',
+    name: cohort.providerName,
+    url: siteOrigin,
+  },
+  offers: {
+    '@type': 'Offer',
+    price: cohort.priceAmount,
+    priceCurrency: cohort.priceCurrency,
+  },
+};
+---
+<BaseLayout
+  title={cohort.seoTitle}
+  description={cohort.enabled ? cohort.seoDescription : cohort.closedMessage}
+  image={cohort.posterSrc}
+>
+  {cohort.enabled && (
+    <script type="application/ld+json" slot="head" set:html={JSON.stringify(courseSchema)} />
+  )}
+
+  {cohort.enabled ? (
+    <article class="cohort">
+      <section class="cohort-hero">
+        <div class="cohort-poster">
+          <img
+            src={cohort.posterSrc}
+            alt={cohort.posterAlt}
+            width="1254"
+            height="1254"
+          />
+        </div>
+        <div class="cohort-hero-copy">
+          <p class="caption">{cohort.brandLine}</p>
+          <h1>{cohort.title}</h1>
+          <p class="cohort-start">{cohort.startDate}</p>
+          <p class="cohort-fee">{cohort.fee}</p>
+          <p class="cohort-benefit">{cohort.benefit}</p>
+          <CohortJoinButton />
+          <p class="cohort-note">{cohort.joinNote}</p>
+        </div>
+      </section>
+
+      <section class="cohort-block">
+        <h2>{cohort.learnHeading}</h2>
+        <p class="cohort-lead">{cohort.learnIntro}</p>
+        <ol>
+          {cohort.classes.map((item) => <li>{item}</li>)}
+        </ol>
+        <p>{cohort.useFor}</p>
+      </section>
+
+      <section class="cohort-block">
+        <h2>{cohort.formatHeading}</h2>
+        <ul>
+          {cohort.format.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="cohort-block">
+        <h2>{cohort.feeHeading}</h2>
+        <p class="cohort-fee-line">{feeLine}</p>
+      </section>
+
+      <section class="cohort-block">
+        <h2>{cohort.joinHeading}</h2>
+        <ol>
+          {cohort.steps.map((item) => <li>{item}</li>)}
+        </ol>
+      </section>
+
+      <section class="cohort-final">
+        <CohortJoinButton />
+        <p class="cohort-note">{cohort.joinNote}</p>
+      </section>
+
+      {ready && (
+        <div class="cohort-sticky">
+          <CohortJoinButton block />
+        </div>
+      )}
+    </article>
+  ) : (
+    <section class="cohort-closed">
+      <h1>{cohort.closedMessage}</h1>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .cohort{max-width:980px;margin:0 auto;padding:40px 32px 96px;}
+  .cohort-hero{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:36px;align-items:center;}
+  .cohort-poster{aspect-ratio:1/1;width:100%;border-radius:24px;overflow:hidden;background:var(--soft-bg);}
+  .cohort-poster img{width:100%;height:100%;object-fit:cover;}
+  .cohort-hero-copy h1{font-size:36px;font-weight:800;letter-spacing:-0.02em;line-height:1.15;margin:8px 0 10px;}
+  .cohort-start{color:var(--slate-gray);font-weight:600;margin-bottom:8px;}
+  .cohort-fee{font-size:28px;font-weight:800;color:var(--wise-blue);}
+  .cohort-benefit{color:var(--slate-gray);margin:4px 0 18px;}
+  .cohort-note{font-size:13px;color:var(--slate-gray);margin-top:10px;}
+  .cohort-block{margin-top:48px;}
+  .cohort-block h2{font-size:26px;font-weight:700;margin-bottom:12px;}
+  .cohort-lead{font-weight:600;margin-bottom:10px;}
+  .cohort-block ol,.cohort-block ul{margin:0 0 14px 1.2em;display:flex;flex-direction:column;gap:8px;}
+  .cohort-block li{font-size:16px;}
+  .cohort-fee-line{font-size:18px;font-weight:600;}
+  .cohort-final{margin-top:48px;}
+  .cohort-sticky{display:none;}
+  .cohort-closed{max-width:720px;margin:0 auto;padding:96px 32px;text-align:center;}
+  .cohort-closed h1{font-size:36px;font-weight:800;}
+
+  @media (max-width:860px){
+    .cohort{padding:16px 20px 120px;}
+    .cohort-hero{grid-template-columns:1fr;gap:16px;}
+    .cohort-poster{width:min(168px,42vw);margin:0 auto;}
+    .cohort-hero-copy h1{font-size:26px;}
+    .cohort-fee{font-size:24px;}
+    .cohort-sticky{
+      display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;
+      background:var(--white);border-top:1px solid var(--light-gray);
+      padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      box-shadow:0 -8px 24px rgba(16,24,40,0.06);
+    }
+    .cohort-sticky :global(.cohort-join){width:100%;}
+  }
+</style>

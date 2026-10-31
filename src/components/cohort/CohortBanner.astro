@@ -1,0 +1,17 @@
+---
+import { cohort } from '../../config/cohort';
+---
+{cohort.enabled && (
+  <a class="cohort-banner" href={cohort.href}>{cohort.bannerText}</a>
+)}
+
+<style>
+  .cohort-banner{
+    display:block;text-align:center;
+    background:var(--soft-bg);color:var(--deep-navy);
+    border-bottom:1px solid var(--light-gray);
+    font-size:14px;font-weight:600;
+    padding:10px 16px;
+  }
+  .cohort-banner:hover{color:var(--wise-blue);}
+</style>
