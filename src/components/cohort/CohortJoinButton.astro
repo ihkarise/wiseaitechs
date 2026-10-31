@@ -1,0 +1,32 @@
+---
+import { cohort, cohortLinkReady } from '../../config/cohort';
+
+interface Props {
+  block?: boolean;
+}
+
+const ready = cohortLinkReady(cohort.whatsappGroupUrl);
+const { block = false } = Astro.props;
+---
+{ready ? (
+  <a
+    class:list={['cohort-join', { 'is-block': block }]}
+    href={cohort.whatsappGroupUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+  >{cohort.joinLabel}</a>
+) : (
+  <button type="button" class:list={['cohort-join', 'is-pending', { 'is-block': block }]} disabled>{cohort.joinPendingLabel}</button>
+)}
+
+<style>
+  .cohort-join{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#25D366;color:#fff;font-family:var(--font);font-weight:700;font-size:16px;
+    padding:14px 28px;border-radius:999px;border:none;cursor:pointer;
+    transition:transform .25s var(--ease-out),background .25s ease;
+  }
+  a.cohort-join:hover{background:#1ebe5d;transform:translateY(-2px);}
+  .cohort-join.is-pending{background:var(--light-gray);color:var(--slate-gray);cursor:not-allowed;}
+  .cohort-join.is-block{width:100%;}
+</style>

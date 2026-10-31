@@ -1,0 +1,20 @@
+---
+import { cohort } from '../../config/cohort';
+---
+{cohort.enabled && (
+  <li>
+    <a href={cohort.href} data-nav-link>
+      {cohort.navLabel}
+      <span class="cohort-new">{cohort.navBadge}</span>
+    </a>
+  </li>
+)}
+
+<style>
+  .cohort-new{
+    display:inline-block;margin-left:6px;
+    font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--wise-red);background:#FDE8ED;
+    border-radius:999px;padding:2px 6px;vertical-align:1px;line-height:1.4;
+  }
+</style>

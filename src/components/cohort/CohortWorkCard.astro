@@ -1,0 +1,22 @@
+---
+import { cohort } from '../../config/cohort';
+---
+{cohort.enabled && (
+  <a class="cohort-work" href={cohort.href}>
+    <span class="caption">{cohort.navBadge}</span>
+    <h2>{cohort.workCardTitle}</h2>
+    <p>{cohort.fee} · {cohort.benefit}</p>
+    <p>{cohort.startDate}</p>
+  </a>
+)}
+
+<style>
+  .cohort-work{
+    display:block;margin-top:28px;
+    background:var(--white);border:1px solid var(--border-gray);border-radius:24px;
+    padding:28px 30px;box-shadow:0 10px 30px rgba(16,24,40,0.06);
+  }
+  .cohort-work:hover{border-color:var(--ai-glow);}
+  .cohort-work h2{font-size:22px;font-weight:700;margin:8px 0 6px;}
+  .cohort-work p{color:var(--slate-gray);font-size:15px;}
+</style>

@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BrandPicture from '../components/BrandPicture.astro';
 import WebSiteSchema from '../components/seo/WebSiteSchema.astro';
+import CohortBanner from '../components/cohort/CohortBanner.astro';
 import site from '../data/site.json';
 import brandImages from '../data/brand-images.json';
 
@@ -58,6 +59,8 @@ const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}
       <rect x="26" y="64" width="20" height="12" rx="6" fill="url(#rh-metal)" transform="rotate(-18 36 70)"/>
     </svg>
   </div>
+
+  <CohortBanner />
 
   <section class="hero">
     <BrandPicture

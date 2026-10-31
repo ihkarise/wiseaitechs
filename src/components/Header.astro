@@ -2,6 +2,7 @@
 import site from '../data/site.json';
 import BrandPicture from './BrandPicture.astro';
 import brandImages from '../data/brand-images.json';
+import CohortNavLink from './cohort/CohortNavLink.astro';
 const icon = brandImages.logoIcon;
 
 const navItems = [
@@ -44,6 +45,7 @@ const navItems = [
         {navItems.map((item) => (
           <li><a href={item.href} data-nav-link>{item.label}</a></li>
         ))}
+        <CohortNavLink />
       </ul>
       <a href={site.brand.communityUrl} class="btn btn-primary nav-panel-join">Join community</a>
     </div>
