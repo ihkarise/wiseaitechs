@@ -29,13 +29,14 @@ export const cohort = {
   facultyHeading: "Faculty",
   faculty: [
     {
-      name: "Dr. Joyal Vincent",
+      name: "Mr. Joyal Vincent",
       role: "Personal branding & SEO",
       bio: "Personal branding and SEO strategist based in Kerala.",
       href: "https://www.joyalvincent.com/",
       linkLabel: "joyalvincent.com",
+      profilePath: "/faculty/joyal-vincent",
       photoSrc: "/images/faculty-joyal-vincent.webp",
-      photoAlt: "Portrait of Dr. Joyal Vincent",
+      photoAlt: "Portrait of Mr. Joyal Vincent",
       initials: "JV",
     },
     {
@@ -44,6 +45,7 @@ export const cohort = {
       bio: "Founder of Wise AI Techs and Chief Medical Officer at Wise Homeopathy, Kottayam.",
       href: "https://www.wisehomeopathy.com/",
       linkLabel: "wisehomeopathy.com",
+      profilePath: "",
       photoSrc: "/images/faculty-libin-job.webp",
       photoAlt: "Portrait of Dr. Libin Job",
       initials: "LJ",

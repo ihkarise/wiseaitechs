@@ -78,7 +78,9 @@ const courseSchema = {
                 <span class="faculty-initials" aria-hidden="true">{person.initials}</span>
               )}
               <div>
-                <h3>{person.name}</h3>
+                <h3>
+                  {person.profilePath ? <a href={person.profilePath}>{person.name}</a> : person.name}
+                </h3>
                 <p class="faculty-role">{person.role}</p>
                 <p class="faculty-bio">{person.bio}</p>
                 {person.href && (
@@ -157,6 +159,7 @@ const courseSchema = {
   .faculty-photo{object-fit:cover;}
   .faculty-initials{display:flex;align-items:center;justify-content:center;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:18px;letter-spacing:0.02em;}
   .faculty-card h3{font-size:17px;font-weight:700;line-height:1.25;}
+  .faculty-card h3 a:hover{color:var(--wise-blue);}
   .faculty-role{font-size:13px;font-weight:600;color:var(--wise-blue);margin:2px 0 6px;}
   .faculty-bio{font-size:14px;color:var(--slate-gray);}
   .faculty-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--wise-blue);}
