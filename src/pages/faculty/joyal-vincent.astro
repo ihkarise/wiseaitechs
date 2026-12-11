@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cohort } from '../../config/cohort';
+
+const person = cohort.faculty.find((member) => member.profilePath === '/faculty/joyal-vincent');
+if (!person) {
+  throw new Error('Missing faculty profile for Mr. Joyal Vincent');
+}
+
+const siteOrigin = (Astro.site ?? new URL('https://wiseaitechs.online')).href.replace(/\/$/, '');
+const pageUrl = `${siteOrigin}${person.profilePath}`;
+const title = `${person.name} — Cohort 1 faculty | Wise AI Techs`;
+const description = `${person.name} is faculty for Wise AI Techs Cohort 1. Personal branding and SEO strategist based in Kerala.`;
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: pageUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: person.name,
+    jobTitle: person.role,
+    description: person.bio,
+    url: person.href,
+    image: new URL(person.photoSrc, siteOrigin).href,
+    affiliation: {
+      '@type': 'Organization',
+      name: cohort.providerName,
+      url: siteOrigin,
+    },
+  },
+};
+---
+<BaseLayout title={title} description={description} image={person.photoSrc}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(profileSchema)} />
+  <article class="profile">
+    <p class="caption"><a href={cohort.href}>{cohort.navLabel}</a> faculty</p>
+    <div class="profile-card">
+      <img src={person.photoSrc} alt={person.photoAlt} width="640" height="640" />
+      <div>
+        <h1>{person.name}</h1>
+        <p class="profile-role">{person.role}</p>
+        <p>{person.bio} He is faculty for {cohort.title}.</p>
+        <p><a href={person.href}>{person.linkLabel}</a></p>
+      </div>
+    </div>
+    <p class="profile-back"><a href={cohort.href}>Back to {cohort.navLabel}</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .profile{max-width:760px;margin:0 auto;padding:48px 32px 96px;}
+  .profile .caption a:hover{color:var(--wise-blue);}
+  .profile-card{display:flex;gap:24px;align-items:flex-start;margin-top:16px;border:1px solid var(--light-gray);border-radius:24px;padding:24px;background:var(--soft-bg);}
+  .profile-card img{width:160px;height:160px;object-fit:cover;border-radius:20px;flex-shrink:0;}
+  .profile-card h1{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.15;}
+  .profile-role{font-size:15px;font-weight:600;color:var(--wise-blue);margin:6px 0 10px;}
+  .profile-card p{color:var(--slate-gray);}
+  .profile-card a,.profile-back a{font-weight:600;color:var(--wise-blue);}
+  .profile-back{margin-top:24px;}
+  @media (max-width:640px){
+    .profile{padding:24px 20px 96px;}
+    .profile-card{flex-direction:column;padding:18px;}
+    .profile-card img{width:120px;height:120px;}
+    .profile-card h1{font-size:26px;}
+  }
+</style>
