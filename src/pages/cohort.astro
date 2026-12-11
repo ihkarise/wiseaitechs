@@ -22,6 +22,12 @@ const courseSchema = {
     price: cohort.priceAmount,
     priceCurrency: cohort.priceCurrency,
   },
+  instructor: cohort.faculty.map((person) => ({
+    '@type': 'Person',
+    name: person.name,
+    jobTitle: person.role,
+    ...(person.href ? { url: person.href } : {}),
+  })),
 };
 ---
 <BaseLayout
@@ -53,6 +59,35 @@ const courseSchema = {
           <CohortJoinButton />
           <p class="cohort-note">{cohort.joinNote}</p>
         </div>
+      </section>
+
+      <section class="cohort-block">
+        <h2>{cohort.facultyHeading}</h2>
+        <ul class="faculty">
+          {cohort.faculty.map((person) => (
+            <li class="faculty-card">
+              {person.photoSrc ? (
+                <img
+                  class="faculty-photo"
+                  src={person.photoSrc}
+                  alt={person.photoAlt}
+                  width="640"
+                  height="640"
+                />
+              ) : (
+                <span class="faculty-initials" aria-hidden="true">{person.initials}</span>
+              )}
+              <div>
+                <h3>{person.name}</h3>
+                <p class="faculty-role">{person.role}</p>
+                <p class="faculty-bio">{person.bio}</p>
+                {person.href && (
+                  <a class="faculty-link" href={person.href} target="_blank" rel="noopener noreferrer">{person.linkLabel}</a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class="cohort-block">
@@ -116,6 +151,15 @@ const courseSchema = {
   .cohort-lead{font-weight:600;margin-bottom:10px;}
   .cohort-block ol,.cohort-block ul{margin:0 0 14px 1.2em;display:flex;flex-direction:column;gap:8px;}
   .cohort-block li{font-size:16px;}
+  .cohort-block ul.faculty{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .faculty-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--light-gray);border-radius:20px;padding:16px;background:var(--soft-bg);}
+  .faculty-photo,.faculty-initials{width:72px;height:72px;border-radius:16px;flex-shrink:0;}
+  .faculty-photo{object-fit:cover;}
+  .faculty-initials{display:flex;align-items:center;justify-content:center;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:18px;letter-spacing:0.02em;}
+  .faculty-card h3{font-size:17px;font-weight:700;line-height:1.25;}
+  .faculty-role{font-size:13px;font-weight:600;color:var(--wise-blue);margin:2px 0 6px;}
+  .faculty-bio{font-size:14px;color:var(--slate-gray);}
+  .faculty-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--wise-blue);}
   .cohort-fee-line{font-size:18px;font-weight:600;}
   .cohort-final{margin-top:48px;}
   .cohort-sticky{display:none;}
@@ -126,6 +170,7 @@ const courseSchema = {
     .cohort{padding:16px 20px 120px;}
     .cohort-hero{grid-template-columns:1fr;gap:16px;}
     .cohort-poster{width:min(168px,42vw);margin:0 auto;}
+    .cohort-block ul.faculty{grid-template-columns:1fr;}
     .cohort-hero-copy h1{font-size:26px;}
     .cohort-fee{font-size:24px;}
     .cohort-sticky{
