@@ -98,6 +98,10 @@ const courseSchema = {
         <ol>
           {cohort.classes.map((item) => <li>{item}</li>)}
         </ol>
+        <p class="cohort-lead">{cohort.facultyTopicsIntro}</p>
+        <ul>
+          {cohort.facultyTopics.map((item) => <li>{item}</li>)}
+        </ul>
         <p>{cohort.useFor}</p>
       </section>
 

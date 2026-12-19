@@ -72,6 +72,11 @@ export const cohort = {
     "Build a small AI tool for your own purpose (an intro to SaaS, not too deep)",
     "Free Pro version included",
   ],
+  facultyTopicsIntro: "You also learn from our faculty",
+  facultyTopics: [
+    "Shoot it: clinic videos on your own phone, with the right light, angle and background (Dr. Prasanth Gosh K)",
+    "Get found: personal branding and SEO, so people can find what you make (Mr. Joyal Vincent)",
+  ],
   useFor: "Use it for: lectures, seminars and your personal use cases.",
   formatHeading: "Format & batches",
   format: [
