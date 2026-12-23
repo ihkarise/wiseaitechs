@@ -1,0 +1,25 @@
+{
+  "year": 2026,
+  "groupUrl": "https://chat.whatsapp.com/IkhM3MAVUb6GbjlxsUMVy4",
+  "youtubeUrl": "https://www.youtube.com/@WiseAitechForMedicos",
+  "formUrl": "",
+  "memberCount": null,
+  "timeline": [
+    { "date": "24 Apr", "title": "AI poster making", "confirmed": true },
+    { "date": "12 May", "title": "TITLE NEEDED", "confirmed": false },
+    { "date": "15 May", "title": "AI image generation", "confirmed": true },
+    { "date": "8 Aug", "title": "Practical LLM productivity", "confirmed": false },
+    { "date": "22 Aug", "title": "Clinic Systems webinar", "confirmed": false },
+    { "date": "29 Oct", "title": "PowerPoint with AI", "confirmed": true },
+    { "date": "10 Dec", "title": "AI carousels", "confirmed": true },
+    { "date": "17 Dec", "title": "AI video editors", "confirmed": true }
+  ],
+  "groupStarted": "22 April",
+  "firstPosters": 3,
+  "polls": { "count": 4, "votes": 26 },
+  "askedAndHappened": {
+    "asked": "14 May: a member asked for our sessions on YouTube",
+    "happened": "29 October: we went live on YouTube"
+  },
+  "tools": ["Wise Pharmacy", "WHIMS", "Wise HoloScan", "Voice Lens"]
+}

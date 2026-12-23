@@ -1,0 +1,107 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import StoryPlayer from '../../components/wrapped/StoryPlayer.astro';
+import { community, loadMembers, type WrappedMember } from '../../lib/wrapped';
+
+export async function getStaticPaths() {
+  const members = await loadMembers();
+  return members.map((member) => ({
+    params: { slug: member.slug },
+    props: { member },
+  }));
+}
+
+interface Props {
+  member: WrappedMember;
+}
+
+const { member } = Astro.props;
+const liveCount = member.lives.length;
+const liveLabel = liveCount === 1 ? 'live session' : 'live sessions';
+const showSkill = member.skill && member.skill !== 'Just getting started';
+const title = `${member.name} is ${member.title} | WiseAitechs Wrapped 2026`;
+const description = `${member.name}'s WiseAitechs Wrapped 2026 story.`;
+---
+<StoryLayout title={title} description={description} noindex>
+  <StoryPlayer label={`${member.name} story`}>
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      {member.draft && <p>Draft</p>}
+      <h1 class="big">{member.name}, this was your year with AI</h1>
+    </section>
+
+    {liveCount > 0 && (
+      <section class="story-slide tone-red" data-slide data-tone="red">
+        <p>You joined</p>
+        <p class="num" data-count={liveCount}>{liveCount}</p>
+        <h2 class="big">{liveLabel}</h2>
+        <ul>
+          {member.lives.map((live) => <li>{live}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {showSkill && (
+      <section class="story-slide tone-yellow" data-slide data-tone="yellow">
+        <p>Your strongest skill</p>
+        <h2 class="big hit">{member.skill}</h2>
+      </section>
+    )}
+
+    {member.made.length > 0 && (
+      <section class="story-slide tone-cream" data-slide data-tone="cream">
+        <h2 class="big">What you made</h2>
+        <ul>
+          {member.made.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {member.moment && (
+      <section class="story-slide tone-yellow" data-slide data-tone="yellow">
+        <h2 class="big">Your moment in the group</h2>
+        <p>{member.moment}</p>
+      </section>
+    )}
+
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      <p>Your 2026 title</p>
+      <h2 class="big hit">{member.title}</h2>
+      <p>{member.why}</p>
+    </section>
+
+    {member.goal && (
+      <section class="story-slide tone-sky" data-slide data-tone="sky">
+        <h2 class="big">Next, in 2027</h2>
+        <p>{member.goal}</p>
+      </section>
+    )}
+
+    <section class="story-slide tone-red" data-slide data-tone="red">
+      <p>{member.name}</p>
+      <h2 class="big hit">{member.title}</h2>
+      {member.place && <p>{member.place}</p>}
+      {member.skill && <p>{member.skill}</p>}
+      <p>WiseAitechs Wrapped 2026</p>
+      <div class="story-actions">
+        <button type="button" data-share hidden>Share</button>
+        <button
+          type="button"
+          data-save
+          data-name={member.name}
+          data-title={member.title}
+          data-place={member.place}
+          data-skill={member.skill}
+        >Save image</button>
+        <button type="button" class="ghost" data-copy>Copy link</button>
+      </div>
+    </section>
+
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      <h2 class="big">Doctors invite doctors</h2>
+      <div class="story-actions">
+        <a href="/wrapped">See everyone</a>
+        <a class="ghost" href={community.groupUrl} target="_blank" rel="noopener noreferrer">Join the community</a>
+      </div>
+    </section>
+  </StoryPlayer>
+</StoryLayout>
