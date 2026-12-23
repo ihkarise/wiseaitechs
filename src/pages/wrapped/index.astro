@@ -64,6 +64,7 @@ const description = 'One year of doctors learning to build with AI.';
                   name={member.name}
                   title={member.title}
                   place={member.place}
+                  draft={member.draft}
                   tone={tones[i % tones.length]}
                 />
               ))}
@@ -144,6 +145,22 @@ const description = 'One year of doctors learning to build with AI.';
     padding:0 22px;margin-bottom:22px;background:#fff;color:var(--deep-navy);font:inherit;
   }
   .wrapped-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;}
+  .wrapped-hero h1,.wrapped-lead,.wrapped-hero-actions,.wrapped-timeline li,.wrapped-grid :global(.member-card){
+    animation:wrapped-rise .55s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .wrapped-lead{animation-delay:.08s;}
+  .wrapped-hero-actions{animation-delay:.16s;}
+  .wrapped-timeline li:nth-child(2){animation-delay:.06s;}
+  .wrapped-timeline li:nth-child(3){animation-delay:.12s;}
+  .wrapped-timeline li:nth-child(4){animation-delay:.18s;}
+  .wrapped-timeline li:nth-child(5){animation-delay:.24s;}
+  .wrapped-grid :global(.member-card:nth-child(2)){animation-delay:.05s;}
+  .wrapped-grid :global(.member-card:nth-child(3)){animation-delay:.1s;}
+  .wrapped-grid :global(.member-card:nth-child(4)){animation-delay:.15s;}
+  .wrapped-grid :global(.member-card:nth-child(5)){animation-delay:.2s;}
+  .wrapped-grid :global(.member-card:nth-child(6)){animation-delay:.25s;}
+  .wrapped-grid :global(.member-card:nth-child(n+7)){animation-delay:.3s;}
+  @keyframes wrapped-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .wrapped-none,.wrapped-empty,.wrapped-fine{margin-top:18px;}
   .wrapped-empty p{font-size:22px;font-weight:700;margin-bottom:16px;}
   .wrapped-claim{margin-top:36px;}
@@ -151,5 +168,6 @@ const description = 'One year of doctors learning to build with AI.';
   .wrapped-fine{font-size:14px;color:var(--slate-gray);max-width:62ch;}
   @media (prefers-reduced-motion:reduce){
     .wrapped-pulse path{animation:none;stroke-dashoffset:0;}
+    .wrapped-hero h1,.wrapped-lead,.wrapped-hero-actions,.wrapped-timeline li,.wrapped-grid :global(.member-card){animation:none;}
   }
 </style>

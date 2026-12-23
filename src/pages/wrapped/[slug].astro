@@ -25,6 +25,7 @@ const description = `${member.name}'s WiseAitechs Wrapped 2026 story.`;
 <StoryLayout title={title} description={description} noindex>
   <StoryPlayer label={`${member.name} story`}>
     <section class="story-slide tone-navy" data-slide data-tone="navy">
+      {member.draft && <p>Draft</p>}
       <h1 class="big">{member.name}, this was your year with AI</h1>
     </section>
 
@@ -77,9 +78,9 @@ const description = `${member.name}'s WiseAitechs Wrapped 2026 story.`;
 
     <section class="story-slide tone-red" data-slide data-tone="red">
       <p>{member.name}</p>
-      <h2 class="big">{member.title}</h2>
+      <h2 class="big hit">{member.title}</h2>
       {member.place && <p>{member.place}</p>}
-      <p>{member.skill}</p>
+      {member.skill && <p>{member.skill}</p>}
       <p>WiseAitechs Wrapped 2026</p>
       <div class="story-actions">
         <button type="button" data-share hidden>Share</button>

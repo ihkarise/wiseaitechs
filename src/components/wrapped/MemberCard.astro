@@ -4,12 +4,14 @@ interface Props {
   name: string;
   title: string;
   place?: string;
+  draft?: boolean;
   tone: 'navy' | 'red' | 'yellow' | 'sky';
 }
-const { href, name, title, place, tone } = Astro.props;
+const { href, name, title, place, draft = false, tone } = Astro.props;
 ---
 <a class:list={['member-card', tone]} href={href} data-name={name}>
   <span class="member-name">{name}</span>
+  {draft && <span class="member-draft">Draft</span>}
   <b>{title}</b>
   {place && <small>{place}</small>}
 </a>
@@ -24,6 +26,12 @@ const { href, name, title, place, tone } = Astro.props;
   .member-card:hover{transform:translateY(-4px);}
   .member-card:active{transform:scale(.98);}
   .member-name{font-size:15px;font-weight:600;}
+  .member-draft{
+    align-self:flex-start;margin-top:8px;padding:2px 8px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    background:rgba(255,255,255,.18);
+  }
+  .yellow .member-draft,.sky .member-draft{background:rgba(16,24,40,.12);}
   .member-card b{font-size:26px;line-height:1.05;margin-top:6px;font-weight:800;}
   .member-card small{margin-top:auto;font-size:14px;font-weight:500;}
   .navy{background:var(--deep-navy);color:#fff;}

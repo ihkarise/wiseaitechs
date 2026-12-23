@@ -87,7 +87,15 @@ export function startStory() {
       fill.style.animation = '';
     });
     if (frame) frame.dataset.tone = slides[index].dataset.tone || 'navy';
-    countUp(slides[index]);
+    const slide = slides[index];
+    [...slide.children].forEach((child, i) => child.style.setProperty('--n', String(i)));
+    [...slide.querySelectorAll('li')].forEach((item, i) => item.style.setProperty('--n', String(i + 2)));
+    slide.querySelectorAll('.hit, .later, li, :scope > *').forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    countUp(slide);
   }
 
   function go(next) {
