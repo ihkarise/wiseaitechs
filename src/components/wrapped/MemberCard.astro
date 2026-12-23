@@ -1,0 +1,36 @@
+---
+interface Props {
+  href: string;
+  name: string;
+  title: string;
+  place?: string;
+  tone: 'navy' | 'red' | 'yellow' | 'sky';
+}
+const { href, name, title, place, tone } = Astro.props;
+---
+<a class:list={['member-card', tone]} href={href} data-name={name}>
+  <span class="member-name">{name}</span>
+  <b>{title}</b>
+  {place && <small>{place}</small>}
+</a>
+
+<style>
+  .member-card[hidden]{display:none;}
+  .member-card{
+    display:flex;flex-direction:column;min-height:168px;
+    border-radius:24px;padding:22px;text-decoration:none;
+    transition:transform .2s ease;
+  }
+  .member-card:hover{transform:translateY(-4px);}
+  .member-card:active{transform:scale(.98);}
+  .member-name{font-size:15px;font-weight:600;}
+  .member-card b{font-size:26px;line-height:1.05;margin-top:6px;font-weight:800;}
+  .member-card small{margin-top:auto;font-size:14px;font-weight:500;}
+  .navy{background:var(--deep-navy);color:#fff;}
+  .red{background:var(--wise-red);color:#fff;}
+  .yellow{background:#FFC107;color:var(--deep-navy);}
+  .sky{background:#BFE0FF;color:var(--deep-navy);}
+  @media (prefers-reduced-motion:reduce){
+    .member-card,.member-card:hover,.member-card:active{transition:none;transform:none;}
+  }
+</style>

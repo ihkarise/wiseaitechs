@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MemberCard from '../../components/wrapped/MemberCard.astro';
+import { community, confirmedSessions, loadMembers } from '../../lib/wrapped';
+
+const members = await loadMembers();
+const sessions = confirmedSessions();
+const tones = ['navy', 'red', 'yellow', 'sky'] as const;
+const title = 'WiseAitechs, wrapped';
+const description = 'One year of doctors learning to build with AI.';
+---
+<BaseLayout title={`${title} | WiseAitechs`} description={description} image="/images/wrapped-og.png">
+  <div class="wrapped-wall">
+    <section class="wrapped-hero">
+      <div class="wrapped-in">
+        <p class="wrapped-kicker">WiseAitechs Wrapped {community.year}</p>
+        <h1>WiseAitechs, wrapped</h1>
+        <p class="wrapped-lead">One year of doctors learning to build with AI.</p>
+        <div class="wrapped-hero-actions">
+          <a class="wrapped-btn" href="/wrapped/community">Play our year</a>
+          <a class="wrapped-btn wrapped-btn-ghost" href="#find">Find your page</a>
+        </div>
+        <svg class="wrapped-pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M0 60H330l22-16 22 16h40l18 14 26-66 28 96 22-44h60l30-20 30 20h180l18 12 26-58 28 88 22-42H1200"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="wrapped-section">
+      <div class="wrapped-in">
+        <h2>This year, live</h2>
+        <ol class="wrapped-timeline">
+          {sessions.map((item) => (
+            <li>
+              <span>{item.date}</span>
+              <b>{item.title}</b>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrapped-section wrapped-people" id="find">
+      <div class="wrapped-in">
+        <h2>Find your page</h2>
+        {members.length > 0 && (
+          <label class="wrapped-search">
+            <span class="sr-only">Find your page by name</span>
+            <input id="wrapped-find" type="search" placeholder="Type your name" autocomplete="off" />
+          </label>
+        )}
+
+        {members.length === 0 ? (
+          <div class="wrapped-empty">
+            <p>Member pages are coming</p>
+            {community.formUrl && <a class="wrapped-btn" href={community.formUrl}>Claim your page</a>}
+          </div>
+        ) : (
+          <>
+            <div class="wrapped-grid" id="wrapped-grid">
+              {members.map((member, i) => (
+                <MemberCard
+                  href={`/wrapped/${member.slug}`}
+                  name={member.name}
+                  title={member.title}
+                  place={member.place}
+                  tone={tones[i % tones.length]}
+                />
+              ))}
+            </div>
+            <p class="wrapped-none" id="wrapped-none" hidden>
+              No page with that name yet.
+              {community.formUrl && <> <a href={community.formUrl}>Claim your page</a></>}
+            </p>
+          </>
+        )}
+
+        {community.formUrl && members.length > 0 && (
+          <div class="wrapped-claim">
+            <h2>Not here yet?</h2>
+            <a class="wrapped-btn" href={community.formUrl}>Claim your page</a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="wrapped-section">
+      <div class="wrapped-in">
+        <div class="wrapped-join">
+          <a class="wrapped-btn" href={community.groupUrl} target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
+          <a class="wrapped-btn wrapped-btn-ghost-dark" href={community.youtubeUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        </div>
+        <p class="wrapped-fine">Made from what members told us, with their permission. Want your page changed or removed? Message us on WhatsApp.</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('wrapped-find');
+  const grid = document.getElementById('wrapped-grid');
+  const none = document.getElementById('wrapped-none');
+  if (input && grid && none) {
+    const cards = [...grid.querySelectorAll('[data-name]')];
+    const norm = (value) => value.toLowerCase().replace(/\bdr\.?\s*/g, '').replace(/\s+/g, ' ').trim();
+    input.addEventListener('input', () => {
+      const query = norm(input.value);
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = !query || norm(card.getAttribute('data-name') || '').includes(query);
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      none.hidden = shown > 0;
+    });
+  }
+</script>
+
+<style>
+  .wrapped-wall{background:#F4F1EC;color:var(--deep-navy);}
+  .wrapped-in{max-width:1160px;margin:0 auto;padding:0 20px;}
+  .wrapped-hero{background:var(--deep-navy);color:#fff;padding:48px 0 36px;overflow:hidden;}
+  .wrapped-kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFC107;}
+  .wrapped-hero h1{font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;max-width:14ch;margin-top:10px;}
+  .wrapped-lead{margin:16px 0 26px;max-width:42ch;color:#dbe7f3;font-size:18px;}
+  .wrapped-hero-actions,.wrapped-join{display:flex;flex-wrap:wrap;gap:12px;}
+  .wrapped-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:12px 22px;border-radius:999px;background:#FFC107;color:var(--deep-navy);
+    font-weight:700;
+  }
+  .wrapped-btn-ghost{background:transparent;color:#fff;border:2px solid #fff;}
+  .wrapped-btn-ghost-dark{background:transparent;color:var(--deep-navy);border:2px solid var(--deep-navy);}
+  .wrapped-pulse{display:block;width:100%;height:110px;margin-top:28px;overflow:visible;}
+  .wrapped-pulse path{fill:none;stroke:#FFC107;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:wrapped-draw 2.4s ease-out both;}
+  @keyframes wrapped-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .wrapped-section{padding:48px 0;}
+  .wrapped-section h2{font-weight:800;font-size:30px;line-height:1.1;margin-bottom:22px;}
+  .wrapped-timeline{list-style:none;display:grid;gap:12px;}
+  .wrapped-timeline li{display:flex;gap:16px;align-items:baseline;background:#fff;border-radius:18px;padding:16px 18px;}
+  .wrapped-timeline span{min-width:72px;font-weight:700;color:var(--wise-red);}
+  .wrapped-search input{
+    width:100%;max-width:420px;min-height:52px;border:0;border-radius:999px;
+    padding:0 22px;margin-bottom:22px;background:#fff;color:var(--deep-navy);font:inherit;
+  }
+  .wrapped-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;}
+  .wrapped-none,.wrapped-empty,.wrapped-fine{margin-top:18px;}
+  .wrapped-empty p{font-size:22px;font-weight:700;margin-bottom:16px;}
+  .wrapped-claim{margin-top:36px;}
+  .wrapped-join{padding-bottom:24px;}
+  .wrapped-fine{font-size:14px;color:var(--slate-gray);max-width:62ch;}
+  @media (prefers-reduced-motion:reduce){
+    .wrapped-pulse path{animation:none;stroke-dashoffset:0;}
+  }
+</style>

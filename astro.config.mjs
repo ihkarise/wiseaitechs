@@ -9,7 +9,12 @@ export default defineConfig({
   site,
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/events/success'),
+      filter: (page) => {
+        if (page.includes('/events/success')) return false;
+        const path = new URL(page).pathname;
+        const member = path.match(/\/wrapped\/([^/]+)\/?$/);
+        return !(member && member[1] !== 'community');
+      },
     }),
   ],
 });
