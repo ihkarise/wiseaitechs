@@ -7,6 +7,9 @@ const site = process.env.SITE_URL ?? 'https://wiseaitechs.online';
 
 export default defineConfig({
   site,
+  // Put the CSS inside each page. A page and its design then always arrive
+  // together, even if a cache holds an old page while a new version goes out.
+  build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (page) => {

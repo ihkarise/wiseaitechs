@@ -93,7 +93,7 @@ export function sortEvents<T extends { data: { order: number; date: Date; status
 }
 
 export function registrationHref(slug: string): string {
-  return `/events/register?event=${encodeURIComponent(slug)}`;
+  return `/events/register/?event=${encodeURIComponent(slug)}`;
 }
 
 export function parseEventTime(time: string): { hours: number; minutes: number } {

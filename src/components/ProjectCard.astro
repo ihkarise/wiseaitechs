@@ -1,7 +1,7 @@
 ---
 const { name, slug, coverColor, teaserProblem, teaserChange } = Astro.props;
 ---
-<a class="ai-card reveal" href={`/projects/${slug}`}>
+<a class="ai-card reveal" href={`/projects/${slug}/`}>
   <div class={`cover ${coverColor}`}><span class="cover-name">{name}</span></div>
   <div class="ai-card-body">
     <span class="caption">The problem</span>

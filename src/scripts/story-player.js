@@ -135,7 +135,7 @@ export function startStory() {
   root.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') go(index + 1);
     if (event.key === 'ArrowLeft') go(index - 1);
-    if (event.key === 'Escape') location.href = '/wrapped';
+    if (event.key === 'Escape') location.href = '/wrapped/';
   });
   root.tabIndex = 0;
   root.focus({ preventScroll: true });

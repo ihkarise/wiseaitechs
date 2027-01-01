@@ -18,7 +18,7 @@ export const cohort = {
   seoTitle: "Cohort 1 — AI Exclusive Classes for Medicos | Wise AI Techs",
   seoDescription:
     "6 live classes for medicos, with a morning batch and a night batch. Fee ₹6,000.",
-  href: "/cohort",
+  href: "/cohort/",
   navLabel: "Cohort 1",
   navBadge: "New",
   bannerText: "Cohort 1 is open · AI Exclusive Classes · ₹6,000 → View details",
@@ -34,7 +34,7 @@ export const cohort = {
       bio: "Personal branding and SEO strategist based in Kerala.",
       href: "https://www.joyalvincent.com/",
       linkLabel: "joyalvincent.com",
-      profilePath: "/faculty/joyal-vincent",
+      profilePath: "/faculty/joyal-vincent/",
       photoSrc: "/images/faculty-joyal-vincent.webp",
       photoAlt: "Portrait of Mr. Joyal Vincent",
       initials: "JV",

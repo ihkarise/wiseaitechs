@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cohort } from '../../config/cohort';
 
-const person = cohort.faculty.find((member) => member.profilePath === '/faculty/joyal-vincent');
+const person = cohort.faculty.find((member) => member.profilePath === '/faculty/joyal-vincent/');
 if (!person) {
   throw new Error('Missing faculty profile for Mr. Joyal Vincent');
 }

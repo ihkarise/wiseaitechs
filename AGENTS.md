@@ -14,7 +14,7 @@ Single-service **Astro 5** static marketing site (`wiseaitechs-site`). Productio
 ### Build output includes
 
 - `robots.txt`, `sitemap-index.xml`, `manifest.webmanifest`
-- `public/_headers` (security headers — applied on Cloudflare Pages)
+- `public/_headers` (reference copy only: GitLab Pages ignores it, so the same values must be set as a Cloudflare response header rule)
 - Responsive brand images in `public/assets/{logo-full,logo-mono,logo-icon}/`
 - Self-hosted fonts in `public/fonts/poppins/`
 
@@ -38,6 +38,8 @@ See `README.md` and `package.json` scripts:
 - `npm run dev` — local development with hot reload
 - `npm run build` — static output to `dist/`
 - `npm run preview` — serve the production build locally
+
+- `npm run check:links` — after a build, fails on dead internal links or page links without a final `/` (also runs on every pull request)
 
 There is no lint or test script configured in this repo.
 

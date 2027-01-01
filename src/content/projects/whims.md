@@ -4,7 +4,7 @@ order: 2
 status: "live"
 coverColor: "navy"
 lead: "Complete clinic management system built for homeopathy clinics with appointments, consultations, follow-ups, online records, inventory, and patient timeline."
-tags: ["Clinic tool","EMR","Google Sheets","Open source"]
+tags: ["Clinic tool","EMR","Google Sheets"]
 githubUrl: "#"
 docsUrl: "#"
 teaserProblem: "Managing patients across registers, notebooks, and multiple spreadsheets."
