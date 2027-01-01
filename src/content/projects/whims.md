@@ -2,7 +2,7 @@
 name: "WHIMS"
 order: 2
 status: "live"
-coverColor: "blue"
+coverColor: "navy"
 lead: "Complete clinic management system built for homeopathy clinics with appointments, consultations, follow-ups, online records, inventory, and patient timeline."
 tags: ["Clinic tool","EMR","Google Sheets","Open source"]
 githubUrl: "#"

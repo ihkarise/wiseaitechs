@@ -1,10 +1,11 @@
 ---
-import { formatEventDateShort, type EventStatus } from '../../lib/events';
+import { eventDateLabel, type EventStatus } from '../../lib/events';
 
 interface Props {
   slug: string;
   title: string;
   date: Date;
+  recurring?: 'weekly';
   time: string;
   location: string;
   description: string;
@@ -12,14 +13,14 @@ interface Props {
   coverColor: 'blue' | 'red' | 'navy';
 }
 
-const { slug, title, date, time, location, description, status, coverColor } = Astro.props;
+const { slug, title, date, recurring, time, location, description, status, coverColor } = Astro.props;
 const pillClass = status === 'upcoming' ? 'pill-active' : status === 'past' ? 'pill-done' : 'pill-soon';
-const pillLabel = status === 'upcoming' ? 'Upcoming' : status === 'past' ? 'Completed' : 'Cancelled';
-const href = status === 'upcoming' ? `/events/${slug}` : `/events/${slug}`;
+const pillLabel = status === 'upcoming' ? 'Upcoming' : status === 'past' ? 'Past session' : 'Cancelled';
+const href = `/events/${slug}`;
 ---
 <a class="event-card reveal" href={href}>
   <div class={`cover ${coverColor}`}>
-    <span class="cover-date">{formatEventDateShort(date)}</span>
+    <span class="cover-date">{eventDateLabel({ date, recurring }, true)}</span>
     <span class="cover-name">{title}</span>
   </div>
   <div class="event-card-body">
@@ -28,7 +29,7 @@ const href = status === 'upcoming' ? `/events/${slug}` : `/events/${slug}`;
     <p class="event-meta"><span class="meta-label">Where</span> {location}</p>
     <p class="event-desc">{description}</p>
     <div class="view-event">
-      <span>{status === 'upcoming' ? 'View & register' : 'View details'}</span>
+      <span>{status === 'upcoming' ? recurring ? 'View details' : 'View & register' : 'View details'}</span>
       <span class="arr" aria-hidden="true">→</span>
     </div>
   </div>
@@ -52,7 +53,7 @@ const href = status === 'upcoming' ? `/events/${slug}` : `/events/${slug}`;
   .pill-soon{background:var(--light-gray);color:var(--slate-gray);}
   .event-meta{font-size:14px;color:var(--slate-gray);margin-bottom:6px;}
   .meta-label{font-weight:600;color:var(--deep-navy);}
-  .event-desc{font-size:15px;color:var(--slate-gray);margin:8px 0 0;flex:1;}
+  .event-desc{font-size:15px;color:var(--slate-gray);margin:8px 0 20px;flex:1;}
   .view-event{margin-top:auto;padding-top:16px;border-top:1px solid var(--light-gray);display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wise-blue);}
   .arr{transition:transform .25s var(--ease-out);}
 </style>

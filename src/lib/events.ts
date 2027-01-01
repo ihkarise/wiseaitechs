@@ -17,6 +17,8 @@ export interface EventData {
   order: number;
   /** Length of the session. Defaults to 90 minutes. */
   durationMinutes?: number;
+  /** Repeats on the weekday of `date`. */
+  recurring?: 'weekly';
 }
 
 export interface RegistrationInput {
@@ -40,6 +42,32 @@ export function formatEventDateShort(date: Date): string {
   const d = date.getUTCDate();
   const m = MONTHS[date.getUTCMonth()].slice(0, 3);
   return `${m} ${d}`;
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** "Every Thursday" for weekly events, otherwise the calendar date. */
+export function eventDateLabel(event: { date: Date; recurring?: 'weekly' }, short = false): string {
+  if (event.recurring === 'weekly') return `Every ${WEEKDAYS[event.date.getUTCDay()]}`;
+  return short ? formatEventDateShort(event.date) : formatEventDate(event.date);
+}
+
+/**
+ * Brings events up to date at build time, so old sessions never show as upcoming:
+ * weekly events move to their next occurrence, and finished one-off events become past.
+ */
+export function resolveEvents<
+  T extends { data: Pick<EventData, 'date' | 'time' | 'status' | 'durationMinutes' | 'recurring'> }
+>(items: T[], now = new Date()): T[] {
+  return items.map((item) => {
+    if (item.data.status !== 'upcoming') return item;
+    let { date } = item.data;
+    const hasEnded = () => getEventWindow({ ...item.data, date }).endUtc <= now;
+    if (!hasEnded()) return item;
+    if (item.data.recurring !== 'weekly') return { ...item, data: { ...item.data, status: 'past' } };
+    while (hasEnded()) date = new Date(date.getTime() + 7 * 24 * 60 * 60 * 1000);
+    return { ...item, data: { ...item.data, date } };
+  });
 }
 
 function utcDay(date: Date): number {
@@ -90,7 +118,7 @@ function pad2(n: number): string {
 }
 
 /** IST wall-clock start/end for an event (date from content + time string). */
-export function getEventWindow(event: EventData): { startUtc: Date; endUtc: Date; istLocal: string } {
+export function getEventWindow(event: Pick<EventData, 'date' | 'time' | 'durationMinutes'>): { startUtc: Date; endUtc: Date; istLocal: string } {
   const { hours, minutes } = parseEventTime(event.time);
   const y = event.date.getUTCFullYear();
   const mo = event.date.getUTCMonth();
@@ -140,6 +168,7 @@ export function buildGoogleCalendarUrl(event: EventData, siteOrigin: string): st
     location: event.location,
     ctz: EVENT_TIMEZONE,
   });
+  if (event.recurring === 'weekly') params.set('recur', 'RRULE:FREQ=WEEKLY');
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
@@ -159,6 +188,7 @@ export function buildIcsContent(event: EventData, siteOrigin: string): string {
     `DTSTAMP:${stamp}`,
     `DTSTART;TZID=${EVENT_TIMEZONE}:${istLocal}`,
     `DTEND;TZID=${EVENT_TIMEZONE}:${istEnd}`,
+    ...(event.recurring === 'weekly' ? ['RRULE:FREQ=WEEKLY'] : []),
     `SUMMARY:${escapeIcsText(event.title)}`,
     `DESCRIPTION:${escapeIcsText(event.description)}`,
     `LOCATION:${escapeIcsText(event.location)}`,

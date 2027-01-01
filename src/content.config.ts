@@ -36,6 +36,7 @@ const events = defineCollection({
     coverColor: z.enum(['blue', 'red', 'navy']).default('blue'),
     order: z.number().default(99),
     durationMinutes: z.number().int().positive().default(90),
+    recurring: z.enum(['weekly']).optional(), // repeats on the weekday of "date"; never goes stale
   }),
 });
 

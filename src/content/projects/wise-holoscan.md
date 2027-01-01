@@ -2,7 +2,7 @@
 name: "Wise HoloScan"
 order: 3
 status: "live"
-coverColor: "blue"
+coverColor: "red"
 lead: "AI-assisted medicine inventory scanner that recognizes medicine names from shelf photos and updates inventory faster."
 tags: ["AI","Inventory","Computer Vision","Clinic tool"]
 githubUrl: "#"

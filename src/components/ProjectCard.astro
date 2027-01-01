@@ -25,6 +25,7 @@ const { name, slug, coverColor, teaserProblem, teaserChange } = Astro.props;
   .ai-card-body{display:flex;flex-direction:column;flex:1;padding:26px 28px;}
   .ai-card-body .row{font-size:15px;margin-bottom:4px;}
   .ai-card-body .gap{margin-bottom:16px;}
+  .ai-card-body .row:not(.gap){margin-bottom:20px;}
   .view-project{margin-top:auto;padding-top:16px;border-top:1px solid var(--light-gray);display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wise-blue);}
   .view-project .arr{transition:transform .25s var(--ease-out);}
 </style>

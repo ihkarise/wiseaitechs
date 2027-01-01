@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventRegistrationForm from '../../components/events/EventRegistrationForm.astro';
-import { sortEvents } from '../../lib/events';
+import { resolveEvents, sortEvents } from '../../lib/events';
 
-const events = sortEvents(await getCollection('events'));
+const events = sortEvents(resolveEvents(await getCollection('events')));
 const upcoming = events.filter((e) => e.data.status === 'upcoming');
 const eventOptions = upcoming
   .filter((e) => !e.data.registrationUrl?.startsWith('http'))
@@ -20,14 +20,14 @@ const eventOptions = upcoming
         <a class="crumb" href="/events">← All events</a>
         <span class="caption">Registration</span>
         <h1>Save your seat</h1>
-        <p class="lead">Tell us which session you're joining and how to reach you. We'll send the Meet link in your batch group before the session goes live.</p>
+        {eventOptions.length > 0 && <p class="lead">Tell us which session you're joining and how to reach you. We'll send the Meet link in your batch group before the session goes live.</p>}
       </div>
       {eventOptions.length > 0 ? (
         <div class="reveal">
           <EventRegistrationForm events={eventOptions} />
         </div>
       ) : (
-        <p class="empty reveal">No upcoming events right now. <a href="/#community">Join the community</a> to hear when the next session is announced.</p>
+        <p class="empty reveal">No sessions are open for registration right now. The <a href="/events/thursday-live-webinar">Thursday live webinar</a> on YouTube needs no signup, and the <a href="/#community">community</a> hears first when the next session is announced.</p>
       )}
     </div>
   </section>

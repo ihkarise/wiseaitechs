@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/events/EventCard.astro';
-import { sortEvents } from '../../lib/events';
+import { resolveEvents, sortEvents } from '../../lib/events';
 
-const events = sortEvents(await getCollection('events'));
+const events = sortEvents(resolveEvents(await getCollection('events')));
 const upcoming = events.filter((e) => e.data.status === 'upcoming');
 const past = events.filter((e) => e.data.status !== 'upcoming');
 ---
@@ -29,6 +29,7 @@ const past = events.filter((e) => e.data.status !== 'upcoming');
                 slug={e.id}
                 title={e.data.title}
                 date={e.data.date}
+                recurring={e.data.recurring}
                 time={e.data.time}
                 location={e.data.location}
                 description={e.data.description}
@@ -49,6 +50,7 @@ const past = events.filter((e) => e.data.status !== 'upcoming');
                 slug={e.id}
                 title={e.data.title}
                 date={e.data.date}
+                recurring={e.data.recurring}
                 time={e.data.time}
                 location={e.data.location}
                 description={e.data.description}

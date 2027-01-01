@@ -16,6 +16,11 @@ const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const coverStyle = d.cover ? `background-image:url(${d.cover})` : '';
+// Only show links and images that really exist ("#" and missing files are placeholders).
+const realUrl = (url?: string) => (url?.startsWith('http') ? url : undefined);
+const githubUrl = realUrl(d.githubUrl);
+const docsUrl = realUrl(d.docsUrl);
+const shots = d.gallery.filter((g) => g.src);
 const shotGrad = ['g1', 'g2', 'g3'];
 const siteOrigin = Astro.site ?? new URL('https://wiseaitechs.online');
 const projectUrl = new URL(`/projects/${project.id}/`, siteOrigin).href;
@@ -42,16 +47,17 @@ const icon = brandImages.logoIcon;
       </div>
       <p class="lead">{d.lead}</p>
       <div class="head-ctas">
-        {d.githubUrl && <a href={d.githubUrl} class="btn btn-primary">View on GitHub</a>}
-        <a href={site.brand.communityUrl} target="_blank" rel="noopener" class="btn btn-secondary">Join the community</a>
+        {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>}
+        <a href={site.brand.communityUrl} target="_blank" rel="noopener" class={`btn ${githubUrl ? 'btn-secondary' : 'btn-primary'}`}>Join the community</a>
+        <a href="/work-with-us" class="btn btn-secondary">Get one built for your clinic</a>
       </div>
     </div>
 
-    <div class="narrow">
-      <div class={`cover-banner ${d.coverColor}`} style={coverStyle}>
-        {!d.cover && <span class="placeholder-note">Cover image — drop one in /public/images/projects and set "cover"</span>}
+    {d.cover && (
+      <div class="narrow">
+        <div class={`cover-banner ${d.coverColor}`} style={coverStyle} role="img" aria-label={`${d.name} screenshot`}></div>
       </div>
-    </div>
+    )}
 
     <div class="narrow">
       <section class="block reveal">
@@ -70,11 +76,11 @@ const icon = brandImages.logoIcon;
         </section>
       )}
 
-      {d.gallery.length > 0 && (
+      {shots.length > 0 && (
         <section class="block reveal">
           <h2>Screenshots</h2>
           <div class="gallery">
-            {d.gallery.map((g, i) => (
+            {shots.map((g, i) => (
               <button
                 type="button"
                 class={`shot ${shotGrad[i % 3]}`}
@@ -101,10 +107,10 @@ const icon = brandImages.logoIcon;
         </section>
       )}
 
-      {d.docsUrl && (
+      {docsUrl && (
         <section class="block reveal">
           <h2>Documentation</h2>
-          <div class="docs"><p>Full setup notes and the source live on GitHub. <a href={d.docsUrl} style="color:var(--wise-red);font-weight:600;">Open the documentation →</a></p></div>
+          <div class="docs"><p>Full setup notes and the source live on GitHub. <a href={docsUrl} style="color:var(--wise-red);font-weight:600;">Open the documentation →</a></p></div>
         </section>
       )}
 
@@ -126,12 +132,13 @@ const icon = brandImages.logoIcon;
   .narrow{max-width:880px;margin:0 auto;padding:0 32px;}
   .crumb{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:500;color:var(--slate-gray);transition:color .2s ease;}
   .crumb:hover{color:var(--wise-blue);}
-  .article{padding:64px 0 0;}
+  .article{padding:64px 0 96px;}
   .meta-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
   .tag{font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;background:var(--soft-bg);border:1px solid var(--light-gray);color:var(--slate-gray);}
   .tag.git{color:var(--wise-red);}
   .proj-head{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
-  .proj-logo{width:56px;height:56px;border-radius:14px;background:var(--soft-bg);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;padding:8px;}
+  .proj-logo{width:56px;height:56px;border-radius:14px;background:var(--soft-bg);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;flex-shrink:0;}
+  .proj-logo :global(picture),.proj-logo :global(img){display:block;width:100%;height:100%;object-fit:contain;}
   h1{font-size:44px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;}
   .lead{font-size:19px;color:var(--slate-gray);margin:18px 0 28px;}
   .head-ctas{display:flex;gap:14px;flex-wrap:wrap;}
@@ -141,7 +148,6 @@ const icon = brandImages.logoIcon;
   .cover-banner.red{background-image:linear-gradient(135deg,var(--wise-red),#ef6b86);}
   .cover-banner.navy{background-image:linear-gradient(135deg,var(--deep-navy),var(--wise-blue));}
   .cover-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.2),transparent 55%);}
-  .placeholder-note{position:relative;z-index:1;color:rgba(255,255,255,.92);font-size:14px;font-weight:500;background:rgba(0,0,0,.18);padding:8px 16px;border-radius:999px;}
 
   .block{padding:40px 0;}
   h2{font-size:28px;font-weight:700;letter-spacing:-0.01em;margin-bottom:20px;}

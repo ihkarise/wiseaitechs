@@ -4,10 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   buildGoogleCalendarUrl,
   buildIcsContent,
+  resolveEvents,
   type EventData,
 } from '../../lib/events';
 
-const events = await getCollection('events');
+const events = resolveEvents(await getCollection('events'));
 const siteOrigin = (Astro.site ?? new URL('https://wiseaitechs.online')).href.replace(/\/$/, '');
 
 const calendarBySlug = Object.fromEntries(
@@ -24,6 +25,7 @@ const calendarBySlug = Object.fromEntries(
       coverColor: e.data.coverColor,
       order: e.data.order,
       durationMinutes: e.data.durationMinutes,
+      recurring: e.data.recurring,
     };
     return [
       e.id,
