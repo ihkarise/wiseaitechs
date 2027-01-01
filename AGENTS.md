@@ -43,7 +43,8 @@ There is no lint or test script configured in this repo.
 
 ### Gotchas
 
-- **`node_modules/.bin` permissions**: If `npm run dev` or `npm run build` fails with `astro: Permission denied`, run `chmod +x node_modules/.bin/*`. This can happen when `node_modules` was populated from a non-Unix filesystem.
+- **Deploys**: edit on GitHub only. Pushing to `main` publishes the live site through GitLab (`.github/workflows/publish.yml`). Never force-push to GitLab.
+- **Event dates**: always pass events through `resolveEvents()` in `src/lib/events.ts`, so finished sessions don't show as upcoming.
 - **Lead form**: `/work-with-us` posts to an external Google Apps Script endpoint configured in `site.json`. Local dev works without it; the form falls back to WhatsApp.
 - **Production URL**: Set `SITE_URL=https://wiseaitechs.online` at build time (default in `astro.config.mjs`).
 
