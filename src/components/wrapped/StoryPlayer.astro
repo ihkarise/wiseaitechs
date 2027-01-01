@@ -1,0 +1,109 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<div class="story" data-story aria-label={label}>
+  <div class="story-frame">
+    <div class="story-bars" data-bars aria-hidden="true"></div>
+    <div class="story-top">
+      <span>WiseAitechs Wrapped</span>
+      <a class="story-close" href="/wrapped" aria-label="Close story">Close</a>
+    </div>
+    <div class="story-taps">
+      <button type="button" data-prev aria-label="Previous slide"></button>
+      <button type="button" data-next aria-label="Next slide"></button>
+    </div>
+    <div class="story-slides">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/story-player.js';
+</script>
+
+<style is:global>
+  .story{min-height:100dvh;}
+  .story-frame{position:relative;}
+  .story-bars,.story-top,.story-taps{display:none;}
+  .story-slide{
+    min-height:100dvh;padding:48px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+    font-weight:600;font-size:20px;line-height:1.35;
+  }
+  .story-slide h1,.story-slide h2,.story-slide p{margin:0;}
+  .story-slide .big{font-weight:800;font-size:clamp(32px,8vw,52px);line-height:1.05;overflow-wrap:anywhere;}
+  .story-slide .num{font-weight:800;font-size:clamp(72px,22vw,120px);line-height:.9;}
+  .story-slide ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;}
+  .tone-navy{background:var(--deep-navy);color:#fff;}
+  .tone-red{background:var(--wise-red);color:#fff;}
+  .tone-yellow{background:#FFC107;color:var(--deep-navy);}
+  .tone-cream{background:#F4F1EC;color:var(--deep-navy);}
+  .tone-sky{background:#BFE0FF;color:var(--deep-navy);}
+  .story-actions{display:flex;flex-direction:column;gap:10px;position:relative;z-index:4;}
+  .story-actions a,.story-actions button{
+    min-height:48px;border:0;border-radius:999px;padding:12px 18px;
+    font:inherit;font-weight:700;text-align:center;cursor:pointer;
+    background:#FFC107;color:var(--deep-navy);
+  }
+  .story-actions .ghost{background:transparent;color:inherit;border:2px solid currentColor;}
+
+  .story.is-player{display:grid;place-items:center;min-height:100dvh;background:#061a2e;}
+  .story.is-player .story-frame{
+    width:min(100vw,calc(100dvh * .5625),430px);
+    height:min(100dvh,764px);
+    overflow:hidden;border-radius:26px;
+    touch-action:manipulation;user-select:none;
+  }
+  .story.is-player .story-bars,.story.is-player .story-top,.story.is-player .story-taps{display:flex;}
+  .story.is-player .story-bars{position:absolute;inset:14px 16px auto;gap:5px;z-index:4;pointer-events:none;}
+  .story.is-player .story-frame[data-tone="navy"],
+  .story.is-player .story-frame[data-tone="red"]{color:#fff;}
+  .story.is-player .story-frame[data-tone="yellow"],
+  .story.is-player .story-frame[data-tone="cream"],
+  .story.is-player .story-frame[data-tone="sky"]{color:var(--deep-navy);}
+  .story.is-player .story-bars{color:inherit;}
+  .story.is-player .story-bars i{flex:1;height:4px;border-radius:9px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden;}
+  .story.is-player .story-bars b{display:block;height:100%;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;}
+  .story.is-player .story-bars .done b{transform:none;}
+  .story.is-player .story-bars .now b{animation:wrapped-fill 6s linear both;}
+  .story.is-player.is-paused .story-bars .now b,
+  .story.is-player.is-paused .story-slide > *,
+  .story.is-player.is-paused .story-slide li,
+  .story.is-player.is-paused .story-slide .hit,
+  .story.is-player.is-paused .story-slide .later{animation-play-state:paused;}
+  .story.is-player .story-top{
+    position:absolute;inset:26px 12px auto 18px;z-index:5;justify-content:space-between;align-items:center;
+    font-size:14px;font-weight:600;
+  }
+  .story.is-player .story-close{color:inherit;min-height:44px;display:inline-flex;align-items:center;}
+  .story.is-player .story-taps{position:absolute;inset:72px 0 0;z-index:2;}
+  .story.is-player .story-taps button{flex:2;border:0;background:transparent;cursor:pointer;}
+  .story.is-player .story-taps button:first-child{flex:1;}
+  .story.is-player .story-slide{
+    position:absolute;inset:0;min-height:0;padding:88px 24px 28px;overflow:auto;
+  }
+  .story.is-player .story-slide[hidden]{display:none;}
+  .story.is-player .story-slide > *,
+  .story.is-player .story-slide li{
+    animation:wrapped-up .55s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay:calc(var(--n, 0) * .14s);
+  }
+  .story.is-player .story-slide .hit{animation:wrapped-hit .6s .42s cubic-bezier(.2,1.4,.4,1) both;}
+  .story.is-player .story-slide .later{animation-delay:1.1s;}
+  @keyframes wrapped-fill{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes wrapped-up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes wrapped-hit{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
+  @media (max-width:500px){
+    .story.is-player .story-frame{width:100vw;height:100dvh;border-radius:0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .story.is-player .story-bars .now b{animation:none;transform:none;}
+    .story.is-player .story-slide > *,
+    .story.is-player .story-slide li,
+    .story.is-player .story-slide .hit,
+    .story.is-player .story-slide .later{animation:none;}
+  }
+</style>

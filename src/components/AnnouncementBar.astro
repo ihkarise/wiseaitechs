@@ -1,0 +1,52 @@
+---
+import site from '../data/site.json';
+
+/**
+ * Flexible scrolling bar.
+ * Edit src/data/site.json -> "announcements".
+ *  - show: false            → bar disappears completely
+ *  - items: [] (any number) → each one scrolls past in order, then repeats
+ * Each item: { label, text, cta, link }.  cta/link optional (no button if blank).
+ * Falls back to the old "nextCourse" block if "announcements" isn't there.
+ */
+const a = site.announcements;
+let items = (a && Array.isArray(a.items)) ? a.items : [];
+let show = a ? a.show !== false : false;
+
+// backwards compatible: if no announcements block, use nextCourse
+if (!a && site.nextCourse && site.nextCourse.show) {
+  const c = site.nextCourse;
+  show = true;
+  items = [{ label: 'New course', text: `${c.name} goes live ${c.when}`, cta: c.cta, link: c.link }];
+}
+
+items = items.filter((i) => i && (i.text || i.label));
+if (!items.length) show = false;
+
+// repeat enough to fill a wide screen; two identical halves = seamless loop
+const reps = Math.max(2, Math.ceil(8 / items.length));
+const half = Array.from({ length: reps }).flatMap(() => items);
+---
+{show && (
+  <div class="announce" role="region" aria-label="Announcements">
+    <div class="announce-track">
+      {[...half, ...half].map((it) => (
+        <>
+          <span class="announce-item">
+            {it.label && <b>{it.label}</b>}
+            {it.label && <span>&nbsp;·&nbsp;</span>}
+            <span>{it.text}</span>
+            {it.cta && it.link && (
+              <a
+                class="announce-cta"
+                href={it.link}
+                {...(it.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >{it.cta} →</a>
+            )}
+          </span>
+          <span class="announce-sep">●</span>
+        </>
+      ))}
+    </div>
+  </div>
+)}

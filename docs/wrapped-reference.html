@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WiseAitechs Cohort Wrapped demo</title>
+<meta name="claude:search" content="A working demo of a personalised year-in-review style page for a WiseAitechs AI cohort. Tap a participant card to open a full-screen, auto-playing story with progress bars, count-ups and a shareable title card. Sample participants only. Similar to Wrapped recaps and Instagram stories.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0B2C4D;--cream:#F4F1EC;--red:#D81E46;--yel:#FFC107;--sky:#BFE0FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button,input{font:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.in{max-width:1160px;margin:auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--navy);color:#fff;padding:48px 0 56px;overflow:hidden}
+.hero h1{font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;max-width:15ch}
+.hero p{margin:16px 0 26px;max-width:46ch;color:#dbe7f3}
+.hero input{width:100%;max-width:420px;min-height:52px;border:0;border-radius:99px;padding:0 24px;background:#fff;color:var(--navy);font-size:16px}
+.pulse{display:block;width:100%;height:110px;margin-top:30px}
+.pulse path{fill:none;stroke:var(--yel);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:draw 2.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.note{font-size:14px;margin-top:10px!important;color:#dbe7f3}
+</style>
+<header class="hero"><div class="in"><h1>Cohort 1, wrapped</h1>
+<p>Every participant gets a page, a title and a story. Tap a card to play one.</p>
+<input id="find" type="search" placeholder="Find your page: type your name" aria-label="Find your page">
+<p class="note">Demo with sample participants and sample numbers.</p></div>
+<svg class="pulse" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 60H330l22-16 22 16h40l18 14 26-66 28 96 22-44h60l30-20 30 20h180l18 12 26-58 28 88 22-42H1200"/></svg></header>
+<style>
+main{padding:48px 0 72px;background:var(--cream)}
+main h2{font-weight:800;font-size:30px;line-height:1.1;margin-bottom:22px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{text-align:left;min-height:190px;border-radius:24px;padding:22px;display:flex;flex-direction:column;transition:transform .2s ease-out}
+.card b{font-weight:800;font-size:27px;line-height:1.05;margin-top:4px}
+.card small{margin-top:auto;font-size:14px}
+@media(hover:hover){.card:hover{transform:translateY(-5px)}}
+.card:active{transform:scale(.98)}
+.navy{background:var(--navy);color:#fff}.red{background:var(--red);color:#fff}.yel{background:var(--yel);color:var(--navy)}.sky{background:var(--sky);color:var(--navy)}.cream{background:var(--cream);color:var(--navy)}
+#none{display:none}
+</style>
+<main><div class="in"><h2>The builders</h2><div id="wall"></div><p id="none">No page with that name.</p></div></main>
+<style>
+#story{position:fixed;inset:0;z-index:9;background:#061a2e;display:none;place-items:center;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none}
+#story[open]{display:grid}
+.phone{position:relative;width:min(100vw,calc(100dvh*.5625),430px);height:min(100dvh,764px);overflow:hidden;border-radius:26px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media(max-width:500px){.phone{width:100vw;height:100dvh;border-radius:0}}
+.bars{position:absolute;inset:14px 16px auto;display:flex;gap:5px;z-index:4;pointer-events:none}
+.bars i{flex:1;height:4px;border-radius:9px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+.bars .done::after,.bars .now::after{transform:none}
+.bars .now::after{animation:fill 6s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.paused *,.paused *::after{animation-play-state:paused!important}
+.top{position:absolute;inset:24px 10px auto 18px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;z-index:5}
+.top button{width:44px;height:44px;background:none;color:inherit;font-size:22px}
+.tap{position:absolute;inset:72px 0 0;z-index:2;display:flex}.tap button{background:none;flex:2;outline-offset:-6px}.tap button:first-child{flex:1}
+.slide{position:absolute;inset:0;padding:92px 26px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-weight:600;font-size:19px;line-height:1.35}
+.slide>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*.14s)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.big{font-weight:800;line-height:1;font-size:clamp(36px,11vmin,50px);overflow-wrap:break-word}
+.num{font-weight:800;font-size:170px;line-height:.9;letter-spacing:-.04em}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills span{width:44px;height:22px;border-radius:99px;border:3px solid currentColor}.pills .on{background:currentColor}
+.row span{display:flex;justify-content:space-between;font-size:16px}.row i{display:block;height:16px;border-radius:99px;background:var(--navy);margin-top:4px;animation:grow .9s .4s ease-out both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.item{border-top:2px solid currentColor;padding-top:12px}.item small{display:block;font-weight:400;font-size:14px}
+.slide .hit{animation:hit .6s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes hit{from{opacity:0;transform:scale(1.9)}to{opacity:1;transform:none}}
+.share{background:#fff;color:var(--navy);border-radius:24px;padding:24px}
+.share .big{color:var(--red);font-size:38px;margin:4px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.stats div{background:var(--navy);color:#fff;border-radius:14px;padding:10px;font-size:13px;font-weight:400}.stats b{display:block;font-size:26px;line-height:1.1}
+.cta{position:relative;z-index:3;min-height:52px;border-radius:99px;background:var(--yel);color:var(--navy);font-weight:600;font-size:17px;width:100%}
+</style>
+<dialog id="story" aria-label="Participant story"><div class="phone" id="phone"><div id="slide"></div><div class="bars" id="bars"></div>
+<div class="top"><span>WiseAitechs Cohort 1</span><button id="x" aria-label="Close">✕</button></div>
+<div class="tap"><button id="prev" aria-label="Previous slide"></button><button id="next" aria-label="Next slide"></button></div></div></dialog>
+<script>{
+// ONE ROW PER PARTICIPANT. This is the only part you edit for a real cohort.
+const people=[
+ {id:'dr-anjali',name:'Dr. Anjali',title:'The Director',why:'AI video was your strongest skill.',batch:'night',classes:6,skills:[['AI video',9],['Video editing',6],['PPTs',3]],built:[['Clinic welcome reel','Class 1'],['Seasonal allergy explainer','Class 2'],['Seminar slide deck','Class 4']]},
+ {id:'dr-rahul',name:'Dr. Rahul',title:'The Toolmaker',why:'You kept turning problems into tools.',batch:'morning',classes:5,skills:[['Small AI tools',8],['PPTs',4],['AI images',3]],built:[['Appointment token page','Class 5'],['Follow-up reminder tool','Class 5'],['Case-taking checklist','Class 6']]},
+ {id:'dr-meera',name:'Dr. Meera',title:'The Designer',why:'Posters and visuals were your home ground.',batch:'morning',classes:6,skills:[['AI images',10],['PPTs',5],['AI video',4]],built:[['Clinic poster set','Class 3'],['Diet chart handout','Class 3'],['Animated logo','Class 1']]},
+ {id:'dr-faisal',name:'Dr. Faisal',title:'The Presenter',why:'Nobody made more slides than you.',batch:'night',classes:4,skills:[['PPTs',9],['AI images',4],['AI video',2]],built:[['Conference lecture deck','Class 4'],['Student revision slides','Class 4'],['Lecture intro video','Class 2']]},
+ {id:'dr-sneha',name:'Dr. Sneha',title:'The Editor',why:'You made every clip sharper.',batch:'night',classes:5,skills:[['Video editing',9],['AI video',7],['AI images',2]],built:[['Three patient-education shorts','Class 2'],['Clinic tour video','Class 2'],['Subtitle template','Class 6']]},
+ {id:'dr-thomas',name:'Dr. Thomas',title:'The All-rounder',why:'You tried every single skill.',batch:'morning',classes:6,skills:[['AI video',5],['Small AI tools',5],['PPTs',5]],built:[['Clinic FAQ page','Class 5'],['Health day poster','Class 3'],['Welcome video','Class 1']]}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cols=['navy','red','yel','sky'],total=6;
+const slides=[
+ ['navy',p=>`<p>Cohort 1</p><p class="big">${esc(p.name)},</p><p class="big" style="color:var(--yel)">this was your journey</p>`],
+ ['red',p=>`<p>You showed up for</p><p class="num" data-to="${p.classes}">${p.classes}</p><p>of ${total} live classes, mostly in the ${esc(p.batch)} batch.</p><div class="pills">${Array.from({length:total},(_,i)=>`<span class="${i<p.classes?'on':''}"></span>`).join('')}</div>`],
+ ['yel',p=>{const m=Math.max(...p.skills.map(s=>s[1]));return`<p>What you made most</p><p class="big">${esc(p.skills[0][0])}</p>`+p.skills.map(s=>`<div class="row"><span>${esc(s[0])}<b>${+s[1]}</b></span><i style="width:${s[1]/m*100}%"></i></div>`).join('')}],
+ ['cream',p=>`<p class="big" style="font-size:36px">What you built</p>`+p.built.map(b=>`<div class="item">${esc(b[0])}<small>${esc(b[1])}</small></div>`).join('')],
+ ['navy',p=>`<p>Your cohort title</p><p class="big hit" style="color:var(--yel)">${esc(p.title)}</p><p>${esc(p.why)}</p>`],
+ ['red',p=>`<div class="share"><p>${esc(p.name)}</p><p class="big">${esc(p.title)}</p><div class="stats"><div><b>${p.classes}</b>classes</div><div><b>${p.skills.reduce((a,s)=>a+s[1],0)}</b>creations</div><div><b>${p.built.length}</b>projects</div></div><p style="font-size:14px">Wise AI Techs, for all medicos</p></div><button class="cta" id="copy">Copy my link</button>`],
+ ['sky',()=>`<p class="big">Doctors invite doctors</p><p>Know a colleague who would enjoy the next cohort? Send them your page.</p><button class="cta" id="all">See everyone</button>`]];
+let p,k=0,raf;
+const wall=q=>{const l=people.filter(x=>x.name.toLowerCase().includes(q));$('wall').innerHTML=l.map(x=>`<button class="card ${cols[people.indexOf(x)%4]}" data-id="${x.id}"><span>${esc(x.name)}</span><b>${esc(x.title)}</b><small>${x.classes} of ${total} classes · ${esc(x.skills[0][0])}</small></button>`).join('');$('none').style.display=l.length?'none':'block'};
+function show(n){
+ k=Math.max(0,Math.min(slides.length-1,n));const[c,f]=slides[k];cancelAnimationFrame(raf);
+ $('phone').className='phone '+c;$('slide').innerHTML=`<div class="slide">${f(p)}</div>`;
+ [...$('slide').firstChild.children].forEach((e,i)=>e.style.setProperty('--n',i));
+ $('bars').innerHTML=slides.map((_,i)=>`<i class="${i<k?'done':i===k?'now':''}"></i>`).join('');
+ const e=document.querySelector('[data-to]');
+ if(e&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now(),to=+e.dataset.to,step=t=>{const r=Math.min(1,(t-t0)/1100);e.textContent=Math.round(to*r);if(r<1)raf=requestAnimationFrame(step)};step(t0)}
+}
+const open=id=>{p=people.find(x=>x.id===id);if(!p)return shut();if(!$('story').open)$('story').showModal();show(0)};
+const shut=()=>{if($('story').open)$('story').close()};
+const route=()=>location.hash.length>1?open(location.hash.slice(1)):shut();
+$('wall').onclick=e=>{const b=e.target.closest('[data-id]');if(b){if(location.hash==='#'+b.dataset.id)open(b.dataset.id);else location.hash=b.dataset.id}};
+$('find').oninput=e=>wall(e.target.value.trim().toLowerCase());
+$('story').addEventListener('close',()=>{cancelAnimationFrame(raf);$('slide').innerHTML=$('bars').innerHTML='';if(location.hash.length>1)history.replaceState(null,'',location.pathname+location.search)});
+$('x').onclick=shut;
+// The progress bar IS the timer: when it finishes filling, go to the next slide.
+$('bars').addEventListener('animationend',()=>{if(k<slides.length-1)show(k+1)});
+let held=0;const ph=$('phone');
+ph.addEventListener('pointerdown',()=>{held=Date.now();ph.classList.add('paused')});
+for(const v of['pointerup','pointercancel','pointerleave'])ph.addEventListener(v,()=>ph.classList.remove('paused'));
+const tap=d=>e=>{if(e.detail&&Date.now()-held>350)return;show(k+d)};
+$('prev').onclick=tap(-1);$('next').onclick=tap(1);
+$('story').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
+$('slide').onclick=async e=>{if(e.target.id==='all')shut();if(e.target.id==='copy'){try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+p.id);e.target.textContent='Link copied'}catch{e.target.textContent='Copy is blocked in this preview'}}};
+addEventListener('hashchange',route);wall('');route();
+}</script></body></html>
