@@ -1,0 +1,54 @@
+{
+  "brand": {
+    "name": "WiseAitechs",
+    "tagline": "Wise AI Techs for all medicos",
+    "location": "Kottayam, Kerala, India",
+    "communityUrl": "https://chat.whatsapp.com/IkhM3MAVUb6GbjlxsUMVy4",
+    "social": {
+      "instagram": "https://www.instagram.com/wiseaitechs",
+      "facebook": "https://www.facebook.com/people/Wiseaitechs/61572366182699/",
+      "youtube": "https://www.youtube.com/@WiseAitechForMedicos",
+      "linkedin": "",
+      "googleBusiness": ""
+    }
+  },
+  "announcements": {
+    "show": true,
+    "items": [
+      {
+        "label": "Live",
+        "text": "New course — webinar every Thursday, 2:00–3:00 PM IST",
+        "cta": "Watch on YouTube",
+        "link": "https://www.youtube.com/@WiseAitechForMedicos"
+      },
+      {
+        "label": "Webinar",
+        "text": "4 levels PowerPoint presentation with AI- Youtube Live",
+        "cta": "Session details",
+        "link": "/events/thursday-live-webinar"
+      },
+      {
+        "label": "We build",
+        "text": "Instagram Carousel auto uploader-Chrome Extension Free",
+        "cta": "Tell us what you need",
+        "link": "/work-with-us"
+      }
+    ]
+  },
+  "nextCourse": {
+    "show": true,
+    "name": "Thursday live webinar",
+    "summary": "A new course for medicos. One live hour every Thursday on YouTube — practical AI you can use in clinic the same week.",
+    "when": "Every Thursday, 2:00–3:00 PM IST",
+    "where": "YouTube · WiseAitech for Medicos",
+    "cta": "Watch on YouTube",
+    "link": "https://www.youtube.com/@WiseAitechForMedicos",
+    "detailsLink": "/events/thursday-live-webinar"
+  },
+  "forms": {
+    "leadEndpoint": "https://script.google.com/macros/s/AKfycbwhawK1wYqDYSCYebtYxvKaDB6xh--kupfCIdl8I_NbZjIGg1-HSRqKud3fjM0vTJn9/exec",
+    "whatsappNumber": "917907671049",
+    "whatsappPrefill": "Hi WiseAitechs, I'd like a custom tool for my clinic. Here's what I need: ",
+    "googleFormUrl": ""
+  }
+}

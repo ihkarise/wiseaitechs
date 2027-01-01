@@ -1,0 +1,158 @@
+---
+import site from '../../data/site.json';
+
+interface Props {
+  events: { slug: string; title: string }[];
+  preselectedSlug?: string;
+}
+
+const { events, preselectedSlug = '' } = Astro.props;
+const f = site.forms;
+const wa = f.whatsappNumber
+  ? `https://wa.me/${f.whatsappNumber}?text=${encodeURIComponent('Hi WiseAitechs, I would like to register for an event. ')}`
+  : '';
+---
+<div class="reg-card" id="event-reg-card">
+  <form id="event-reg-form" novalidate aria-describedby="event-reg-err">
+    <div class="field">
+      <label for="reg-event">Event <span aria-hidden="true">*</span></label>
+      <select id="reg-event" name="event" required aria-required="true">
+        <option value="">Select an event</option>
+        {events.map((e) => (
+          <option value={e.slug} selected={e.slug === preselectedSlug}>{e.title}</option>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label for="reg-name">Your name <span aria-hidden="true">*</span></label>
+      <input id="reg-name" name="name" type="text" autocomplete="name" required aria-required="true" />
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="reg-phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+        <input id="reg-phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" />
+      </div>
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" name="email" type="email" autocomplete="email" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="reg-notes">Anything we should know? <span class="opt">(optional)</span></label>
+      <textarea id="reg-notes" name="notes" rows="2" placeholder="e.g. first-time attendee, preferred language"></textarea>
+    </div>
+    <button type="submit" class="btn btn-glow" id="event-reg-submit">Register</button>
+    <p class="fineprint">We'll confirm your seat by WhatsApp or email, usually within a day.</p>
+    <p class="err" id="event-reg-err" role="alert" aria-live="assertive" hidden></p>
+  </form>
+  {wa && (
+    <p class="wa-fallback">Prefer WhatsApp? <a href={wa} target="_blank" rel="noopener">Message us directly</a></p>
+  )}
+</div>
+
+<style>
+  .reg-card{background:var(--white);border:1px solid var(--border-gray);border-radius:24px;padding:30px;box-shadow:0 10px 30px rgba(16,24,40,0.06);}
+  .field{margin-bottom:16px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;}
+  label span{color:var(--wise-red);}
+  label span.opt{color:var(--slate-gray);font-weight:500;}
+  input,textarea,select{width:100%;font-family:var(--font);font-size:15px;color:var(--deep-navy);background:var(--soft-bg);border:1px solid var(--border-gray);border-radius:12px;padding:12px 14px;transition:border-color .2s ease,box-shadow .2s ease;}
+  input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:var(--ai-glow);box-shadow:0 0 0 3px rgba(59,130,246,0.15);background:#fff;}
+  textarea{resize:vertical;}
+  #event-reg-submit{width:100%;margin-top:6px;}
+  .fineprint{font-size:13px;color:var(--slate-gray);text-align:center;margin-top:12px;}
+  .err{color:var(--wise-red);font-size:14px;font-weight:500;margin-top:10px;text-align:center;}
+  .wa-fallback{font-size:14px;color:var(--slate-gray);text-align:center;margin-top:16px;}
+  .wa-fallback a{color:var(--wise-blue);font-weight:600;}
+  @media (max-width:720px){ .two{grid-template-columns:1fr;} }
+</style>
+
+<script is:inline define:vars={{ endpoint: f.leadEndpoint, waNumber: f.whatsappNumber }}>
+  (function () {
+    var form = document.getElementById('event-reg-form');
+    var errEl = document.getElementById('event-reg-err');
+    var btn = document.getElementById('event-reg-submit');
+    if (!form) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var preset = params.get('event');
+    if (preset) {
+      var sel = document.getElementById('reg-event');
+      if (sel && sel.querySelector('option[value="' + preset + '"]')) sel.value = preset;
+    }
+
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      ['reg-name', 'reg-phone', 'reg-event'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('aria-invalid', 'true');
+      });
+    }
+
+    function clearErrors() {
+      errEl.hidden = true;
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) {
+        el.removeAttribute('aria-invalid');
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors();
+      var v = function (id) { return (document.getElementById(id).value || '').trim(); };
+      var eventSlug = v('reg-event');
+      var name = v('reg-name');
+      var phone = v('reg-phone');
+      var email = v('reg-email');
+      var notes = v('reg-notes');
+      var eventTitle = '';
+      var sel = document.getElementById('reg-event');
+      if (sel && sel.selectedIndex > 0) eventTitle = sel.options[sel.selectedIndex].text;
+
+      if (!eventSlug || !name || !phone) {
+        showError('Please select an event and fill in your name and phone.');
+        return;
+      }
+
+      var payload = new URLSearchParams({
+        name: name,
+        phone: phone,
+        email: email,
+        requirement: 'Event registration: ' + eventTitle,
+        specs: notes ? 'Notes: ' + notes : '',
+        event: eventSlug,
+        source: 'event-registration'
+      });
+
+      function goSuccess() {
+        window.location.href = '/events/success?event=' + encodeURIComponent(eventSlug);
+      }
+
+      if (endpoint) {
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: payload.toString()
+        }).then(goSuccess).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Register';
+          showError('Could not send just now. Please try WhatsApp or try again shortly.');
+        });
+      } else if (waNumber) {
+        var link = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(
+          'Event registration: ' + eventTitle + '. Name: ' + name + ', Phone: ' + phone +
+          (email ? ', Email: ' + email : '') + (notes ? '. Notes: ' + notes : '')
+        );
+        window.open(link, '_blank');
+        goSuccess();
+      } else {
+        showError('Registration is not connected yet. Please join the community for session links.');
+      }
+    });
+  })();
+</script>

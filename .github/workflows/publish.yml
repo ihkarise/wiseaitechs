@@ -1,0 +1,54 @@
+# Builds the site on every pull request and every update to main.
+# After a good build on main, sends the same commits to GitLab, and GitLab
+# Pages publishes them to wiseaitechs.online (see .gitlab-ci.yml).
+#
+# One-time setup: add a repository secret named GITLAB_TOKEN. See README.md.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  send-to-gitlab:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push main to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "::error::The GITLAB_TOKEN secret is missing, so the live site was not updated. See README.md."
+            exit 1
+          fi
+          # Never forced: if someone edited the site on GitLab directly, this
+          # stops instead of overwriting their change.
+          if ! git push "https://oauth2:${GITLAB_TOKEN}@gitlab.com/ihkarise/wiseaitechs-site.git" HEAD:refs/heads/main; then
+            echo "::error::GitLab refused the update. Either the token is invalid, or GitLab has edits that GitHub does not. See README.md."
+            exit 1
+          fi

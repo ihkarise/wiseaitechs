@@ -1,0 +1,59 @@
+---
+import { eventDateLabel, type EventStatus } from '../../lib/events';
+
+interface Props {
+  slug: string;
+  title: string;
+  date: Date;
+  recurring?: 'weekly';
+  time: string;
+  location: string;
+  description: string;
+  status: EventStatus;
+  coverColor: 'blue' | 'red' | 'navy';
+}
+
+const { slug, title, date, recurring, time, location, description, status, coverColor } = Astro.props;
+const pillClass = status === 'upcoming' ? 'pill-active' : status === 'past' ? 'pill-done' : 'pill-soon';
+const pillLabel = status === 'upcoming' ? 'Upcoming' : status === 'past' ? 'Past session' : 'Cancelled';
+const href = `/events/${slug}`;
+---
+<a class="event-card reveal" href={href}>
+  <div class={`cover ${coverColor}`}>
+    <span class="cover-date">{eventDateLabel({ date, recurring }, true)}</span>
+    <span class="cover-name">{title}</span>
+  </div>
+  <div class="event-card-body">
+    <span class={`pill ${pillClass}`}>{pillLabel}</span>
+    <p class="event-meta"><span class="meta-label">When</span> {time}</p>
+    <p class="event-meta"><span class="meta-label">Where</span> {location}</p>
+    <p class="event-desc">{description}</p>
+    <div class="view-event">
+      <span>{status === 'upcoming' ? recurring ? 'View details' : 'View & register' : 'View details'}</span>
+      <span class="arr" aria-hidden="true">→</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .event-card{display:flex;flex-direction:column;overflow:hidden;background:var(--white);border:1px solid var(--border-gray);border-radius:28px;color:inherit;transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);}
+  .event-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(16,24,40,0.12);}
+  .event-card:hover .arr{transform:translateX(4px);}
+  .cover{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px;overflow:hidden;}
+  .cover.blue{background-image:linear-gradient(135deg,var(--wise-blue),var(--ai-glow));}
+  .cover.red{background-image:linear-gradient(135deg,var(--wise-red),#ef6b86);}
+  .cover.navy{background-image:linear-gradient(135deg,var(--deep-navy),var(--wise-blue));}
+  .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.22),transparent 55%);}
+  .cover-date{position:relative;z-index:1;font-size:13px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.04em;text-transform:uppercase;}
+  .cover-name{position:relative;z-index:1;color:#fff;font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-0.01em;}
+  .event-card-body{display:flex;flex-direction:column;flex:1;padding:26px 28px;}
+  .pill{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;margin-bottom:14px;}
+  .pill-done{background:#DCFCE7;color:var(--green);}
+  .pill-active{background:#DBEAFE;color:var(--wise-blue);}
+  .pill-soon{background:var(--light-gray);color:var(--slate-gray);}
+  .event-meta{font-size:14px;color:var(--slate-gray);margin-bottom:6px;}
+  .meta-label{font-weight:600;color:var(--deep-navy);}
+  .event-desc{font-size:15px;color:var(--slate-gray);margin:8px 0 20px;flex:1;}
+  .view-event{margin-top:auto;padding-top:16px;border-top:1px solid var(--light-gray);display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wise-blue);}
+  .arr{transition:transform .25s var(--ease-out);}
+</style>

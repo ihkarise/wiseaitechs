@@ -1,0 +1,25 @@
+{
+  "name": "WiseAitechs",
+  "short_name": "WiseAitechs",
+  "description": "Wise AI Techs for all medicos — AI tools and education for doctors.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101828",
+  "theme_color": "#243E8F",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/logo-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

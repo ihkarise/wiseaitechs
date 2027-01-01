@@ -1,0 +1,32 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+  githubUrl?: string;
+}
+
+const { name, description, url, githubUrl } = Astro.props;
+
+const schema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name,
+  description,
+  url,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+  },
+};
+
+if (githubUrl && githubUrl !== '#') {
+  schema.downloadUrl = githubUrl;
+  schema.codeRepository = githubUrl;
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

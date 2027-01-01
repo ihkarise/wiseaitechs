@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "sample-one",
+    "name": "Sample One",
+    "place": "Sample Town",
+    "skill": "AI video",
+    "title": "The Director",
+    "why": "You made ideas move.",
+    "made": ["Sample clinic welcome reel", "Sample seminar opener"],
+    "goal": "Make one short teaching video",
+    "moment": "You shared a draft right after the session.",
+    "lives": ["AI poster making", "AI image generation"]
+  },
+  {
+    "slug": "sample-two",
+    "name": "Sample Two",
+    "place": "",
+    "skill": "Just getting started",
+    "title": "The Explorer",
+    "why": "You opened the door. That is the hardest step.",
+    "made": [],
+    "goal": "",
+    "moment": "",
+    "lives": []
+  },
+  {
+    "slug": "sample-three",
+    "name": "Sample Three",
+    "place": "Sample College",
+    "skill": "Presentations",
+    "title": "The Presenter",
+    "why": "Your slides did the talking.",
+    "made": ["Sample lecture deck"],
+    "goal": "Teach one session with my own slides",
+    "moment": "",
+    "lives": ["PowerPoint with AI"]
+  }
+]

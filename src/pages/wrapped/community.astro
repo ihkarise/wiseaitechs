@@ -1,0 +1,80 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import StoryPlayer from '../../components/wrapped/StoryPlayer.astro';
+import { community, confirmedSessions, loadMembers } from '../../lib/wrapped';
+
+const sessions = confirmedSessions();
+const members = await loadMembers();
+const title = 'WiseAitechs, this was our 2026';
+const description = 'The WiseAitechs community year, from the first group chat to the live sessions.';
+---
+<StoryLayout title={`${title} | WiseAitechs Wrapped 2026`} description={description}>
+  <StoryPlayer label="Community story">
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      <p>WiseAitechs Wrapped {community.year}</p>
+      <h1 class="big">WiseAitechs, this was our 2026</h1>
+    </section>
+
+    <section class="story-slide tone-red" data-slide data-tone="red">
+      <h2 class="big">It started on {community.groupStarted}</h2>
+      <p>One group. One question: can doctors build with AI?</p>
+    </section>
+
+    <section class="story-slide tone-yellow" data-slide data-tone="yellow">
+      <h2 class="big">After the first session, {community.firstPosters} doctors made their own posters</h2>
+    </section>
+
+    <section class="story-slide tone-cream" data-slide data-tone="cream">
+      <p>Live sessions this year</p>
+      <p class="num" data-count={sessions.length}>{sessions.length}</p>
+      <ul>
+        {sessions.map((item) => (
+          <li>{item.date}: {item.title}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      <h2 class="big">You asked. It happened.</h2>
+      <p>{community.askedAndHappened.asked}</p>
+      <p class="later">{community.askedAndHappened.happened}</p>
+    </section>
+
+    <section class="story-slide tone-yellow" data-slide data-tone="yellow">
+      <h2 class="big">You had a say</h2>
+      <p>{community.polls.votes} votes in {community.polls.count} polls</p>
+    </section>
+
+    <section class="story-slide tone-sky" data-slide data-tone="sky">
+      <h2 class="big">Tools that came out of a real clinic</h2>
+      <ul>
+        {community.tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </section>
+
+    {community.memberCount != null && (
+      <section class="story-slide tone-red" data-slide data-tone="red">
+        <p class="num" data-count={community.memberCount}>{community.memberCount}</p>
+        <h2 class="big">medicos in the room</h2>
+      </section>
+    )}
+
+    {members.length > 0 && (
+      <section class="story-slide tone-navy" data-slide data-tone="navy">
+        <p>The builders</p>
+        <p class="num" data-count={members.length}>{members.length}</p>
+        <div class="story-actions">
+          <a href="/wrapped">See everyone</a>
+        </div>
+      </section>
+    )}
+
+    <section class="story-slide tone-navy" data-slide data-tone="navy">
+      <h2 class="big">See you in 2027</h2>
+      <div class="story-actions">
+        <a href={community.groupUrl} target="_blank" rel="noopener noreferrer">Join the community</a>
+        <a class="ghost" href={community.youtubeUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      </div>
+    </section>
+  </StoryPlayer>
+</StoryLayout>
