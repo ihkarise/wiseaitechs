@@ -13,6 +13,11 @@
   ],
   "videos": [
     {
+      "id": "Q14cg5tzOjg",
+      "title": "The first prescribed video game: would you write it? | EndeavorRx",
+      "length": "0:52"
+    },
+    {
       "id": "XPFJawOlDSQ",
       "title": "I can't code. I built my clinic's software with AI",
       "length": "0:29"
@@ -36,11 +41,6 @@
       "id": "NKy1Dr7xilM",
       "title": "Google Vids: AI + Human Control (Level 3 Video Editing)",
       "length": "0:59"
-    },
-    {
-      "id": "DGsoFZ9E354",
-      "title": "Paid AI Video Tools: Are They Worth It?",
-      "length": "0:48"
     }
   ]
 }
