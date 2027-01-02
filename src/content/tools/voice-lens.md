@@ -1,14 +1,13 @@
 ---
 name: "Voice Lens"
-order: 4
-status: "live"
-coverColor: "blue"
+idea: "Talk as you normally do. Your words become structured notes that you review."
+status: "ready"
+offer: "paid"
+show: true
+order: 20
+problem: "Typing consultation notes slows every patient visit."
+deskObject: "microphone"
 lead: "AI transcription that turns doctor and patient conversations into structured medical notes."
-tags: ["AI","Voice","Documentation"]
-githubUrl: "#"
-docsUrl: "#"
-teaserProblem: "Typing consultation notes slows every patient visit."
-teaserChange: "Voice becomes structured clinical notes automatically."
 features:
   - title: "Transcription"
     detail: "Turns the conversation into text."
@@ -20,13 +19,6 @@ features:
     detail: "Works with more than one speech-to-text provider."
   - title: "Export"
     detail: "Copy notes into WHIMS instantly."
-gallery:
-  - label: "Recording"
-  - label: "Live transcript"
-  - label: "Structured notes"
-  - label: "Review"
-  - label: "Export"
-  - label: "Settings"
 updates:
   - date: "2026-07-12"
     title: "v1.2 — Structured output"

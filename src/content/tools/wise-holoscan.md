@@ -1,14 +1,13 @@
 ---
 name: "Wise HoloScan"
-order: 3
-status: "live"
-coverColor: "red"
+idea: "Point your camera at the shelf. It reads the medicine names and updates your stock list."
+status: "ready"
+offer: "paid"
+show: true
+order: 10
+problem: "Manual stock entry wastes hours and causes mistakes."
+deskObject: "shelf"
 lead: "AI-assisted medicine inventory scanner that recognizes medicine names from shelf photos and updates inventory faster."
-tags: ["AI","Inventory","Computer Vision","Clinic tool"]
-githubUrl: "#"
-docsUrl: "#"
-teaserProblem: "Manual stock entry wastes hours and causes mistakes."
-teaserChange: "Point camera at shelf and identify medicines in seconds."
 features:
   - title: "Image recognition"
     detail: "Detect medicine labels from photos."
@@ -20,13 +19,6 @@ features:
     detail: "Find medicines instantly."
   - title: "Works with WHIMS"
     detail: "Sync inventory automatically."
-gallery:
-  - label: "Shelf scan"
-  - label: "Detection"
-  - label: "Inventory match"
-  - label: "Review"
-  - label: "Mobile view"
-  - label: "Results"
 updates:
   - date: "2026-07-05"
     title: "v1.1 — Better recognition"

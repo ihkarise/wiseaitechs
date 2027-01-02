@@ -1,411 +1,192 @@
 ---
-import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import '../styles/site.css';
+import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import BrandPicture from '../components/BrandPicture.astro';
 import WebSiteSchema from '../components/seo/WebSiteSchema.astro';
 import CohortBanner from '../components/cohort/CohortBanner.astro';
+import Icon from '../components/Icon.astro';
+import LabelMaker from '../components/LabelMaker.astro';
+import LatestStrip from '../components/LatestStrip.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { OFFER, external, getTools, hasPage, toolAction, toolUrl, whatsapp } from '../lib/tools';
 import { cohort } from '../config/cohort';
 import site from '../data/site.json';
-import brandImages from '../data/brand-images.json';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const c = site.nextCourse;
 const joinUrl = site.brand.communityUrl;
-const youtubeUrl = site.brand.social.youtube;
-const courseExternal = Boolean(c.link && c.link.startsWith('http'));
-const logoFull = brandImages.logoFull;
-const logoMono = brandImages.logoMono;
-const lcpAvifSrcset = logoFull.widths.map((w) => `/assets/${logoFull.asset}/${w}w.avif ${w}w`).join(', ');
+const c = site.nextCourse;
+const tools = await getTools();
+const SHOWN = 6;
+
+// Stops of the 3D tour: every tool that has a place on the desk, in desk order.
+const PLACES = ['shelf', 'microphone', 'register', 'phone', 'printer'];
+const stops = PLACES.flatMap((place, i) => {
+  const tool = tools.find((t) => t.data.deskObject === place);
+  if (!tool) return [];
+  const action = hasPage(tool) ? { href: toolUrl(tool), label: 'See this tool' } : toolAction(tool);
+  return [{ place: i + 1, tool, action }];
+});
+// The cards on the desk come first, so the grid starts with the tools the tour does not show.
+const onDesk = new Set(stops.map((s) => s.tool.id));
+const rest = [...tools.filter((t) => !onDesk.has(t.id)), ...tools.filter((t) => onDesk.has(t.id))].slice(0, SHOWN);
+
+const byOffer = (offer: string) => tools.filter((t) => t.data.offer === offer && t.data.status === 'ready').map((t) => t.data.name);
+const sentence = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+const title = 'Doctors can build with AI.'.split(' ');
+const portrait = cohort.faculty.find((f) => f.initials === 'LJ');
+// The order the cohort poster uses: the founder first.
+const teachers = [...cohort.faculty].sort((a, b) => Number(b === portrait) - Number(a === portrait));
+
+const faq = [
+  ['Which languages do you teach in?', 'English, Malayalam and Hindi.'],
+  ['Does it cost anything to join the community?', 'No. It is one free WhatsApp group, and there is no course fee to look around.'],
+  ...(cohort.enabled ? [['What if I miss a morning class?', `${cohort.navLabel} has a morning batch and a night batch. If you miss the morning session, join the night one.`]] : []),
+  ['Can you build a tool only for my clinic?', 'Yes. Tell us the job that takes your time every week, by form or WhatsApp voice note. We reply personally, usually within a day.'],
+  ['Do these tools diagnose patients?', 'No. They help with clinic work such as stock, notes and records. You make every medical decision.'],
+];
 ---
 <BaseLayout>
   <WebSiteSchema slot="head" />
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    imagesrcset={lcpAvifSrcset}
-    imagesizes={logoFull.sizes}
-    type="image/avif"
-    fetchpriority="high"
-  />
-  <!-- 3D AI robot — sits top-right, reacts to scroll -->
-  <div id="robot-wrap" aria-hidden="true"><canvas id="robot-canvas"></canvas></div>
-
-  <!-- robotic hand — animates a tap when a tool card is clicked -->
-  <div id="robo-hand" aria-hidden="true">
-    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="rh-metal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3B82F6"/><stop offset="0.5" stop-color="#243E8F"/><stop offset="1" stop-color="#1D3273"/>
-        </linearGradient>
-        <linearGradient id="rh-light" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#9DB6E8"/>
-        </linearGradient>
-      </defs>
-      <!-- forearm -->
-      <rect x="34" y="86" width="52" height="60" rx="16" fill="url(#rh-metal)"/>
-      <rect x="44" y="96" width="32" height="6" rx="3" fill="#3B82F6" opacity="0.7"/>
-      <rect x="44" y="108" width="32" height="6" rx="3" fill="#3B82F6" opacity="0.45"/>
-      <!-- palm -->
-      <rect x="36" y="58" width="48" height="40" rx="14" fill="url(#rh-light)" stroke="#243E8F" stroke-width="2"/>
-      <!-- pointing finger (segments + joints) -->
-      <rect x="52" y="14" width="16" height="50" rx="8" fill="url(#rh-light)" stroke="#243E8F" stroke-width="2"/>
-      <circle cx="60" cy="34" r="4" fill="#243E8F" opacity="0.5"/>
-      <circle cx="60" cy="50" r="4" fill="#243E8F" opacity="0.5"/>
-      <!-- fingertip glow -->
-      <circle cx="60" cy="14" r="7" fill="#3B82F6"/>
-      <circle cx="60" cy="14" r="3" fill="#EAF1FF"/>
-      <!-- folded thumb -->
-      <rect x="26" y="64" width="20" height="12" rx="6" fill="url(#rh-metal)" transform="rotate(-18 36 70)"/>
-    </svg>
-  </div>
-
   <CohortBanner />
-
-  <section class="hero">
-    <BrandPicture
-      class="lockup hero-anim d1"
-      asset={logoFull.asset}
-      fallback={logoFull.fallback}
-      alt="WiseAitechs — Wise AI Techs for all medicos"
-      width={logoFull.width}
-      height={logoFull.height}
-      widths={logoFull.widths}
-      sizes={logoFull.sizes}
-      priority={true}
-    />
-    <h1 class="hero-anim d2">Doctors can build with AI.</h1>
-    <p class="sub hero-anim d3">Dr. Libin Job opens up his own clinic's AI systems so every doctor in the WiseAitechs community can build, automate and teach the same way — in English, Malayalam and Hindi.</p>
-    <div class="hero-ctas hero-anim d4">
-      {c.show && c.link && (
-        <a
-          href={c.link}
-          class="btn btn-glow"
-          {...(courseExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >{c.cta}</a>
-      )}
-      <a href={joinUrl} target="_blank" rel="noopener" class="btn btn-secondary">Join the community</a>
-    </div>
-    <p class="hero-more hero-anim d4"><a href="#tools">See the tools already in use ↓</a></p>
-  </section>
-
-  <section class="statement">
-    <BrandPicture
-      class="reveal"
-      asset={logoMono.asset}
-      fallback={logoMono.fallback}
-      alt=""
-      width={logoMono.width}
-      height={logoMono.height}
-      widths={logoMono.widths}
-      sizes={logoMono.sizes}
-    />
-    <p class="reveal">Most AI training stops at prompts. WiseAitechs stops at nothing — <strong>every session ends with a working tool</strong> you can use Monday morning.</p>
-  </section>
-
-  <section class="section" id="tools">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="caption">What's already live</span>
-        <h2>Tools &amp; systems showcase</h2>
+  <div class="wa">
+    <section class="tour" id="tour" aria-label="The clinic desk">
+      <div class="stage" id="stage">
+        <div id="pics" aria-hidden="true">
+          <picture>
+            <source media="(max-aspect-ratio:7/10)" srcset="/assets/desk/phone-0.webp" />
+            <source media="(max-aspect-ratio:95/100)" srcset="/assets/desk/tablet-0.webp" />
+            <img class="on" data-place="0" src="/assets/desk/wide-0.webp" alt="" width="1600" height="900" fetchpriority="high" />
+          </picture>
+        </div>
+        <canvas id="c" aria-hidden="true"></canvas>
+        <div class="tip" id="tip" aria-hidden="true"><span></span></div>
+        <div class="dock" id="dock">
+          <div class="tabs" id="tabs" role="group" aria-label="Tools on the desk">
+            <i></i>
+            <button type="button" data-i="0" aria-current="true">Desk</button>
+            {stops.map((s, i) => <button type="button" data-i={i + 1}>{s.tool.data.name.replace(/^(Wise|Medicine) /, '').replace(/^\w/, (l) => l.toUpperCase())}</button>)}
+            <button type="button" data-i="skip">Skip</button>
+          </div>
+        </div>
       </div>
-      <div class:list={['grid3', { pairs: projects.length % 3 === 1 }]}>
-        {projects.map((p) => (
-          <ProjectCard
-            name={p.data.name}
-            slug={p.id}
-            coverColor={p.data.coverColor}
-            teaserProblem={p.data.teaserProblem}
-            teaserChange={p.data.teaserChange}
-          />
+      <div class="stops">
+        <div class="stop" data-place="0">
+          <div class="hero">
+            <h1>{title.map((w, i) => <><span class="word" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
+            <p class="lead rise" style="--i:5">Tools made in a real clinic in Kottayam. Use them free, or ask for your own.</p>
+            <div class="acts rise" style="--i:6">
+              <a class="btn btn-red" href="#label-maker">Try a free tool <Icon name="arrow" /></a>
+              <a class="btn btn-line" href="/tools/">See all tools</a>
+            </div>
+            <div class="rise" style="--i:7"><LatestStrip /></div>
+          </div>
+        </div>
+        {stops.map(({ place, tool, action }) => (
+          <div class="stop" data-place={place} data-name={tool.data.name}>
+            <div class="card">
+              {tool.data.offer && <span class:list={['chip', { free: tool.data.offer === 'free' }]}>{OFFER[tool.data.offer]}</span>}
+              <h2>{tool.data.name}</h2>
+              {tool.data.problem && <p class="was">{tool.data.problem}</p>}
+              <p>{tool.data.idea}</p>
+              <div class="acts"><a class="btn" href={action.href} {...external(action.href)}>{action.label} <Icon name="arrow" /></a></div>
+            </div>
+          </div>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section build-band-wrap">
-    <div class="wrap">
-      <div class="build-band reveal">
-        <div class="bb-text">
-          <h2>Need a tool built around your clinic?</h2>
-          <p>Tell us the job that eats your time every week — we'll build a custom tool with your name on it.</p>
-        </div>
-        <a href="/work-with-us/" class="btn btn-glow">Tell us what you need →</a>
-      </div>
-    </div>
-  </section>
+    <LabelMaker />
 
-  <section class="section" id="modules" style="background:var(--soft-bg);">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="caption">Learn in order, or jump in</span>
-        <h2>Educational modules</h2>
-        <p class="section-link reveal"><a href="/events/">View all sessions &amp; webinars →</a></p>
+    <section class="band mist" id="tools">
+      <div class="headrow">
+        <div>
+          <h2>More from our workshop</h2>
+          <p class="lead">What we use, what we are testing, and what comes next.</p>
+        </div>
+        <a class="more" href="/tools/">See all {tools.length} tools <Icon name="arrow" /></a>
       </div>
-      {c.show && (
-        <div class="live-band reveal">
-          <div class="live-copy">
-            <span class="pill pill-active"><span class="dot"></span> Live every week</span>
-            <h3>{c.name}</h3>
-            <p>{c.summary}</p>
-            <p class="live-when">{c.when} · {c.where}</p>
-          </div>
-          <div class="live-actions">
-            {c.link && (
-              <a
-                href={c.link}
-                class="btn btn-glow"
-                {...(courseExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >{c.cta}</a>
-            )}
-            {c.detailsLink && <a href={c.detailsLink} class="btn btn-secondary">Session details</a>}
-          </div>
+      <div class="grid">{rest.map((tool) => <ToolCard tool={tool} />)}</div>
+    </section>
+
+    <section class="band" id="offers">
+      <h2>Three ways to get a tool</h2>
+      <div class="cards">
+        <div class="red">
+          <h3>Free</h3>
+          <p class="lead">Use it now. ₹0, no sign-up.</p>
+          <ul>{byOffer('free').map((n) => <li>{n}</li>)}</ul>
+          <a class="btn btn-white" href="/tools/#free">See free tools <Icon name="arrow" /></a>
         </div>
-      )}
-      <div class="grid3">
-        <div class="module-card reveal">
-          <span class="pill pill-done">Completed</span>
-          <h3>Module 01 — AI image generation</h3>
-          <p>Sessions 1 &amp; 2. Creating clinic-ready visuals and posters with AI, from a blank prompt to a finished design.</p>
-          <div class="module-format">Format: 2 live sessions · recordings shared in the community</div>
+        <div class="blue">
+          <h3>Paid</h3>
+          <p class="lead">We set it up and support it. Ask for price.</p>
+          <ul><li>{sentence(byOffer('paid'))}</li><li>Installation and training</li><li>Support and updates</li></ul>
+          <a class="btn btn-white" href={whatsapp("Hi WiseAitechs, I'd like the price of a clinic tool.")} target="_blank" rel="noopener noreferrer">Ask on WhatsApp <Icon name="arrow" /></a>
         </div>
-        <div class="module-card reveal">
-          <span class="pill pill-soon">In the series</span>
-          <h3>Module 02 — Practical LLM productivity</h3>
-          <p>Session 3. Folder and project organisation, personal knowledge bases, and using an LLM like a colleague, not a toy.</p>
-          <div class="module-format">Format: live session · recordings shared in the community</div>
-        </div>
-        <div class="module-card reveal">
-          <span class="pill pill-soon">Coming soon</span>
-          <h3>Module 03 — Clinic Systems 1.0</h3>
-          <p>Invoice tools, token systems, stock trackers and automation — turning Module 02's skills into running systems.</p>
-          <div class="module-format">Format: hands-on build sessions · date announced in the community</div>
+        <div>
+          <h3>Custom</h3>
+          <p class="lead">We build it for your clinic. Quote after one call.</p>
+          <ul><li>Made around the job that eats your time</li><li>Your clinic’s name on it</li><li>Explained in your language</li></ul>
+          <a class="btn btn-line" href="/work-with-us/">Tell us what you need <Icon name="arrow" /></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  {cohort.enabled && (
-    <section class="section" id="cohort">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="caption">{cohort.navLabel} · {cohort.startDate}</span>
-          <h2>Learn it live, from people who do it</h2>
-          <p class="cohort-sub">{cohort.learnIntro}, with a morning batch and a night batch. {cohort.fee}, with {cohort.benefit}.</p>
-        </div>
-        <ul class="teachers">
-          {cohort.faculty.map((person) => (
-            <li class="teacher reveal">
-              <img src={person.photoSrc} alt={person.photoAlt} width="112" height="112" loading="lazy" decoding="async" />
-              <h3>{person.name}</h3>
-              <p class="teacher-role">{person.role}</p>
-              <p>{person.bio}</p>
+    {cohort.enabled && (
+      <section class="band mist" id="learn">
+        <h2>Learn to build your own in {cohort.navLabel}</h2>
+        <p class="lead intro">Six live classes, from AI video and presentations to building one small tool of your own.</p>
+        <ul class="who">
+          {teachers.map((p) => (
+            <li>
+              <div class="ph"><img src={p.photoSrc} alt={p.photoAlt} width="400" height="400" loading="lazy" decoding="async" /></div>
+              <div><h3>{p.name}</h3><p class="r">{p.role}</p><p>{p.bio}</p></div>
             </li>
           ))}
         </ul>
-        <p class="cohort-cta reveal"><a href={cohort.href} class="btn btn-primary">See what {cohort.navLabel} covers</a></p>
+        <dl class="facts">
+          <div><dt>Live classes</dt><dd>6</dd></div>
+          <div><dt>Each week</dt><dd>2 sessions</dd></div>
+          <div><dt>Fee</dt><dd>{cohort.fee}</dd></div>
+          <div><dt>Back to buy your own AI tool</dt><dd>{cohort.benefit.split(' ')[0]}</dd></div>
+        </dl>
+        <div class="acts"><a class="btn" href={cohort.href}>See what {cohort.navLabel} covers <Icon name="arrow" /></a></div>
+      </section>
+    )}
+
+    {c.show && (
+      <section class="band red thu" id={cohort.enabled ? undefined : 'learn'}>
+        <div><h2>Free live class every Thursday</h2><p class="lead">{c.when.replace('Every Thursday, ', '')} on YouTube. No sign-up.</p></div>
+        <div class="acts">
+          <a class="btn btn-white" href={c.link} target="_blank" rel="noopener noreferrer">{c.cta} <Icon name="arrow" /></a>
+          <a class="btn btn-ghosted" href="/events/">All sessions</a>
+        </div>
+      </section>
+    )}
+
+    <section class="band blue about" id="about">
+      {portrait && <div class="ph"><img src={portrait.photoSrc} alt={portrait.name} width="480" height="480" loading="lazy" decoding="async" /></div>}
+      <div>
+        <h2>Built in a real clinic, for real doctors</h2>
+        <p class="lead">WiseAitechs started in Dr. Libin Job’s clinic in Kottayam, Kerala. Every tool here began as something his own practice needed.</p>
+        <p class="lead">Now he shares them in English, Malayalam and Hindi, so other doctors can build the same way.</p>
       </div>
     </section>
-  )}
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="caption">How it works</span>
-        <h2>From stranger to builder, in three steps</h2>
-      </div>
-      <div class="workflow reveal">
-        <div class="wf-step"><div class="wf-num">1</div><h3>Join the community</h3><p>One free WhatsApp group. No course fee to look around.</p></div>
-        <div class="wf-step"><div class="wf-num">2</div><h3>Ask in Discussion</h3><p>One dedicated channel for questions and reviews — never a personal DM.</p></div>
-        <div class="wf-step"><div class="wf-num">3</div><h3>Get your session link</h3><p>Paid sessions arrive as a private link in your batch group, live for a day or two.</p></div>
-      </div>
-    </div>
-  </section>
+    <section class="band faq">
+      <h2>Questions doctors ask</h2>
+      <div>{faq.map(([q, a], i) => <details class="qa" open={i === 0}><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>)}</div>
+    </section>
 
-  <section class="section community" id="community">
-    <div class="wrap">
-      <h2 class="reveal">Doctors invite doctors.</h2>
-      <p class="reveal">Every tool on this page started as something my own clinic needed. The Thursday webinar is live on YouTube from 2:00 to 3:00 PM IST. Join the WhatsApp community to ask questions in Discussion, and bring a colleague who'd want the same thing.</p>
-      <div class="reveal hero-ctas">
-        {youtubeUrl && (
-          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-glow">Watch on YouTube</a>
-        )}
-        <a href={joinUrl} target="_blank" rel="noopener" class="btn btn-secondary">Join the community</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about" id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="caption">About</span>
-        <h2>Built in a real clinic, for real doctors.</h2>
-      </div>
-      <p class="reveal about-text">WiseAitechs started in Dr. Libin Job's clinic in Kottayam, Kerala. Every tool on this site began as something his own practice needed — now shared in English, Malayalam and Hindi so other medicos can build the same way.</p>
-    </div>
-  </section>
-
-  <section class="final-cta">
-    <h2 class="reveal">Ready to build your first system?</h2>
-    <p class="reveal">Taught in English, Malayalam and Hindi, from a real clinic in Kottayam, Kerala.</p>
-    <div class="reveal"><a href={joinUrl} target="_blank" rel="noopener" class="btn btn-glow">Join the community</a></div>
-  </section>
+    <section class="band red last" id="community">
+      <h2>Doctors invite doctors</h2>
+      <a class="btn btn-white" href={joinUrl} target="_blank" rel="noopener noreferrer">Join the community <Icon name="arrow" /></a>
+    </section>
+  </div>
 </BaseLayout>
 
-<style>
-  .build-band-wrap{padding-top:0;}
-  .build-band{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--deep-navy);border-radius:28px;padding:40px 44px;color:#fff;}
-  .build-band h2{font-size:26px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px;}
-  .build-band p{color:#CBD5E1;font-size:16px;max-width:560px;}
-  @media (max-width:860px){ .build-band{padding:32px 26px;} .build-band h2{font-size:22px;} }
-
-  .hero{padding:112px 40px 80px;text-align:center;background:radial-gradient(circle at 50% -10%,#EEF3FF 0%,var(--soft-bg) 55%);}
-  .hero :global(img.lockup){height:154px;width:auto;margin:0 auto 40px;display:block;}
-  .hero h1{font-size:58px;font-weight:800;line-height:1.12;max-width:780px;margin:0 auto 22px;letter-spacing:-0.015em;}
-  .hero .sub{font-size:18px;color:var(--slate-gray);max-width:580px;margin:0 auto 40px;}
-  .hero-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
-  .hero-more{margin-top:26px;font-size:15px;font-weight:600;color:var(--wise-blue);}
-  .hero-more a:hover{color:var(--wise-blue-dark);text-decoration:underline;text-underline-offset:4px;}
-  .hero-anim{opacity:0;animation:heroIn .8s var(--ease-out) forwards;}
-  .hero-anim.d1{animation-delay:.05s;} .hero-anim.d2{animation-delay:.18s;}
-  .hero-anim.d3{animation-delay:.31s;} .hero-anim.d4{animation-delay:.44s;}
-
-  .statement{background:var(--deep-navy);color:var(--white);padding:96px 40px;text-align:center;}
-  .statement :global(img){height:46px;width:auto;margin:0 auto 30px;opacity:.85;display:block;}
-  .statement p{font-size:30px;font-weight:600;line-height:1.45;max-width:780px;margin:0 auto;}
-  .statement p strong{color:var(--ai-glow);font-weight:700;}
-
-  .section{padding:96px 40px;}
-  .section-head{text-align:center;max-width:620px;margin:0 auto 60px;}
-  .section-head .caption{display:block;margin-bottom:12px;}
-  .section-head h2{font-size:38px;font-weight:700;line-height:1.2;letter-spacing:-0.01em;text-wrap:balance;}
-  .section-head .section-link{margin-top:14px;font-size:15px;font-weight:600;}
-  .section-head .section-link a{color:var(--wise-blue);}
-  .section-head .section-link a:hover{color:var(--wise-blue-dark);}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch;}
-  /* four cards: two rows of two instead of one left over */
-  .grid3.pairs{grid-template-columns:repeat(2,1fr);}
-  .grid3.pairs :global(.cover){aspect-ratio:3/1;}
-
-  .cohort-sub{margin-top:16px;font-size:17px;color:var(--slate-gray);}
-  .teachers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-  .teacher{text-align:center;padding:0 16px;}
-  .teacher img{width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 auto 18px;}
-  .teacher h3{font-size:18px;font-weight:700;line-height:1.3;}
-  .teacher p{font-size:15px;color:var(--slate-gray);}
-  .teacher .teacher-role{font-size:14px;font-weight:600;color:var(--wise-blue);margin:4px 0 8px;}
-  .cohort-cta{text-align:center;margin-top:48px;}
-
-  .live-band{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--white);border:2px solid var(--ai-glow);border-radius:28px;padding:36px 40px;margin-bottom:28px;box-shadow:0 18px 44px rgba(59,130,246,0.16);}
-  .live-copy{max-width:640px;}
-  .live-copy h3{font-size:28px;font-weight:700;letter-spacing:-0.01em;margin:14px 0 8px;}
-  .live-copy p{color:var(--slate-gray);font-size:16px;}
-  .live-when{margin-top:12px;font-weight:600;color:var(--wise-blue);}
-  .live-actions{display:flex;flex-wrap:wrap;gap:12px;}
-  .live-band .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ai-glow);margin-right:8px;animation:livepulse 2s ease-in-out infinite;}
-  .module-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--light-gray);border-radius:24px;padding:32px;box-shadow:0 10px 30px rgba(16,24,40,0.06);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);}
-  .module-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(16,24,40,0.12);}
-  .pill{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;margin-bottom:18px;}
-  .pill-done{background:#DCFCE7;color:var(--green);} .pill-active{background:#DBEAFE;color:var(--ai-glow);} .pill-soon{background:var(--light-gray);color:var(--slate-gray);}
-  .module-card h3{font-size:21px;font-weight:700;margin-bottom:10px;line-height:1.3;}
-  .module-card p{color:var(--slate-gray);font-size:15px;margin-bottom:20px;}
-  .module-format{margin-top:auto;font-size:13px;color:var(--slate-gray);padding-top:18px;border-top:1px solid var(--light-gray);}
-  @keyframes livepulse{0%,100%{box-shadow:0 0 0 3px rgba(59,130,246,0.22);}50%{box-shadow:0 0 0 7px rgba(59,130,246,0.05);}}
-
-  .workflow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:920px;margin:0 auto;}
-  .workflow::before{content:"";position:absolute;top:26px;left:16.66%;right:16.66%;height:2px;background:var(--light-gray);z-index:0;}
-  .wf-step{position:relative;z-index:1;text-align:center;padding:0 12px;}
-  .wf-num{width:52px;height:52px;border-radius:50%;background:var(--wise-blue);color:var(--white);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 0 6px var(--white);}
-  .wf-step h3{font-size:18px;font-weight:600;margin-bottom:8px;} .wf-step p{font-size:14px;color:var(--slate-gray);}
-
-  .about{text-align:center;}
-  .about-text{max-width:720px;margin:0 auto;font-size:18px;color:var(--slate-gray);line-height:1.65;}
-
-  .community{background:radial-gradient(circle at 50% 120%,#EEF3FF 0%,var(--white) 60%);text-align:center;}
-  .community h2{font-size:38px;line-height:1.2;font-weight:700;margin-bottom:16px;letter-spacing:-0.01em;}
-  .community p{max-width:580px;margin:0 auto 36px;color:var(--slate-gray);font-size:17px;}
-
-  .final-cta{background:var(--deep-navy);color:var(--white);text-align:center;padding:104px 40px;}
-  .build-band h2,.live-copy h3{line-height:1.25;}
-  .final-cta h2{font-size:40px;line-height:1.2;font-weight:800;margin-bottom:18px;letter-spacing:-0.01em;}
-  .final-cta p{color:#CBD5E1;max-width:540px;margin:0 auto 36px;font-size:17px;}
-
-  @media (max-width:860px){
-    .hero{padding:80px 24px 56px;} .hero h1{font-size:38px;} .hero :global(img.lockup){height:120px;}
-    .statement{padding:64px 24px;} .statement p{font-size:22px;}
-    .section{padding:64px 24px;} .section-head h2,.community h2{font-size:28px;}
-    .grid3,.grid3.pairs,.teachers{grid-template-columns:1fr;}
-    .teachers{gap:40px;}
-    .live-band{padding:28px 22px;}
-    .live-copy h3{font-size:24px;}
-    .workflow{grid-template-columns:1fr;gap:36px;} .workflow::before{display:none;}
-    .final-cta{padding:72px 24px;} .final-cta h2{font-size:28px;}
-  }
-  /* 3D robot + robotic hand */
-  #robot-wrap{position:fixed;top:96px;right:24px;width:200px;height:240px;z-index:20;pointer-events:none;will-change:transform;}
-  #robot-canvas{width:100%;height:100%;display:block;}
-  #robo-hand{position:fixed;left:0;top:0;width:108px;height:135px;z-index:60;pointer-events:none;opacity:0;transform:translate(-50%,-58%) scale(.55) rotate(-10deg);}
-  #robo-hand.show{opacity:1;}
-  #robo-hand svg{width:100%;height:100%;filter:drop-shadow(0 12px 22px rgba(16,24,40,.35));}
-  .card-ripple{position:fixed;z-index:55;width:24px;height:24px;border-radius:50%;background:rgba(59,130,246,.45);pointer-events:none;}
-  @media (max-width:1024px){ #robot-wrap{display:none;} }
-  @media (prefers-reduced-motion: reduce){ #robot-wrap{display:none;} #robo-hand{display:none;} .hero-anim{opacity:1;} }
-</style>
-
-<!-- 3D AI robot — Three.js lazy-loaded after idle -->
 <script>
-  import '../scripts/robot';
-</script>
-
-<!-- robotic hand taps a card, then opens it -->
-<script is:inline>
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hand = document.getElementById('robo-hand');
-
-  function ripple(x, y) {
-    var d = document.createElement('div');
-    d.className = 'card-ripple';
-    d.style.left = x + 'px'; d.style.top = y + 'px';
-    document.body.appendChild(d);
-    d.animate(
-      [{ transform: 'translate(-50%,-50%) scale(0)', opacity: 0.55 },
-       { transform: 'translate(-50%,-50%) scale(10)', opacity: 0 }],
-      { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' }
-    );
-    setTimeout(function () { d.remove(); }, 600);
-  }
-
-  document.addEventListener('click', function (e) {
-    var card = e.target.closest ? e.target.closest('.ai-card') : null;
-    if (!card) return;
-    var href = card.getAttribute('href');
-    if (!href) return;
-    if (reduce || !hand) return; // no animation — navigate normally
-
-    e.preventDefault();
-    var r = card.getBoundingClientRect();
-    var x = r.left + r.width * 0.5;
-    var y = r.top + r.height * 0.30;
-    ripple(x, y);
-
-    // start lower-right, slide to the point, tap, then open
-    hand.style.transition = 'none';
-    hand.style.left = (x + 50) + 'px';
-    hand.style.top = (y + 70) + 'px';
-    hand.style.transform = 'translate(-50%,-58%) scale(.55) rotate(-10deg)';
-    hand.classList.add('show');
-
-    requestAnimationFrame(function () {
-      hand.style.transition = 'left .3s cubic-bezier(.22,1,.36,1), top .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1), opacity .2s ease';
-      hand.style.left = x + 'px';
-      hand.style.top = y + 'px';
-      hand.style.transform = 'translate(-50%,-62%) scale(1) rotate(-8deg)';
-    });
-    setTimeout(function () { hand.style.transform = 'translate(-50%,-52%) scale(.9) rotate(-8deg)'; }, 320);
-    setTimeout(function () { hand.classList.remove('show'); }, 520);
-    setTimeout(function () { window.location.href = href; }, 600);
-  });
-})();
+  // The movement comes after the page itself, so a slow phone shows the page first.
+  const start = () => import('../scripts/home.js');
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 </script>

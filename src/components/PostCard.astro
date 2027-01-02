@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Post } from '../lib/social';
+interface Props { post: Post; eager?: boolean; sizes?: string }
+const { post, eager = false, sizes = '(max-width:640px) 90vw, (max-width:1000px) 45vw, 384px' } = Astro.props;
+---
+<article class="post">
+  <div class="pic">
+    {post.image ? <Image src={post.image} alt="" widths={[360, 560, 800, 1200]} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} /> : <Icon name={post.network} />}
+    {post.network === 'youtube' && <span class="play"><Icon name="play" /></span>}
+    {post.length && <span class="len">{post.length}</span>}
+  </div>
+  <h3><a href={post.link} target="_blank" rel="noopener noreferrer">{post.text}</a></h3>
+</article>

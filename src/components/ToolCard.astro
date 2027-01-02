@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { OFFER, STATUS, external, hasPage, toolAction, toolPicture, toolUrl, type Tool } from '../lib/tools';
+interface Props { tool: Tool; heading?: 'h2' | 'h3'; eager?: boolean }
+const { tool, heading: Heading = 'h3', eager = false } = Astro.props;
+const { name, idea, offer, status } = tool.data;
+const image = toolPicture(tool);
+const action = hasPage(tool) ? { href: toolUrl(tool), label: 'See this tool' } : toolAction(tool);
+---
+<article class="tool" data-kind={status === 'ready' ? (offer ?? 'ready') : 'soon'}>
+  <div class="pic">
+    {image ? <Image src={image} alt="" widths={[360, 560, 800]} sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 384px" quality={72} loading={eager ? 'eager' : 'lazy'} /> : <span aria-hidden="true">{name}</span>}
+  </div>
+  <div class="txt">
+    {(offer || STATUS[status]) && (
+      <div class="chips">
+        {offer && <span class:list={['chip', { free: offer === 'free' }]}>{OFFER[offer]}</span>}
+        {STATUS[status] && <span class="chip wait">{STATUS[status]}</span>}
+      </div>
+    )}
+    <Heading class="name"><a href={action.href} {...external(action.href)}>{name}</a></Heading>
+    <p>{idea}</p>
+    <div class="go" aria-hidden="true">{action.label} <Icon name="arrow" /></div>
+  </div>
+</article>

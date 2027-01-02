@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/site.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import { PROFILE, getPosts, lives, videos } from '../lib/social';
+import site from '../data/site.json';
+const top = lives[0] ?? videos[0];
+const clips = videos.filter((v) => v !== top).slice(0, 6);
+const c = site.nextCourse;
+const channels = [
+  { n: 'instagram' as const, posts: (await getPosts('instagram')).slice(0, 3), about: 'Open Instagram for our newest posts and reels.' },
+  { n: 'facebook' as const, posts: (await getPosts('facebook')).slice(0, 3), about: 'Open Facebook for our newest posts.' },
+];
+---
+<BaseLayout title="WiseAitechs on YouTube, Instagram and Facebook" description="The latest live session, videos and posts from WiseAitechs, in one place.">
+  <div class="wa">
+    <section class="band sky top">
+      <div>
+        <h1>Follow what we make</h1>
+        <p class="lead">Live every Thursday on YouTube, with more on Instagram and Facebook.</p>
+        <ul class="links">
+          {(['youtube', 'instagram', 'facebook'] as const).map((n) => (
+            <li><a class={n} href={PROFILE[n].url} target="_blank" rel="noopener noreferrer"><Icon name={n} /><span><b>{PROFILE[n].name}</b>{PROFILE[n].handle}</span><Icon name="arrow" class="arr" /></a></li>
+          ))}
+        </ul>
+      </div>
+      {top && (
+        <div class="post first">
+          <div class="pic">
+            {top.image && <Image src={top.image} alt="" widths={[480, 720, 1200]} sizes="(max-width:900px) 90vw, 640px" quality={76} loading="eager" fetchpriority="high" />}
+            <span class="play"><Icon name="play" /></span><span class="len">{top.length}</span>
+          </div>
+          <p class="chip">{top.kind}</p>
+          <h2><a href={top.link} target="_blank" rel="noopener noreferrer">{top.text}</a></h2>
+        </div>
+      )}
+    </section>
+
+    {clips.length > 0 && (
+      <section class="band">
+        <div class="headrow"><h2>New on YouTube</h2><a class="more" href={PROFILE.youtube.url} target="_blank" rel="noopener noreferrer">Open the channel <Icon name="arrow" /></a></div>
+        <div class="grid">{clips.map((post) => <PostCard post={post} />)}</div>
+      </section>
+    )}
+
+    <section class="band mist pair">
+      {channels.map(({ n, posts, about }) => (
+        <div class="channel">
+          <div class="headrow"><h2>{PROFILE[n].name}</h2><a class="more" href={PROFILE[n].url} target="_blank" rel="noopener noreferrer">{PROFILE[n].handle} <Icon name="arrow" /></a></div>
+          {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div>
+            : <a class:list={['panel', n]} href={PROFILE[n].url} target="_blank" rel="noopener noreferrer"><Icon name={n} /><span>{about}</span></a>}
+        </div>
+      ))}
+    </section>
+
+    {c.show && (
+      <section class="band red thu">
+        <div><h2>Join the next live class</h2><p class="lead">{c.when}. Free, no sign-up.</p></div>
+        <a class="btn btn-white" href={c.link} target="_blank" rel="noopener noreferrer">{c.cta} <Icon name="arrow" /></a>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-8);align-items:center;}
+  .top .lead{margin-top:16px;}
+  .links{display:grid;gap:8px;margin-top:32px;}
+  .links a{display:flex;align-items:center;gap:16px;padding:16px 24px;background:#fff;border-radius:var(--radius-md);transition:transform var(--fast) var(--out),box-shadow var(--mid) ease;}
+  .links a:active{transform:scale(.98);}
+  .links :global(svg){width:32px;height:32px;color:var(--red);flex:none;}.links .facebook :global(svg){color:var(--blue);}.links a :global(.arr){width:16px;height:16px;margin-left:auto;color:var(--blue);transition:transform var(--mid) var(--out);}
+  .links b{display:block;}.links span{min-width:0;overflow-wrap:anywhere;}
+  .first .pic{border-radius:var(--radius-lg);box-shadow:var(--lift);}
+  .first .chip{align-self:flex-start;margin-top:24px;background:var(--red);color:#fff;}
+  .wa .first h2{font:var(--h4);margin-top:16px;letter-spacing:0;}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) 24px;}
+  .channel:has(.grid){grid-column:1/-1;}
+  .panel{display:flex;align-items:center;gap:24px;min-height:160px;margin-top:32px;padding:32px;border-radius:var(--radius-lg);color:#fff;background:var(--blue);font:var(--h4);transition:transform var(--mid) var(--out);}
+  .panel.instagram{background:var(--red);}.panel :global(svg){width:64px;height:64px;flex:none;}
+  .thu{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;}.thu .lead{margin-top:8px;}
+  @media (hover:hover) and (pointer:fine){.links a:hover{box-shadow:var(--lift);}.links a:hover :global(.arr){transform:translateX(4px);}.panel:hover{transform:translateY(-4px);}}
+  @media (max-width:900px){.top,.pair{grid-template-columns:minmax(0,1fr);}.top>.first{order:-1;}}
+  @media (max-width:640px){.panel{font:var(--label);padding:24px;}}
+</style>

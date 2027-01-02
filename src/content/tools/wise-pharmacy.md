@@ -1,14 +1,13 @@
 ---
 name: "Wise Pharmacy"
-order: 1
-status: "live"
-coverColor: "blue"
+idea: "Low-stock alerts straight from the Google Sheet you already use."
+status: "ready"
+offer: "free"
+show: true
+order: 40
+problem: "Counting clinic stock by hand, every single week."
+deskObject: "phone"
 lead: "A low-stock alert and order system that runs on the Google Sheet your clinic already keeps — no new software, no migration, no monthly fee."
-tags: ["Clinic tool","Google Sheets","Free"]
-githubUrl: "#"
-docsUrl: "#"
-teaserProblem: "Counting clinic stock by hand, every single week."
-teaserChange: "Low-stock alerts straight from the Google Sheet you already use."
 features:
   - title: "Automatic low-stock alerts"
     detail: "Set a threshold per item; the sheet flags anything that drops below it."
@@ -18,13 +17,6 @@ features:
     detail: "No migration — point it at the columns you already keep."
   - title: "No monthly fee"
     detail: "Free to use; a paid support tier is planned."
-gallery:
-  - label: "Stock dashboard"
-  - label: "Low-stock alert"
-  - label: "Order list"
-  - label: "Settings"
-  - label: "Mobile view"
-  - label: "Setup sheet"
 updates:
   - date: "2026-06-01"
     title: "v1.2 — Email alerts"

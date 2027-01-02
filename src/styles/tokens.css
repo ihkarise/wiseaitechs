@@ -1,0 +1,19 @@
+/* WiseAitechs design system. 60% light, 30% blue, 10% red. Every size sits on the 8-point grid. */
+:root{
+/* 60: light ground */ --paper:#FFFFFF;--mist:#F8FAFC;--sky:#EAF0FF;
+/* 30: brand blue */ --blue:#243E8F;--blue-dark:#1D3273;--navy:#101828;
+/* 10: accent */ --red:#D61F4B;--red-dark:#B3163C;
+/* support */ --slate:#475467;--line:#D0D5DD;--glow:#3B82F6;--edge:#7A859A;--green-text:#15803D;
+/* type: 16px base, 1.25 steps, every line height on the 8-point grid */
+--display:800 64px/72px var(--font);--h1:800 48px/56px var(--font);--h2:800 40px/48px var(--font);--h3:700 32px/40px var(--font);--h4:700 24px/32px var(--font);--lead:400 20px/32px var(--font);--body:400 16px/24px var(--font);--label:600 16px/24px var(--font);--small:500 14px/24px var(--font);
+--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+/* space: multiples of 8, with 4 as a half step */
+--space-half:4px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-6:48px;--space-8:64px;--space-12:96px;--space-16:128px;
+--radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;
+--lift:0 16px 48px -16px #10182840;
+--out:cubic-bezier(.22,1,.36,1);--fast:160ms;--mid:240ms;--slow:480ms;
+--gut:max(24px,calc((100vw - 1200px)/2));--head:72px;
+/* older names, still used by the event, cohort, faculty and wrapped pages */
+--wise-blue:var(--blue);--wise-blue-dark:var(--blue-dark);--wise-red:var(--red);--deep-navy:var(--navy);--slate-gray:var(--slate);--light-gray:#EAECF0;--border-gray:var(--line);--soft-bg:var(--mist);--ai-glow:var(--glow);--green:#16A34A;--white:var(--paper);--ease-out:var(--out)}
+@media(max-width:1100px){:root{--display:800 48px/56px var(--font)}}
+@media(max-width:700px){:root{--display:800 40px/48px var(--font);--h1:800 40px/48px var(--font);--h2:800 32px/40px var(--font);--h3:700 24px/32px var(--font);--h4:700 20px/32px var(--font);--space-12:64px;--space-8:48px}}

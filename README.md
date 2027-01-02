@@ -40,19 +40,16 @@ Edit `src/data/site.json`. You do not need to touch the page layout.
 Other events move to “Past sessions” by themselves the first time the site is published after they end.
 
 Save the file on GitHub's `main` branch to publish it. Hard-refresh the browser (Ctrl+Shift+R) after the new version is up.
-- `src/content/projects/*.md` → one file per project/tool. Copy wise-pharmacy.md
-                          to add another. Frontmatter fields map 1:1 to the page.
+- `src/content/tools/`   → one file and one picture per tool. See [docs/ADD-A-TOOL.md](docs/ADD-A-TOOL.md).
+- `src/content/social/`  → Instagram and Facebook posts added by hand.
+- `src/data/youtube/`    → latest live and videos. Updates itself, don't edit.
 - `public/assets/`      → logos (logo-icon, logo-full, logo-mono).
-- `public/images/projects/` → drop cover images + screenshots here, then point to
-                          them from the project's .md ("cover" and gallery "src").
+- `src/styles/tokens.css` → colours, type sizes and spacing (the design system).
 - `src/styles/global.css` → brand colours, fonts, shared styles.
 
-## Adding a project by hand (until the automation is wired up)
-1. Copy `src/content/projects/wise-pharmacy.md` to a new name, e.g. `token-maker.md`.
-2. Edit the frontmatter (name, lead, features, gallery labels, updates).
-3. Drop screenshots into `public/images/projects/` and reference them.
-   Covers, screenshots and GitHub links only show once they are real. Leave
-   `githubUrl` and `docsUrl` as `"#"` until you have a link.
-4. Save — the new project appears on the homepage and gets its own page.
+## Adding a tool or a post
+No code needed. Fill in a form, or add a file by hand: [docs/ADD-A-TOOL.md](docs/ADD-A-TOOL.md).
 
-Step 2 (Apps Script) will write these .md files and copy images automatically.
+## The 3D desk
+`src/desk/scene.js` draws it from simple shapes. Phones and slow computers see still pictures in
+`public/assets/desk/`. After changing the scene, run `npm run generate:desk`.

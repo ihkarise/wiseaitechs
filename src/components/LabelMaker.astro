@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+const counts = [12, 24, 40];
+---
+<section class="band try" id="label-maker">
+  <div class="copy">
+    <h2>Make a sheet of labels in ten seconds</h2>
+    <p class="lead">No sign-up. What you type stays in your browser.</p>
+    <form id="lf">
+      <label for="clinic">Clinic name<input type="text" id="clinic" maxlength="40" value="Your Clinic" autocomplete="off" /></label>
+      <label for="med">Medicine<input type="text" id="med" maxlength="30" value="Arnica 30" autocomplete="off" /></label>
+      <label for="dose">How to take it<input type="text" id="dose" maxlength="60" value="4 pills, 3 times a day" autocomplete="off" /></label>
+      <fieldset>
+        <legend>Labels on the sheet</legend>
+        <div class="seg"><i id="thumb"></i>{counts.map((n) => <label><input type="radio" name="n" value={n} checked={n === 24} />{n}</label>)}</div>
+      </fieldset>
+      <button type="submit" class="btn btn-red">Print this sheet <Icon name="arrow" /></button>
+    </form>
+    <p class="small">Prints on one A4 page. Choose “actual size” in the print window.</p>
+  </div>
+  <div class="deskbox"><div id="a4" role="img" aria-label="Preview of the label sheet"></div></div>
+</section>
+
+<style is:global>
+  .wa .try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-8);align-items:center;}
+  .try .lead{margin-top:16px;}.try form{display:grid;gap:24px;margin-top:32px;}.try .small{margin-top:16px;}.try .btn{justify-self:start;}
+  .try label,.try legend{display:block;font:var(--label);}
+  .try input[type=text]{display:block;width:100%;height:48px;margin-top:8px;padding:0 16px;border:0;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px var(--edge);background:#fff;color:var(--navy);font:var(--body);transition:box-shadow var(--fast) ease;}
+  .try input[type=text]:focus{outline:0;box-shadow:inset 0 0 0 2px var(--glow),0 0 0 4px #3b82f633;}
+  .try fieldset{border:0;}
+  .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;height:48px;padding:4px;background:var(--sky);border-radius:var(--radius-pill);}
+  .seg i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:var(--radius-pill);background:var(--blue);transform:translateX(100%);transition:transform var(--mid) var(--out);}
+  .try .seg label{position:relative;display:grid;place-items:center;height:40px;cursor:pointer;color:var(--blue);transition:color var(--mid) ease;}
+  .seg input{position:absolute;inset:0;opacity:0;cursor:pointer;}.try .seg label:has(:checked){color:#fff;}
+  .seg label:has(:focus-visible){outline:3px solid var(--glow);outline-offset:2px;border-radius:var(--radius-pill);}
+  .deskbox{display:grid;place-items:center;height:640px;border-radius:var(--radius-lg);background:var(--blue);overflow:hidden;}
+  #a4{display:grid;gap:8px;height:544px;max-width:88%;aspect-ratio:210/297;padding:16px;background:#fff;box-shadow:var(--lift);transform:rotate(-2deg);}
+  .lb{display:flex;flex-direction:column;container-type:size;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 0 1px #C9D3EE;line-height:1.2;}
+  .lb i{padding:3cqh 5cqw;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:min(15cqh,9cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lb b{padding:6cqh 5cqw 0;font-size:min(23cqh,13cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lb span{padding:3cqh 5cqw;font-size:min(14cqh,8cqw);color:#344054;overflow:hidden;}
+  @media (max-width:900px){.wa .try{grid-template-columns:minmax(0,1fr);}}
+  @media (max-width:700px){.deskbox{height:480px;}#a4{height:400px;padding:8px;gap:4px;}}
+  /* "Print this sheet" prints the labels alone */
+  @page{margin:0;}
+  @media print{
+    .labels-only body>*:not(main),.labels-only main>*:not(.wa),.labels-only .wa>*:not(.try),.labels-only .try .copy{display:none!important;}
+    .labels-only,.labels-only body{height:296mm;overflow:hidden;}.labels-only body,.labels-only main,.labels-only .wa,.labels-only .wa .try{margin:0;padding:0;display:block;}
+    .labels-only .deskbox{display:block;width:210mm;height:296mm;border-radius:0;background:#fff;}
+    .labels-only #a4{width:210mm;height:296mm;max-width:none;aspect-ratio:auto;padding:8mm;gap:2mm;box-shadow:none;transform:none!important;translate:none!important;rotate:none!important;}
+    .labels-only .lb{opacity:1!important;transform:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  }
+</style>

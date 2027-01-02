@@ -1,0 +1,42 @@
+---
+/** The three channels side by side in the hero, each with its newest post. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { PROFILE, getPosts, lives, videos, type Network, type Post } from '../lib/social';
+const newest: Record<Network, Post | undefined> = {
+  youtube: lives[0] ?? videos[0],
+  instagram: (await getPosts('instagram'))[0],
+  facebook: (await getPosts('facebook'))[0],
+};
+---
+<ul class="latest">
+  {(Object.keys(newest) as Network[]).map((n) => {
+    const post = newest[n], { name, url, handle } = PROFILE[n];
+    return (
+      <li>
+        <a href={post?.link ?? url} target="_blank" rel="noopener noreferrer" aria-label={post ? `${name} ${post.kind}: ${post.text}` : `${name} Follow us: ${handle}`}>
+          <span class:list={['shot', n]}>
+            {post?.image ? <Image src={post.image} alt="" width={288} height={162} quality={60} loading="eager" fetchpriority="low" /> : <Icon name={n} class="big" />}
+            {post?.image && <span class="mark"><Icon name={n} /></span>}
+          </span>
+          <b>{name}</b><span class="kind">{post?.kind ?? 'Follow us'}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .latest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:32px;padding:8px;background:#fff;border-radius:var(--radius-md);box-shadow:var(--lift);pointer-events:auto;}
+  a{display:block;border-radius:var(--radius-sm);transition:transform var(--fast) var(--out);}
+  a:active{transform:scale(.97);}
+  .shot{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;color:#fff;background:var(--blue);margin-bottom:8px;}
+  .shot.instagram{background:var(--red);}
+  .shot :global(img){width:100%;height:100%;object-fit:cover;transition:transform var(--slow) var(--out);}
+  .shot :global(.big){width:32px;height:32px;transition:transform var(--mid) var(--out);}
+  .mark{position:absolute;left:4px;bottom:4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);}
+  b,.kind{display:block;font:var(--small);padding:0 4px;}
+  b{font-weight:600;color:var(--navy);}
+  .kind{color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  @media (hover:hover) and (pointer:fine){a:hover .shot :global(img){transform:scale(1.06);}a:hover .shot :global(.big){transform:scale(1.12);}}
+</style>
