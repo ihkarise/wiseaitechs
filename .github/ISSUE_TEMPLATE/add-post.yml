@@ -1,0 +1,43 @@
+name: Add an Instagram or Facebook post
+description: Show your newest post on the Social page and at the top of the homepage.
+title: "Post: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and press the green button. The post goes on the live website in a few minutes. YouTube needs nothing from you, it updates itself.
+        This form only works for the owner of the website.
+  - type: dropdown
+    id: network
+    attributes:
+      label: Where is the post?
+      options: [Instagram, Facebook]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the post
+      placeholder: https://www.instagram.com/p/...
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: One line about it
+      description: Up to 160 letters.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Drag the cover picture or a screenshot here. Optional.
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Safety check
+      options:
+        - label: The picture and text show no patient, no patient name and no medical report.
+          required: true

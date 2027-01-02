@@ -1,0 +1,40 @@
+# Keeps "Latest live" and the newest videos up to date. Publishes only when something is new.
+name: Update YouTube
+
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'
+    - cron: '40 9 * * 4' # Thursday 3:10 PM in India, after the live class
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-youtube
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: node scripts/update-youtube.mjs
+      - name: Save and publish if something is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git add src/data/youtube
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the latest YouTube videos"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run publish.yml --ref main

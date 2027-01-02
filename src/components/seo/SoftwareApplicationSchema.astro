@@ -3,10 +3,11 @@ interface Props {
   name: string;
   description: string;
   url: string;
-  githubUrl?: string;
+  /** Only free tools state a price. Other prices are given on WhatsApp. */
+  free?: boolean;
 }
 
-const { name, description, url, githubUrl } = Astro.props;
+const { name, description, url, free } = Astro.props;
 
 const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -16,17 +17,9 @@ const schema: Record<string, unknown> = {
   url,
   applicationCategory: 'HealthApplication',
   operatingSystem: 'Web',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'INR',
-  },
 };
 
-if (githubUrl && githubUrl !== '#') {
-  schema.downloadUrl = githubUrl;
-  schema.codeRepository = githubUrl;
-}
+if (free) schema.offers = { '@type': 'Offer', price: '0', priceCurrency: 'INR' };
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

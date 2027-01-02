@@ -2,14 +2,13 @@
 import site from '../data/site.json';
 import BrandPicture from './BrandPicture.astro';
 import brandImages from '../data/brand-images.json';
-import CohortNavLink from './cohort/CohortNavLink.astro';
 const icon = brandImages.logoIcon;
 
 const navItems = [
-  { href: '/#tools', label: 'Tools' },
-  { href: '/#modules', label: 'Sessions' },
-  { href: '/#community', label: 'Community' },
-  { href: '/work-with-us', label: 'Work with us' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/#learn', label: 'Learn' },
+  { href: '/work-with-us/', label: 'Custom' },
+  { href: '/social/', label: 'Social' },
   { href: '/#about', label: 'About' },
 ];
 ---
@@ -45,7 +44,6 @@ const navItems = [
         {navItems.map((item) => (
           <li><a href={item.href} data-nav-link>{item.label}</a></li>
         ))}
-        <CohortNavLink />
       </ul>
       <a href={site.brand.communityUrl} class="btn btn-primary nav-panel-join">Join community</a>
     </div>

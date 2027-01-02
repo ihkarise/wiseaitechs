@@ -1,0 +1,66 @@
+# Puts a tool or a post on the website when the owner fills in a form under "Issues → New issue".
+# Anyone can open an issue in a public repository, so every step depends on the owner check below.
+name: Add from form
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# One run per form, so sending several forms quickly loses none of them.
+concurrency:
+  group: form-${{ github.event.issue.number }}
+
+jobs:
+  add:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      github.event.sender.login == github.repository_owner &&
+      (contains(github.event.issue.body, '### Name of the tool') || contains(github.event.issue.body, '### Where is the post?'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      RESULT: ${{ runner.temp }}/result.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Make the file and the picture
+        env:
+          BODY: ${{ github.event.issue.body }}
+          FORM: ${{ contains(github.event.issue.body, '### Name of the tool') && 'tool' || 'post' }}
+        run: node scripts/add-from-form.mjs
+      - name: Check that the whole website still builds
+        run: npm run build && npm run check:links
+      - name: Save and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content
+          if ! git diff --cached --quiet; then
+            git commit -m "$(jq -r .title "$RESULT")"
+            for try in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              [ "$try" = 5 ] && exit 1
+              sleep 5
+            done
+            gh workflow run publish.yml --ref main
+          fi
+          jq -r .message "$RESULT" | gh issue comment "$NUMBER" --body-file -
+          gh issue close "$NUMBER"
+      - name: Say what went wrong
+        if: failure()
+        run: |
+          message=$(jq -r 'if .title == "" then .message else "" end' "$RESULT" 2>/dev/null || true)
+          gh issue comment "$NUMBER" --body "${message:-Something went wrong, so the website was not changed by this form. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID}"

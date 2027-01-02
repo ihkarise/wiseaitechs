@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import '../../styles/site.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
+import SoftwareApplicationSchema from '../../components/seo/SoftwareApplicationSchema.astro';
+import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { OFFER, STATUS, external, getTools, hasPage, toolAction, toolPicture, toolScreens, toolUrl, type Tool } from '../../lib/tools';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const tools = await getTools();
+  return tools.filter(hasPage).map((tool) => {
+    const others = tools.filter((t) => t !== tool), same = others.filter((t) => t.data.offer === tool.data.offer && t.data.status === tool.data.status);
+    return { params: { slug: tool.id }, props: { tool, related: [...new Set([...same, ...others])].slice(0, 3) } };
+  });
+}
+const { tool, related } = Astro.props as { tool: Tool; related: Tool[] };
+const d = tool.data;
+const { Content } = await render(tool);
+const image = toolPicture(tool), screens = toolScreens(tool), action = toolAction(tool);
+const share = image && (await getImage({ src: image, width: 1200, format: 'jpg' })).src;
+const url = new URL(toolUrl(tool), Astro.site ?? 'https://wiseaitechs.online').href;
+---
+<BaseLayout title={`${d.name} | WiseAitechs`} description={d.lead ?? d.idea} image={share}>
+  <BreadcrumbSchema slot="head" projectName={d.name} slug={tool.id} />
+  {d.status === 'ready' && d.offer && <SoftwareApplicationSchema slot="head" name={d.name} description={d.lead ?? d.idea} url={url} free={d.offer === 'free'} />}
+  <div class="wa">
+    <section class="band sky top">
+      <div>
+        <a class="back" href="/tools/">All tools</a>
+        {(d.offer || STATUS[d.status]) && (
+          <p class="chips">
+            {d.offer && <span class:list={['chip', { free: d.offer === 'free', plain: d.offer !== 'free' }]}>{OFFER[d.offer]}</span>}
+            {STATUS[d.status] && <span class="chip wait">{STATUS[d.status]}</span>}
+          </p>
+        )}
+        <h1>{d.name}</h1>
+        <p class="lead">{d.idea}</p>
+        <div class="acts">
+          <a class="btn btn-red" href={action.href} {...external(action.href)}>{action.label} <Icon name="arrow" /></a>
+          <a class="btn btn-line" href={site.brand.communityUrl} target="_blank" rel="noopener noreferrer">Join the community</a>
+        </div>
+      </div>
+      {image && <div class="pic"><Image src={image} alt="" widths={[480, 720, 1080]} sizes="(max-width:900px) 90vw, 576px" quality={76} loading="eager" fetchpriority="high" /></div>}
+    </section>
+
+    <section class="band body">
+      <div class="prose">
+        {d.problem && <p class="problem">{d.problem}</p>}
+        <Content />
+        {d.dataHandling && <><h2>Where your data goes</h2><p>{d.dataHandling}</p></>}
+      </div>
+      {d.features.length > 0 && (
+        <div><h2>What it does</h2><dl class="features">{d.features.map((f) => <div><dt>{f.title}</dt><dd>{f.detail}</dd></div>)}</dl></div>
+      )}
+      {screens.length > 0 && <div class="wide"><h2>Screens</h2><div class="shots">{screens.map((s, i) => <Image src={s} alt={`${d.name}, screen ${i + 1}`} widths={[480, 720, 1200]} sizes="(max-width:700px) 90vw, 588px" />)}</div></div>}
+      {d.updates.length > 0 && (
+        <div class="wide"><h2>Updates</h2><ol class="updates">{d.updates.map((u) => <li><time datetime={u.date}>{new Date(u.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time><h3>{u.title}</h3><p>{u.note}</p></li>)}</ol></div>
+      )}
+    </section>
+
+    <section class="band mist">
+      <div class="headrow"><h2>Other tools</h2><a class="more" href="/tools/">See all tools <Icon name="arrow" /></a></div>
+      <div class="grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);align-items:center;}
+  .top .pic{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--lift);}
+  .top .pic img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;}
+  .top .lead{margin-top:16px;max-width:512px;}
+  .back{display:inline-block;padding:8px 0;margin-bottom:8px;font:var(--small);font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}.chip.plain{background:#fff;}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8);}
+  .body>:only-child{grid-column:1/-1;}.wide{grid-column:1/-1;}
+  .body h2{font:var(--h3);margin-bottom:24px;}
+  .prose{max-width:640px;}.prose :global(p){font:var(--lead);margin-bottom:16px;}.prose .problem{color:var(--slate);}.prose h2{margin-top:32px;}
+  .features{display:grid;gap:16px;}.features dt{font:var(--label);}.features dd{color:var(--slate);}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;}.shots img{width:100%;height:auto;border-radius:var(--radius-md);box-shadow:0 0 0 1px var(--line);}
+  .updates{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}.updates time{font:var(--small);color:var(--blue);font-weight:600;}.updates h3{font:var(--label);}.updates p{color:var(--slate);}
+  @media (max-width:900px){.top,.body{grid-template-columns:minmax(0,1fr);}.top .pic{order:-1;}}
+  @media (max-width:700px){.updates,.shots{grid-template-columns:minmax(0,1fr);}}
+</style>

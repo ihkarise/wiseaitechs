@@ -59,7 +59,7 @@ const pillLabel = d.status === 'upcoming' ? 'Upcoming' : d.status === 'past' ? '
   />
   <article class="event-detail">
     <div class="narrow">
-      <a class="crumb" href="/events">← All events</a>
+      <a class="crumb" href="/events/">← All events</a>
       <div class={`hero-banner ${d.coverColor}`}>
         <span class={`pill ${pillClass}`}>{pillLabel}</span>
         <h1>{d.title}</h1>
@@ -82,7 +82,7 @@ const pillLabel = d.status === 'upcoming' ? 'Upcoming' : d.status === 'past' ? '
         </div>
       )}
       {!canRegister && d.status === 'past' && (
-        <p class="past-note reveal">This session has ended. Join the <a href="/#community">community</a> to hear about the next live date, or <a href="/events">see all sessions</a>.</p>
+        <p class="past-note reveal">This session has ended. Join the <a href="/#community">community</a> to hear about the next live date, or <a href="/events/">see all sessions</a>.</p>
       )}
     </div>
   </article>

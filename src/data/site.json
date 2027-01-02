@@ -25,13 +25,13 @@
         "label": "Webinar",
         "text": "4 levels PowerPoint presentation with AI- Youtube Live",
         "cta": "Session details",
-        "link": "/events/thursday-live-webinar"
+        "link": "/events/thursday-live-webinar/"
       },
       {
         "label": "We build",
         "text": "Instagram Carousel auto uploader-Chrome Extension Free",
-        "cta": "Tell us what you need",
-        "link": "/work-with-us"
+        "cta": "Ask for it on WhatsApp",
+        "link": "https://wa.me/917907671049?text=Hi%20WiseAitechs%2C%20I%27d%20like%20the%20free%20Instagram%20carousel%20uploader%20for%20Chrome."
       }
     ]
   },
@@ -43,7 +43,7 @@
     "where": "YouTube · WiseAitech for Medicos",
     "cta": "Watch on YouTube",
     "link": "https://www.youtube.com/@WiseAitechForMedicos",
-    "detailsLink": "/events/thursday-live-webinar"
+    "detailsLink": "/events/thursday-live-webinar/"
   },
   "forms": {
     "leadEndpoint": "https://script.google.com/macros/s/AKfycbwhawK1wYqDYSCYebtYxvKaDB6xh--kupfCIdl8I_NbZjIGg1-HSRqKud3fjM0vTJn9/exec",

@@ -14,7 +14,7 @@ Single-service **Astro 5** static marketing site (`wiseaitechs-site`). Productio
 ### Build output includes
 
 - `robots.txt`, `sitemap-index.xml`, `manifest.webmanifest`
-- `public/_headers` (security headers — applied on Cloudflare Pages)
+- `public/_headers` (reference copy only: GitLab Pages ignores it, so the same values must be set as a Cloudflare response header rule)
 - Responsive brand images in `public/assets/{logo-full,logo-mono,logo-icon}/`
 - Self-hosted fonts in `public/fonts/poppins/`
 
@@ -39,9 +39,17 @@ See `README.md` and `package.json` scripts:
 - `npm run build` — static output to `dist/`
 - `npm run preview` — serve the production build locally
 
-There is no lint or test script configured in this repo.
+- `npm run check:links` — after a build, fails on dead internal links or page links without a final `/` (also runs on every pull request)
+
+- `npm run test:forms` — checks the GitHub forms that add tools and posts
+
+There is no lint script configured in this repo.
 
 ### Gotchas
+
+- **Tools**: one `.md` in `src/content/tools/` plus a picture with the same name. The homepage, `/tools` and the tool pages build from it (`src/lib/tools.ts`). Never invent features or prices.
+- **Forms**: `.github/ISSUE_TEMPLATE/add-*.yml` are read by `scripts/add-from-form.mjs`. A label changed in one must change in the other. They only run for the repository owner.
+- **3D**: `src/desk/scene.js` loads after the page is idle, never on phones. Keep it that way.
 
 - **Deploys**: edit on GitHub only. Pushing to `main` publishes the live site through GitLab (`.github/workflows/publish.yml`). Never force-push to GitLab.
 - **Event dates**: always pass events through `resolveEvents()` in `src/lib/events.ts`, so finished sessions don't show as upcoming.
@@ -51,5 +59,6 @@ There is no lint or test script configured in this repo.
 ### Key routes for smoke testing
 
 - `/` — homepage with project showcase
-- `/projects/wise-pharmacy` — sample project detail page
+- `/tools` and `/tools/wise-pharmacy` — all tools, and one tool page
+- `/social` — latest YouTube live and videos, Instagram and Facebook
 - `/work-with-us` — lead capture form

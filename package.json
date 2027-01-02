@@ -6,12 +6,22 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs",
     "generate:images": "node scripts/generate-brand-images.mjs",
-    "generate:fonts": "node scripts/download-fonts.mjs"
+    "generate:fonts": "node scripts/download-fonts.mjs",
+    "update:youtube": "node scripts/update-youtube.mjs",
+    "generate:desk": "node scripts/pictures/render.mjs desk",
+    "generate:tools": "node scripts/pictures/render.mjs tools",
+    "test:forms": "node --test scripts/add-from-form.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^5.0.0",
+    "gsap": "^3.13.0",
+    "js-yaml": "^4.4.1",
     "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

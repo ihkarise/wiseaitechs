@@ -17,7 +17,7 @@ const description = 'One year of doctors learning to build with AI.';
         <h1>WiseAitechs, wrapped</h1>
         <p class="wrapped-lead">One year of doctors learning to build with AI.</p>
         <div class="wrapped-hero-actions">
-          <a class="wrapped-btn" href="/wrapped/community">Play our year</a>
+          <a class="wrapped-btn" href="/wrapped/community/">Play our year</a>
           <a class="wrapped-btn wrapped-btn-ghost" href="#find">Find your page</a>
         </div>
         <svg class="wrapped-pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
@@ -60,7 +60,7 @@ const description = 'One year of doctors learning to build with AI.';
             <div class="wrapped-grid" id="wrapped-grid">
               {members.map((member, i) => (
                 <MemberCard
-                  href={`/wrapped/${member.slug}`}
+                  href={`/wrapped/${member.slug}/`}
                   name={member.name}
                   title={member.title}
                   place={member.place}

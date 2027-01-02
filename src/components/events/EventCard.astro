@@ -16,7 +16,7 @@ interface Props {
 const { slug, title, date, recurring, time, location, description, status, coverColor } = Astro.props;
 const pillClass = status === 'upcoming' ? 'pill-active' : status === 'past' ? 'pill-done' : 'pill-soon';
 const pillLabel = status === 'upcoming' ? 'Upcoming' : status === 'past' ? 'Past session' : 'Cancelled';
-const href = `/events/${slug}`;
+const href = `/events/${slug}/`;
 ---
 <a class="event-card reveal" href={href}>
   <div class={`cover ${coverColor}`}>

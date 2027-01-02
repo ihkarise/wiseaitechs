@@ -1,0 +1,72 @@
+name: Add a tool
+description: Put a new tool on wiseaitechs.online, or change one that is already there.
+title: "Tool: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and press the green button. The tool goes on the live website in a few minutes, and you get a reply here.
+        **To change a tool,** use exactly the same name again. Boxes you leave empty stay as they were.
+        This form only works for the owner of the website.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the tool
+      placeholder: Wise Camera
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Simple idea
+      description: One sentence. What does it do for a doctor? Up to 160 letters.
+      placeholder: Take the same clinical photo again months later.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Drag a picture here, or tap to choose one. JPG or PNG, wide pictures look best. No picture is fine too.
+  - type: dropdown
+    id: status
+    attributes:
+      label: Where is it now?
+      options: [Coming soon, In testing, Ready to use]
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: offer
+    attributes:
+      label: How do doctors get it?
+      options: [Not decided yet, Free, Paid (shows "Ask for price"), Custom (made to order)]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Where the tool opens. Leave empty if there is none. The button then opens WhatsApp.
+      placeholder: https://
+  - type: textarea
+    id: more
+    attributes:
+      label: More about it
+      description: Optional. A few plain sentences. When you write here, the tool gets its own page.
+  - type: dropdown
+    id: show
+    attributes:
+      label: Show it on the website?
+      options: ["Yes", "No, hide it"]
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Safety check
+      options:
+        - label: The picture and text show no patient, no patient name and no medical report.
+          required: true

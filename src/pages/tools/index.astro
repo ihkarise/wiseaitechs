@@ -1,0 +1,51 @@
+---
+import '../../styles/site.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { getTools } from '../../lib/tools';
+const tools = await getTools();
+const is = (kind: string) => tools.some((t) => (t.data.status === 'ready' ? t.data.offer === kind : kind === 'soon'));
+const filters = [['all', 'All'], ['free', 'Free'], ['paid', 'Paid'], ['custom', 'Custom'], ['soon', 'Coming next']].filter(([k]) => k === 'all' || is(k));
+---
+<BaseLayout title="Clinic tools for doctors | WiseAitechs" description="Every WiseAitechs tool in one place: stock, notes, clinic records, labels and more. Made in a real clinic in Kottayam, Kerala.">
+  <div class="wa">
+    <section class="band">
+      <div class="headrow">
+        <div><h1>Every tool, in one place</h1><p class="lead">Each one began as something our own clinic needed.</p></div>
+        <div class="filters" role="group" aria-label="Show" hidden>{filters.map(([k, label]) => <button type="button" data-f={k} aria-pressed={String(k === 'all')}>{label}</button>)}</div>
+      </div>
+      <div class="grid" id="grid">
+        {tools.map((tool, i) => <ToolCard tool={tool} heading="h2" eager={i < 3} />)}
+        <article class="tool ask" data-kind="all">
+          <div class="txt"><h2 class="name"><a href="/work-with-us/">Your tool could be next</a></h2><p>Tell us the job that eats your time every week.</p><div class="go" aria-hidden="true">Tell us what you need <Icon name="arrow" /></div></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .filters{display:flex;max-width:100%;padding:4px;background:var(--sky);border-radius:var(--radius-pill);overflow-x:auto;scrollbar-width:none;}
+  .filters[hidden]{display:none;}
+  .filters button{flex:none;height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:none;color:var(--blue);font:var(--small);font-weight:600;cursor:pointer;transition:background-color var(--mid) ease,color var(--mid) ease,transform var(--fast) var(--out);}
+  .filters button:active{transform:scale(.97);}
+  .filters button[aria-pressed=true]{background:var(--blue);color:#fff;}
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.filters')!, buttons = [...box.querySelectorAll('button')], cards = [...document.querySelectorAll<HTMLElement>('#grid>.tool')];
+  const pick = (kind: string, move = true) => {
+    if (!buttons.some((b) => b.dataset.f === kind)) kind = 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === kind)));
+    cards.forEach((c) => {
+      const on = kind === 'all' || c.dataset.kind === kind || c.dataset.kind === 'all';
+      if (on && move && c.hidden && !matchMedia('(prefers-reduced-motion:reduce)').matches) c.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' });
+      c.hidden = !on;
+    });
+  };
+  box.hidden = false;
+  box.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) { pick(b.dataset.f!); history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname : `#${b.dataset.f}`); } });
+  const fromUrl = () => pick(location.hash.slice(1), false);
+  addEventListener('hashchange', fromUrl); fromUrl();
+</script>
