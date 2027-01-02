@@ -26,6 +26,8 @@ In about 5 minutes the tool is on the live website, and you get a reply under th
 
 Open **[Add a post](https://github.com/ihkarise/wiseaitechs/issues/new?template=add-post.yml)**, paste the link, write one line and add the picture. It shows on the Social page, and the newest one shows at the top of the homepage.
 
+**The cards on the Instagram and Facebook tiles** show until you add a post with a picture. To change them, replace `1`, `2` and `3` in [`src/assets/social`](https://github.com/ihkarise/wiseaitechs/tree/main/src/assets/social). Instagram pictures are upright (4:5), Facebook pictures are wide (4:3).
+
 YouTube needs nothing. The site checks the channel four times a day, and again after the Thursday class.
 
 ## The other way: add two files

@@ -4,6 +4,7 @@ import '../styles/site.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
+import WorkFan from '../components/WorkFan.astro';
 import { PROFILE, getPosts, lives, videos } from '../lib/social';
 import site from '../data/site.json';
 const top = lives[0] ?? videos[0];
@@ -29,7 +30,7 @@ const channels = [
       {top && (
         <div class="post first">
           <div class="pic">
-            {top.image && <Image src={top.image} alt="" widths={[480, 720, 1200]} sizes="(max-width:900px) 90vw, 640px" quality={76} loading="eager" fetchpriority="high" />}
+            {top.image && <Image src={top.image} alt="" widths={[480, 640, 800, 1200]} sizes="(max-width:900px) 90vw, 640px" quality={66} loading="eager" fetchpriority="high" />}
             <span class="play"><Icon name="play" /></span><span class="len">{top.length}</span>
           </div>
           <p class="chip">{top.kind}</p>
@@ -50,7 +51,7 @@ const channels = [
         <div class="channel">
           <div class="headrow"><h2>{PROFILE[n].name}</h2><a class="more" href={PROFILE[n].url} target="_blank" rel="noopener noreferrer">{PROFILE[n].handle} <Icon name="arrow" /></a></div>
           {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div>
-            : <a class:list={['panel', n]} href={PROFILE[n].url} target="_blank" rel="noopener noreferrer"><Icon name={n} /><span>{about}</span></a>}
+            : <a class:list={['panel', n]} href={PROFILE[n].url} target="_blank" rel="noopener noreferrer"><span class="work"><WorkFan network={n} size="large" /></span><span class="say"><Icon name={n} /><span>{about}</span><Icon name="arrow" class="arr" /></span></a>}
         </div>
       ))}
     </section>
@@ -77,10 +78,13 @@ const channels = [
   .wa .first h2{font:var(--h4);margin-top:16px;letter-spacing:0;}
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) 24px;}
   .channel:has(.grid){grid-column:1/-1;}
-  .panel{display:flex;align-items:center;gap:24px;min-height:160px;margin-top:32px;padding:32px;border-radius:var(--radius-lg);color:#fff;background:var(--blue);font:var(--h4);transition:transform var(--mid) var(--out);}
-  .panel.instagram{background:var(--red);}.panel :global(svg){width:64px;height:64px;flex:none;}
+  .panel{display:block;margin-top:32px;border-radius:var(--radius-lg);overflow:hidden;color:#fff;background:var(--blue);transition:transform var(--mid) var(--out),box-shadow var(--mid) ease;}
+  .panel:active{transform:scale(.98);}.panel.instagram{background:var(--red);}
+  .work{position:relative;display:block;height:320px;}
+  .say{position:relative;z-index:4;display:flex;align-items:center;gap:16px;padding:24px 32px;background:inherit;font:var(--label);}
+  .say :global(svg){width:32px;height:32px;flex:none;}.say :global(.arr){width:16px;height:16px;margin-left:auto;transition:transform var(--mid) var(--out);}
   .thu{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;}.thu .lead{margin-top:8px;}
-  @media (hover:hover) and (pointer:fine){.links a:hover{box-shadow:var(--lift);}.links a:hover :global(.arr){transform:translateX(4px);}.panel:hover{transform:translateY(-4px);}}
+  @media (hover:hover) and (pointer:fine){.links a:hover{box-shadow:var(--lift);}.links a:hover :global(.arr){transform:translateX(4px);}.panel:hover{transform:translateY(-4px);box-shadow:var(--lift);}.panel:hover :global(.arr){transform:translateX(4px);}}
   @media (max-width:900px){.top,.pair{grid-template-columns:minmax(0,1fr);}.top>.first{order:-1;}}
-  @media (max-width:640px){.panel{font:var(--label);padding:24px;}}
+  @media (max-width:640px){.work{height:240px;}.say{padding:24px;}}
 </style>
