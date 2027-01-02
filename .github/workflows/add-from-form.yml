@@ -26,7 +26,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       NUMBER: ${{ github.event.issue.number }}
-      RESULT: ${{ runner.temp }}/result.json
+      RESULT: /tmp/result.json
     steps:
       - uses: actions/checkout@v4
         with:
